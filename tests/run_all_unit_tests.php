@@ -33,6 +33,7 @@ $testFiles = [
         __DIR__ . '/Unit/Services/PasswordResetServiceTest.php',
         __DIR__ . '/Unit/Services/AvatarServiceTest.php',
         __DIR__ . '/Unit/Services/BackupServiceTest.php',
+        __DIR__ . '/Unit/Services/CloudBackupTest.php',
     ],
     'Controllers' => [
         __DIR__ . '/Unit/Controllers/BaseControllerTest.php',

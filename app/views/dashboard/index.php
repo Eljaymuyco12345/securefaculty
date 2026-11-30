@@ -31,6 +31,12 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             <i class="fa-solid fa-database text-emerald-600 dark:text-emerald-400"></i>
             <span>Plan B DB Backup</span>
         </a>
+        <button type="button" onclick="openCloudBackupModal(false)"
+                title="Run Google Drive Cloud Backup or configure daily reminder time"
+                class="px-3.5 py-2 rounded-lg border border-sky-300 dark:border-sky-800/80 bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-sm font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-cloud-arrow-up text-sky-600 dark:text-sky-400"></i>
+            <span>Cloud Backup Now</span>
+        </button>
         <a href="users.php"
            class="px-3.5 py-2 rounded-lg border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-sm font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer">
             <i class="fa-solid fa-users-gear"></i>

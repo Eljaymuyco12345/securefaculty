@@ -23,6 +23,15 @@ storage/temp/*
 !storage/temp/.gitkeep
 !storage/temp/sample_demo_cert.pdf
 
+# Database Backups & Cloud Backup Logs (keep directory)
+storage/backups/*.sqlite
+storage/backups/*.sql
+storage/backups/*.enc
+!storage/backups/.gitkeep
+storage/logs/*.log
+storage/logs/*.json
+!storage/logs/.gitkeep
+
 # Python bytecode & cache
 __pycache__/
 *.py[cod]

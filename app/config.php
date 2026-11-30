@@ -22,6 +22,9 @@ define('PYTHON_ENGINE_PATH', BASE_DIR . DIRECTORY_SEPARATOR . 'python_engine' . 
 require_once __DIR__ . DIRECTORY_SEPARATOR . 'Core' . DIRECTORY_SEPARATOR . 'Env.php';
 Env::load(BASE_DIR . DIRECTORY_SEPARATOR . '.env');
 
+// Ensure all timestamps and backup filenames use local institutional timezone
+date_default_timezone_set(Env::get('APP_TIMEZONE', 'Asia/Manila') ?: 'Asia/Manila');
+
 // Database Driver Configuration ('sqlite' or 'mysql')
 define('DB_DRIVER', Env::get('DB_DRIVER', 'mysql') ?: 'mysql'); // Connected to XAMPP MySQL or Docker MariaDB
 
