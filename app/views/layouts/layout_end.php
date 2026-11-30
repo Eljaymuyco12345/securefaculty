@@ -1270,5 +1270,345 @@
             </div>
         </div>
     </div>
+    <?php if (AuthService::isDean()): ?>
+    <?php
+        require_once __DIR__ . '/../../Services/CloudBackupService.php';
+        $__cbState = CloudBackupService::getState();
+    ?>
+    <!-- Dean Cloud Backup & Daily Reminder Modal -->
+    <div id="cloud-backup-modal" class="fixed inset-0 z-[92] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cloud-backup-modal-title" onclick="if (event.target === this) closeCloudBackupModal()">
+        <div class="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111c36] p-6 shadow-2xl text-slate-800 dark:text-slate-100 space-y-4">
+            <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div id="cb-modal-icon" class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <div>
+                        <h3 id="cloud-backup-modal-title" class="text-base font-bold text-slate-900 dark:text-white">Google Drive Cloud Backup</h3>
+                        <p id="cb-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Encrypts MySQL/SQLite + syncs Vault &amp; Avatars to Google Drive.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeCloudBackupModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Reminder Banner (shown when triggered by schedule) -->
+            <div id="cb-reminder-banner" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs flex items-center gap-2.5">
+                <i class="fa-solid fa-bell text-amber-500 shrink-0"></i>
+                <span>Daily reminder: It is past <strong id="cb-reminder-time-label">12:00</strong> and today's backup has not been uploaded to Google Drive yet.</span>
+            </div>
+
+            <!-- Last Backup Status -->
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
+                <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-500 dark:text-slate-400">Last Cloud Backup</span>
+                    <span id="cb-last-at" class="font-mono font-semibold text-slate-800 dark:text-slate-200"><?= !empty($__cbState['last_backup_at']) ? htmlspecialchars($__cbState['last_backup_at'], ENT_QUOTES, 'UTF-8') : 'Never' ?></span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-slate-500 dark:text-slate-400">Latest File</span>
+                    <span id="cb-last-file" class="font-mono text-[11px] text-slate-600 dark:text-slate-300 truncate"><?= !empty($__cbState['last_backup_file']) ? htmlspecialchars($__cbState['last_backup_file'], ENT_QUOTES, 'UTF-8') : '—' ?></span>
+                </div>
+            </div>
+
+            <!-- Daily Reminder Time Settings -->
+            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <label for="cb-reminder-enabled" class="text-xs font-bold text-slate-700 dark:text-slate-200">Daily Backup Reminder</label>
+                    <input type="checkbox" id="cb-reminder-enabled" <?= !empty($__cbState['reminder_enabled']) ? 'checked' : '' ?> class="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-sky-600 cursor-pointer">
+                </div>
+                <div class="flex items-center gap-2">
+                    <label for="cb-reminder-time" class="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">Remind me daily at:</label>
+                    <input type="time" id="cb-reminder-time" value="<?= htmlspecialchars($__cbState['reminder_time'] ?? '12:00', ENT_QUOTES, 'UTF-8') ?>" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono text-slate-800 dark:text-slate-100">
+                    <button type="button" onclick="saveCloudBackupSettings()" id="cb-save-settings-btn" class="ml-auto px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition cursor-pointer">
+                        Save Time
+                    </button>
+                </div>
+                <p id="cb-settings-feedback" class="hidden text-[11px] font-medium"></p>
+            </div>
+
+            <!-- Live Progress Bar & Result -->
+            <div id="cb-progress-wrap" class="hidden space-y-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-3.5">
+                <div class="flex items-center justify-between text-xs">
+                    <span id="cb-progress-label" class="font-semibold text-slate-700 dark:text-slate-200">Preparing backup...</span>
+                    <span id="cb-progress-pct" class="font-mono font-bold text-sky-600 dark:text-sky-400">0%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div id="cb-progress-bar" class="h-full rounded-full bg-sky-600 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="cb-run-result" class="hidden rounded-xl border p-3.5 text-xs space-y-2">
+                <div class="flex items-center gap-2">
+                    <i id="cb-run-icon" class="fa-solid fa-circle-check text-base"></i>
+                    <p id="cb-run-status" class="font-bold text-sm"></p>
+                </div>
+                <p id="cb-run-message" class="leading-relaxed opacity-90"></p>
+                <details id="cb-run-details" class="hidden pt-1">
+                    <summary class="cursor-pointer text-[11px] font-semibold opacity-75 hover:opacity-100">Technical details</summary>
+                    <pre id="cb-run-log" class="mt-2 max-h-28 overflow-y-auto text-[10.5px] font-mono whitespace-pre-wrap opacity-80"></pre>
+                </details>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <div id="cb-snooze-actions" class="hidden flex items-center gap-2">
+                    <button type="button" onclick="snoozeCloudBackupReminder(60)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                        Remind in 1 hr
+                    </button>
+                    <button type="button" onclick="dismissCloudBackupToday()" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition cursor-pointer">
+                        Dismiss today
+                    </button>
+                </div>
+                <div id="cb-default-actions" class="flex items-center gap-2 ml-auto">
+                    <button type="button" onclick="closeCloudBackupModal()" class="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                        Close
+                    </button>
+                    <button type="button" onclick="runCloudBackupNow()" id="cb-run-now-btn" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-sm flex items-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Backup to Google Drive Now</span>
+                    </button>
+                </div>
+                <div id="cb-done-actions" class="hidden flex items-center gap-2 ml-auto">
+                    <button type="button" onclick="closeCloudBackupModal()" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function initCloudBackupReminder() {
+            let cbState = <?= json_encode($__cbState, JSON_UNESCAPED_SLASHES) ?>;
+
+            function getLocalDateStr() {
+                const d = new Date();
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return `${y}-${m}-${day}`;
+            }
+
+            function getLocalTimeStr() {
+                const d = new Date();
+                return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+            }
+
+            function format12Hour(hhmm) {
+                if (!hhmm || !hhmm.includes(':')) return hhmm || '12:00';
+                const [hStr, mStr] = hhmm.split(':');
+                let h = parseInt(hStr, 10);
+                const ampm = h >= 12 ? 'PM' : 'AM';
+                h = h % 12 || 12;
+                return `${h}:${mStr} ${ampm}`;
+            }
+
+            window.openCloudBackupModal = function (isReminder = false) {
+                const modal = document.getElementById('cloud-backup-modal');
+                const banner = document.getElementById('cb-reminder-banner');
+                const snooze = document.getElementById('cb-snooze-actions');
+                const timeLbl = document.getElementById('cb-reminder-time-label');
+                if (!modal) return;
+                if (timeLbl) timeLbl.textContent = format12Hour(cbState.reminder_time || '12:00');
+                if (banner) banner.classList.toggle('hidden', !isReminder);
+                if (snooze) snooze.classList.toggle('hidden', !isReminder);
+                document.getElementById('cb-progress-wrap')?.classList.add('hidden');
+                document.getElementById('cb-run-result')?.classList.add('hidden');
+                document.getElementById('cb-default-actions')?.classList.remove('hidden');
+                document.getElementById('cb-done-actions')?.classList.add('hidden');
+                modal.classList.remove('hidden');
+            };
+
+            window.closeCloudBackupModal = function () {
+                document.getElementById('cloud-backup-modal')?.classList.add('hidden');
+            };
+
+            window.snoozeCloudBackupReminder = function (minutes) {
+                localStorage.setItem('sf_cb_snooze_until', String(Date.now() + minutes * 60000));
+                closeCloudBackupModal();
+            };
+
+            window.dismissCloudBackupToday = function () {
+                localStorage.setItem('sf_cb_dismissed_date', getLocalDateStr());
+                closeCloudBackupModal();
+            };
+
+            window.saveCloudBackupSettings = async function () {
+                const btn = document.getElementById('cb-save-settings-btn');
+                const fb = document.getElementById('cb-settings-feedback');
+                const timeVal = document.getElementById('cb-reminder-time')?.value || '12:00';
+                const enabledVal = !!document.getElementById('cb-reminder-enabled')?.checked;
+                if (btn) btn.disabled = true;
+                try {
+                    const res = await fetch('api/cloud_backup.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': window.CSRF_TOKEN || '' },
+                        body: JSON.stringify({
+                            action: 'save_settings',
+                            reminder_time: timeVal,
+                            reminder_enabled: enabledVal,
+                            csrf_token: window.CSRF_TOKEN || ''
+                        })
+                    });
+                    const data = await res.json();
+                    if (data.status === 'success') {
+                        cbState = data.state;
+                        localStorage.removeItem('sf_cb_dismissed_date');
+                        localStorage.removeItem('sf_cb_snooze_until');
+                        if (fb) {
+                            fb.textContent = 'Saved! Reminder set for ' + format12Hour(cbState.reminder_time) + (cbState.reminder_enabled ? '.' : ' (paused).');
+                            fb.className = 'text-[11px] font-medium text-emerald-600 dark:text-emerald-400';
+                            fb.classList.remove('hidden');
+                        }
+                        setTimeout(checkBackupReminder, 100);
+                    } else if (fb) {
+                        fb.textContent = data.message || 'Could not save settings.';
+                        fb.className = 'text-[11px] font-medium text-rose-600 dark:text-rose-400';
+                        fb.classList.remove('hidden');
+                    }
+                } catch (e) {
+                    if (fb) {
+                        fb.textContent = 'Network error saving reminder settings.';
+                        fb.className = 'text-[11px] font-medium text-rose-600 dark:text-rose-400';
+                        fb.classList.remove('hidden');
+                    }
+                } finally {
+                    if (btn) btn.disabled = false;
+                }
+            };
+
+            function setCbProgress(pct, label) {
+                const wrap = document.getElementById('cb-progress-wrap');
+                const bar = document.getElementById('cb-progress-bar');
+                const pctEl = document.getElementById('cb-progress-pct');
+                const lblEl = document.getElementById('cb-progress-label');
+                if (wrap) wrap.classList.remove('hidden');
+                if (bar) bar.style.width = `${pct}%`;
+                if (pctEl) pctEl.textContent = `${pct}%`;
+                if (lblEl) lblEl.textContent = label;
+            }
+
+            async function callCbStep(payload) {
+                const res = await fetch('api/cloud_backup.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': window.CSRF_TOKEN || '' },
+                    body: JSON.stringify(Object.assign({ csrf_token: window.CSRF_TOKEN || '' }, payload))
+                });
+                const data = await res.json();
+                if (!res.ok || data.status !== 'success') {
+                    const err = new Error(data.message || 'Cloud backup step failed.');
+                    err.details = data.output || '';
+                    throw err;
+                }
+                return data;
+            }
+
+            window.runCloudBackupNow = async function () {
+                const btn = document.getElementById('cb-run-now-btn');
+                const box = document.getElementById('cb-run-result');
+                const iconEl = document.getElementById('cb-run-icon');
+                const statusEl = document.getElementById('cb-run-status');
+                const msgEl = document.getElementById('cb-run-message');
+                const detailsEl = document.getElementById('cb-run-details');
+                const logEl = document.getElementById('cb-run-log');
+                const lastAtEl = document.getElementById('cb-last-at');
+                const lastFileEl = document.getElementById('cb-last-file');
+
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Backing up...</span>';
+                }
+                if (box) box.classList.add('hidden');
+                document.getElementById('cb-done-actions')?.classList.add('hidden');
+                document.getElementById('cb-default-actions')?.classList.remove('hidden');
+
+                const logs = [];
+                try {
+                    setCbProgress(10, 'Creating and encrypting database backup...');
+                    const s1 = await callCbStep({ action: 'step_db_snapshot' });
+                    const backupFilename = s1.filename || '';
+                    logs.push(`[DB] Encrypted ${backupFilename} (${s1.size_kb || 0} KB)`);
+
+                    setCbProgress(35, 'Uploading database backup to Google Drive...');
+                    const s2 = await callCbStep({ action: 'step_sync_db', filename: backupFilename });
+                    if (s2.output) logs.push(s2.output);
+
+                    setCbProgress(65, 'Uploading encrypted faculty documents...');
+                    const s3 = await callCbStep({ action: 'step_sync_vault', filename: backupFilename });
+                    if (s3.output) logs.push(s3.output);
+
+                    setCbProgress(90, 'Uploading profile photos & finalizing...');
+                    const s4 = await callCbStep({ action: 'step_sync_avatars', filename: backupFilename });
+                    if (s4.output) logs.push(s4.output);
+                    if (s4.state) cbState = s4.state;
+
+                    setCbProgress(100, 'All files safely backed up to Google Drive.');
+
+                    if (box) {
+                        box.className = 'rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 text-xs text-emerald-800 dark:text-emerald-200 space-y-2';
+                        box.classList.remove('hidden');
+                    }
+                    if (iconEl) iconEl.className = 'fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 text-base';
+                    if (statusEl) statusEl.textContent = 'Backup Successful!';
+                    if (msgEl) msgEl.textContent = 'Your database, encrypted faculty documents, and profile photos are safely backed up to Google Drive.';
+                    if (lastAtEl && cbState.last_backup_at) lastAtEl.textContent = cbState.last_backup_at;
+                    if (lastFileEl && cbState.last_backup_file) lastFileEl.textContent = cbState.last_backup_file;
+
+                    const techText = logs.filter(Boolean).join('\n').trim();
+                    if (detailsEl && logEl) {
+                        logEl.textContent = techText;
+                        detailsEl.classList.toggle('hidden', !techText);
+                    }
+
+                    document.getElementById('cb-reminder-banner')?.classList.add('hidden');
+                    document.getElementById('cb-snooze-actions')?.classList.add('hidden');
+                    document.getElementById('cb-default-actions')?.classList.add('hidden');
+                    document.getElementById('cb-done-actions')?.classList.remove('hidden');
+                } catch (e) {
+                    setCbProgress(100, 'Backup stopped with an error.');
+                    if (box) {
+                        box.className = 'rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-3.5 text-xs text-rose-800 dark:text-rose-200 space-y-2';
+                        box.classList.remove('hidden');
+                    }
+                    if (iconEl) iconEl.className = 'fa-solid fa-triangle-exclamation text-rose-600 dark:text-rose-400 text-base';
+                    if (statusEl) statusEl.textContent = 'Backup Failed';
+                    if (msgEl) msgEl.textContent = e.message || 'Unable to complete Google Drive backup.';
+                    if (detailsEl && logEl) {
+                        logEl.textContent = e.details || '';
+                        detailsEl.classList.toggle('hidden', !e.details);
+                    }
+                } finally {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><span>Backup to Google Drive Now</span>';
+                    }
+                }
+            };
+
+            function checkBackupReminder() {
+                if (!cbState || !cbState.reminder_enabled) return;
+                const today = getLocalDateStr();
+                if (cbState.last_backup_date === today) return;
+                if (localStorage.getItem('sf_cb_dismissed_date') === today) return;
+
+                const snoozeUntil = parseInt(localStorage.getItem('sf_cb_snooze_until') || '0', 10);
+                if (snoozeUntil > Date.now()) return;
+
+                const reminderTime = cbState.reminder_time || '12:00';
+                if (getLocalTimeStr() >= reminderTime) {
+                    const modal = document.getElementById('cloud-backup-modal');
+                    if (modal && modal.classList.contains('hidden')) {
+                        openCloudBackupModal(true);
+                    }
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', checkBackupReminder);
+            setInterval(checkBackupReminder, 5000);
+        })();
+    </script>
+    <?php endif; ?>
+
 </body>
 </html>
