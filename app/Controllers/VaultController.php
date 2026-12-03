@@ -36,7 +36,8 @@ class VaultController extends BaseController {
         $dateTo = trim($_GET['date_to'] ?? '');
         $issuedYear = trim($_GET['issued_year'] ?? '');
         $scope = trim($_GET['scope'] ?? 'All');
-        $viewMode = $_GET['view'] ?? 'table';
+        $rawView = strtolower(trim((string)($_GET['view'] ?? '')));
+        $viewMode = in_array($rawView, ['grid', 'table'], true) ? $rawView : 'grid';
 
         $rawFolder = trim((string)($_GET['folder_id'] ?? 'all'));
         if ($rawFolder === '' || $rawFolder === 'all') {

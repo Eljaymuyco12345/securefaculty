@@ -358,7 +358,7 @@ Upload a file above to extract metadata.</div>
                     <!-- 4. Authors / Presenter String -->
                     <div id="authors_container">
                         <label id="field_authors_label" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-0.5">Authors / Presenter String:</label>
-                        <input type="text" id="field_authors" placeholder="e.g. Dr. Arlene Poblador, Prof. Jane Doe"
+                        <input type="text" id="field_authors" placeholder="e.g. John Doe, Jane Doe"
                             class="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 font-medium focus:outline-none focus:border-blue-500">
                         <p id="field_authors_hint" class="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">List primary author and co-authors as printed on the certificate / paper.</p>
                     </div>
@@ -1816,10 +1816,10 @@ Upload a file above to extract metadata.</div>
                 <td class="p-2.5 font-medium text-slate-800 dark:text-slate-200">
                     <div class="flex items-center gap-1.5">
                         <i class="fa-solid ${item.file_type === 'pdf' ? 'fa-file-pdf text-rose-500' : 'fa-file-image text-blue-500'}"></i>
-                        <span class="truncate max-w-[140px]" title="${escapeHtml(item.original_name)}">${escapeHtml(item.original_name)}</span>
+                        <span class="whitespace-normal break-all">${escapeHtml(item.original_name)}</span>
                     </div>
                 </td>
-                <td class="p-2.5 font-bold text-slate-900 dark:text-white max-w-xs truncate" title="${escapeHtml(item.metadata?.title || 'Untitled')}">
+                <td class="p-2.5 font-bold text-slate-900 dark:text-white whitespace-normal break-words">
                     ${escapeHtml(item.metadata?.title || 'Untitled Document')}
                 </td>
                 <td class="p-2.5 font-mono text-slate-600 dark:text-slate-400">${escapeHtml(item.metadata?.cert_number || '—')}</td>

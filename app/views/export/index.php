@@ -424,21 +424,21 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     </div>
 
     <!-- Table with Repeating Headers Across Pages -->
-    <div class="overflow-x-auto">
+    <div class="w-full">
         <table class="w-full text-left text-xs border border-slate-200 dark:border-slate-800">
             <thead>
                 <tr class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-800 text-[10px] uppercase tracking-wider">
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 w-8 text-center">#</th>
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800">Document / Certificate Title</th>
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800">Certificate Holder</th>
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800">Cert Ref</th>
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800">Date Issued</th>
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800">Issuing Authority</th>
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800">Category</th>
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 text-center">Scope / Level</th>
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 text-center">Indexing Status</th>
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800">Place Issued</th>
-                    <th class="p-2 text-center">Integrity</th>
+                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 w-8 text-center hidden sm:table-cell print:table-cell">#</th>
+                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 whitespace-normal break-words">Document / Certificate Title</th>
+                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 whitespace-normal break-words">Certificate Holder</th>
+                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 hidden xl:table-cell print:table-cell whitespace-normal break-words">Cert Ref</th>
+                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 hidden md:table-cell print:table-cell whitespace-normal break-words">Date Issued</th>
+                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 hidden lg:table-cell print:table-cell whitespace-normal break-words">Issuing Authority</th>
+                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 hidden md:table-cell print:table-cell whitespace-normal break-words">Category</th>
+                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 hidden xl:table-cell print:table-cell text-center whitespace-normal break-words">Scope / Level</th>
+                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 hidden xl:table-cell print:table-cell text-center whitespace-normal break-words">Indexing Status</th>
+                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 hidden xl:table-cell print:table-cell whitespace-normal break-words">Place Issued</th>
+                    <th class="p-2 hidden lg:table-cell print:table-cell text-center whitespace-normal break-words">Integrity</th>
                 </tr>
             </thead>
             <tbody id="exportTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-[11px]">
@@ -448,13 +448,32 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                     </tr>
                 <?php else: ?>
                     <?php foreach ($records as $idx => $r): ?>
+                        <?php $place = !empty($r['place_issued']) ? $r['place_issued'] : (!empty($r['venue']) ? $r['venue'] : ''); ?>
                         <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 font-mono text-center"><?= $idx + 1 ?></td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 font-bold text-slate-900 dark:text-white max-w-xs">
-                                <?= htmlspecialchars($r['title']) ?>
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 font-mono text-center hidden sm:table-cell print:table-cell"><?= $idx + 1 ?></td>
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 font-bold text-slate-900 dark:text-white whitespace-normal break-words">
+                                <span><?= htmlspecialchars($r['title']) ?></span>
                                 <span class="text-[9px] text-slate-400 dark:text-slate-500 font-mono block"><?= strtoupper(htmlspecialchars($r['file_type'])) ?></span>
+                                <div class="xl:hidden print:hidden flex flex-wrap items-center gap-1.5 mt-1 font-normal text-[10px] text-slate-600 dark:text-slate-300">
+                                    <span class="md:hidden px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200 dark:border-blue-800"><?= htmlspecialchars($r['category']) ?></span>
+                                    <span class="md:hidden font-mono"><?= htmlspecialchars(DateHelper::formatDate($r['date_issued'] ?? null)) ?></span>
+                                    <?php if (!empty($r['cert_number'])): ?>
+                                        <span class="font-mono text-slate-500 dark:text-slate-400">Ref: <?= htmlspecialchars($r['cert_number']) ?></span>
+                                    <?php endif; ?>
+                                    <?php if (!empty($r['issuer'])): ?>
+                                        <span class="lg:hidden break-words">Issuer: <?= htmlspecialchars($r['issuer']) ?></span>
+                                    <?php endif; ?>
+                                    <?php if ($place): ?>
+                                        <span class="break-words"><i class="fa-solid fa-location-dot text-rose-500 text-[9px] mr-0.5"></i><?= htmlspecialchars($place) ?></span>
+                                    <?php endif; ?>
+                                    <span><?= renderScopeBadge($r['scope'] ?? 'Institutional') ?></span>
+                                    <span><?= renderIndexingBadge($r['indexing'] ?? '', $r['category'] ?? '') ?></span>
+                                    <span class="lg:hidden inline-flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 font-semibold">
+                                        <i class="fa-solid fa-lock text-[8px]"></i> AES-256
+                                    </span>
+                                </div>
                             </td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200">
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200 whitespace-normal break-words">
                                 <?php
                                     $isLead = ((int)$r['faculty_id'] === (int)$currentUser['id']);
                                     $isCoAuth = !$isDean && !$isLead;
@@ -467,43 +486,42 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                 <?php endif; ?>
                                 <span class="text-[10px] text-slate-500 dark:text-slate-400 block"><?= htmlspecialchars($r['academic_rank'] ?? 'CICI Faculty') ?></span>
                                 <?php if (!empty($r['co_authors'])): ?>
-                                    <span class="text-[9.5px] text-purple-600 dark:text-purple-400 block mt-0.5 font-medium">
+                                    <span class="text-[9.5px] text-purple-600 dark:text-purple-400 block mt-0.5 font-medium break-words">
                                         <i class="fa-solid fa-users text-[8.5px]"></i> Co-Authors: <?= htmlspecialchars($r['co_authors']) ?>
                                     </span>
                                 <?php endif; ?>
                             </td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 hidden xl:table-cell print:table-cell font-mono text-slate-700 dark:text-slate-300 whitespace-normal break-words">
                                 <?= !empty($r['cert_number']) ? htmlspecialchars($r['cert_number']) : '<span class="text-slate-400 dark:text-slate-600 italic">N/A</span>' ?>
                             </td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 font-mono text-slate-800 dark:text-slate-200 font-semibold whitespace-nowrap">
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 hidden md:table-cell print:table-cell font-mono text-slate-800 dark:text-slate-200 font-semibold whitespace-normal break-words">
                                 <?= htmlspecialchars(DateHelper::formatDate($r['date_issued'] ?? null)) ?>
                             </td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 max-w-[130px] truncate" title="<?= htmlspecialchars($r['issuer']) ?>">
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 hidden lg:table-cell print:table-cell text-slate-600 dark:text-slate-300 whitespace-normal break-words" title="<?= htmlspecialchars($r['issuer']) ?>">
                                 <?= htmlspecialchars($r['issuer']) ?>
                             </td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 whitespace-nowrap">
-                                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 hidden md:table-cell print:table-cell whitespace-normal break-words">
+                                <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                                     <?= htmlspecialchars($r['category']) ?>
                                 </span>
                             </td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 text-center whitespace-nowrap">
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 hidden xl:table-cell print:table-cell text-center whitespace-normal break-words">
                                 <?= renderScopeBadge($r['scope'] ?? 'Institutional') ?>
                             </td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 text-center whitespace-nowrap">
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 hidden xl:table-cell print:table-cell text-center whitespace-normal break-words">
                                 <?= renderIndexingBadge($r['indexing'] ?? '', $r['category'] ?? '') ?>
                             </td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 max-w-[120px] truncate" title="<?= htmlspecialchars($r['place_issued'] ?? ($r['venue'] ?? '')) ?>">
-                                <?php $place = !empty($r['place_issued']) ? $r['place_issued'] : (!empty($r['venue']) ? $r['venue'] : ''); ?>
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 hidden xl:table-cell print:table-cell text-slate-600 dark:text-slate-300 whitespace-normal break-words" title="<?= htmlspecialchars($place) ?>">
                                 <?php if ($place): ?>
-                                    <span class="text-[10px] text-slate-700 dark:text-slate-300 flex items-center gap-1 truncate">
-                                        <i class="fa-solid fa-location-dot text-rose-500 text-[9px] flex-shrink-0"></i>
+                                    <span class="text-[10px] text-slate-700 dark:text-slate-300 inline-flex items-start gap-1 break-words">
+                                        <i class="fa-solid fa-location-dot text-rose-500 text-[9px] flex-shrink-0 mt-0.5"></i>
                                         <span><?= htmlspecialchars($place) ?></span>
                                     </span>
                                 <?php else: ?>
                                     <span class="text-slate-400 dark:text-slate-500 italic text-[10px]">N/A</span>
                                 <?php endif; ?>
                             </td>
-                            <td class="p-2 text-center text-emerald-700 dark:text-emerald-300 font-semibold text-[10px] whitespace-nowrap">
+                            <td class="p-2 hidden lg:table-cell print:table-cell text-center text-emerald-700 dark:text-emerald-300 font-semibold text-[10px] whitespace-normal break-words">
                                 <span class="inline-flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60">
                                     <i class="fa-solid fa-lock text-[8px]"></i>
                                     <span>AES-256</span>
@@ -517,17 +535,17 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     </div>
 
     <!-- Official Signatures Block (Page-break protected) -->
-    <div class="print-signature-block mt-8 pt-6 grid grid-cols-2 gap-8 text-xs text-slate-700 dark:text-slate-300">
+    <div class="print-signature-block mt-8 pt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 text-xs text-slate-700 dark:text-slate-300">
         <div>
             <p class="text-slate-400 dark:text-slate-500 mb-8">Prepared and Certified by:</p>
-            <p class="font-bold border-t border-slate-300 dark:border-slate-700 pt-1 inline-block min-w-[220px] text-slate-900 dark:text-white">
+            <p class="font-bold border-t border-slate-300 dark:border-slate-700 pt-1 inline-block w-full sm:w-auto sm:min-w-[220px] text-slate-900 dark:text-white">
                 <?= htmlspecialchars($currentUser['full_name']) ?>
             </p>
             <p class="text-[10px] text-slate-400 dark:text-slate-500 font-mono">CICI Department Officer / Auditor</p>
         </div>
-        <div class="text-right">
+        <div class="sm:text-right">
             <p class="text-slate-400 dark:text-slate-500 mb-8">Attested Compliance:</p>
-            <p class="font-bold border-t border-slate-300 dark:border-slate-700 pt-1 inline-block min-w-[220px] text-slate-900 dark:text-white">
+            <p class="font-bold border-t border-slate-300 dark:border-slate-700 pt-1 inline-block w-full sm:w-auto sm:min-w-[220px] text-slate-900 dark:text-white">
                 REPUBLIC ACT NO. 10173
             </p>
             <p class="text-[10px] text-slate-400 dark:text-slate-500 font-mono">Data Privacy Act &amp; AACCUP Quality Standard</p>
