@@ -9,9 +9,25 @@ $dateFrom = $dateFrom ?? '';
 $dateTo = $dateTo ?? '';
 $issuedYear = $issuedYear ?? '';
 $scope = $scope ?? ($_GET['scope'] ?? 'All');
-$viewMode = $viewMode ?? 'table';
+$viewMode = in_array($viewMode ?? '', ['grid', 'table'], true) ? $viewMode : 'grid';
 $folderFilter = $folderFilter ?? 'all';
 $folders = $folders ?? [];
+$folderLookup = [];
+foreach ($folders as $f) {
+    $folderLookup[(int)$f['id']] = $f['name'] ?? 'Folder';
+}
+
+if (!function_exists('renderFolderIndicatorBadge')) {
+    function renderFolderIndicatorBadge(array $cert, array $folderLookup, string $viewMode): string {
+        $fId = !empty($cert['folder_id']) ? (int)$cert['folder_id'] : 0;
+        if ($fId > 0) {
+            $fName = $folderLookup[$fId] ?? 'In Folder';
+            $url = 'vault.php?folder_id=' . $fId . '&view=' . urlencode($viewMode);
+            return '<a href="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '" title="Filed inside folder: ' . htmlspecialchars($fName, ENT_QUOTES, 'UTF-8') . '" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-colors"><i class="fa-solid fa-folder text-amber-500 text-[9px]"></i><span>' . htmlspecialchars($fName, ENT_QUOTES, 'UTF-8') . '</span></a>';
+        }
+        return '<span title="Not yet placed in any folder" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700/80"><i class="fa-regular fa-folder text-[9px]"></i><span>Unfiled</span></span>';
+    }
+}
 $currentFolder = $currentFolder ?? null;
 $availableYears = $availableYears ?? [];
 $facultyMembers = $facultyMembers ?? [];
@@ -257,7 +273,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                 <i class="fa-solid fa-folder <?= $fClasses['icon'] ?> text-base"></i>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <div class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" title="<?= htmlspecialchars($fName) ?>">
+                                <div class="text-xs font-bold text-slate-800 dark:text-slate-100 whitespace-normal break-words group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" title="<?= htmlspecialchars($fName) ?>">
                                     <?= htmlspecialchars($fName) ?>
                                 </div>
                                 <span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-bold tabular-nums <?= $fClasses['badge'] ?> mt-0.5">
@@ -519,23 +535,22 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     </div>
 <?php elseif ($viewMode === 'table'): ?>
     <!-- Table View (Requirement 5 & 6) -->
-    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
-        <div class="overflow-x-auto">
+    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-visible transition-colors">
+        <div class="w-full">
             <table class="w-full text-left text-xs">
                 <thead class="bg-slate-50 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold">
                     <tr>
-                        <th class="p-3 w-10 text-center">
+                        <th class="px-2.5 py-2.5 w-9 text-center">
                             <input type="checkbox" onchange="toggleSelectAll(this)" class="rounded border-slate-300 dark:border-slate-600 dark:bg-slate-800 text-blue-600 accent-blue-600 focus:ring-blue-500 w-4 h-4 cursor-pointer">
                         </th>
-                        <th class="p-3 w-12 text-slate-400 font-mono">#</th>
-                        <th class="p-3">Document Title</th>
-                        <th class="p-3"><?= $isDean ? 'Certificate Holder / Lead Author' : 'Authorship & Attribution' ?></th>
-                        <th class="p-3">Cert No. / Ref</th>
-                        <th class="p-3">Date Issued</th>
-                        <th class="p-3">Issuing Authority</th>
-                        <th class="p-3">Category</th>
-                        <th class="p-3 text-center">Status</th>
-                        <th class="p-3 text-right">Actions</th>
+                        <th class="hidden md:table-cell px-2.5 py-2.5 w-9 text-slate-400 font-mono">#</th>
+                        <th class="px-2.5 py-2.5">Document Title</th>
+                        <th class="hidden md:table-cell px-2.5 py-2.5"><?= $isDean ? 'Certificate Holder / Lead Author' : 'Authorship & Attribution' ?></th>
+                        <th class="hidden md:table-cell px-2.5 py-2.5">Cert No. / Ref</th>
+                        <th class="hidden md:table-cell px-2.5 py-2.5">Date Issued</th>
+                        <th class="hidden md:table-cell px-2.5 py-2.5">Issuing Authority</th>
+                        <th class="hidden md:table-cell px-2.5 py-2.5">Category</th>
+                        <th class="px-2.5 py-2.5 text-right">Actions</th>
                     </tr>
                 </thead>
                 <tbody id="vaultTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-[11px]">
@@ -543,13 +558,14 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                         <?php
                             $isOwner = ((int)$cert['faculty_id'] === (int)$currentUser['id']);
                             $isCoAuthor = !$isDean && !$isOwner;
+                            $place = !empty($cert['place_issued']) ? $cert['place_issued'] : (!empty($cert['venue']) ? $cert['venue'] : '');
                         ?>
-                        <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors group <?= $isCoAuthor ? 'bg-purple-50/30 dark:bg-purple-950/10' : '' ?>">
-                            <td class="p-3 text-center">
+                        <tr class="hover:bg-blue-50/70 dark:hover:bg-[#152344] transition-colors duration-150 group <?= $isCoAuthor ? 'bg-purple-50/30 dark:bg-purple-950/10 hover:bg-purple-50/70 dark:hover:bg-purple-950/30' : '' ?>">
+                            <td class="px-2.5 py-2.5 text-center align-top transition-shadow duration-150 <?= $isCoAuthor ? 'group-hover:shadow-[inset_3px_0_0_0_#a855f7]' : 'group-hover:shadow-[inset_3px_0_0_0_#3b82f6]' ?>">
                                 <input type="checkbox" name="record_select" value="<?= $cert['id'] ?>" onchange="updateSelectionBar()" class="record-checkbox rounded border-slate-300 dark:border-slate-600 dark:bg-slate-800 text-blue-600 accent-blue-600 focus:ring-blue-500 w-4 h-4 cursor-pointer">
                             </td>
-                            <td class="p-3 font-mono text-slate-400 font-bold"><?= $idx + 1 ?></td>
-                            <td class="p-3 font-bold text-slate-900 dark:text-slate-100 max-w-xs">
+                            <td class="hidden md:table-cell px-2.5 py-2.5 font-mono text-slate-400 font-bold align-top"><?= $idx + 1 ?></td>
+                            <td class="px-2.5 py-2.5 font-bold text-slate-900 dark:text-slate-100 whitespace-normal break-words align-top">
                                 <div class="flex items-center gap-1.5 flex-wrap mb-1">
                                     <?php if ($isCoAuthor): ?>
                                         <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-300 dark:border-purple-800" title="You are listed as a contributing co-author on this document">
@@ -565,22 +581,47 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                 </div>
                                 <button type="button"
                                         onclick="openDocPreview(<?= (int)$cert['id'] ?>, <?= htmlspecialchars(json_encode($cert['title']), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['issuer'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['date_issued'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['category'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['cert_number'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['scope'] ?? 'Institutional'), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['indexing'] ?? 'None'), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['place_issued'] ?? ($cert['venue'] ?? '')), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode(resolveAaccupArea($cert['accreditation_area'] ?? '', $cert['category'] ?? '')), ENT_QUOTES, 'UTF-8') ?>)"
-                                        class="text-left hover:text-blue-600 dark:hover:text-blue-400 font-semibold transition-colors line-clamp-1 cursor-pointer"
+                                        class="text-left hover:text-blue-600 dark:hover:text-blue-400 font-semibold transition-colors whitespace-normal break-words cursor-pointer"
                                         title="Preview <?= htmlspecialchars($cert['title']) ?>">
                                     <?= htmlspecialchars($cert['title']) ?>
                                 </button>
-                                <div class="flex items-center gap-1.5 text-[10px] text-slate-400 font-mono mt-0.5">
+                                <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400 font-mono mt-1">
                                     <span><?= strtoupper(htmlspecialchars($cert['file_type'])) ?></span>
                                     <span>&bull;</span>
                                     <span><?= round(($cert['file_size'] ?? 1024) / 1024) ?> KB</span>
+                                    <span class="font-sans"><?= renderFolderIndicatorBadge($cert, $folderLookup, $viewMode) ?></span>
+                                </div>
+                                <!-- Mobile inline metadata (< md) -->
+                                <div class="md:hidden mt-2 space-y-1 text-[10px] font-normal text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-1.5">
+                                    <div>
+                                        <span class="text-slate-400">Author:</span>
+                                        <strong class="text-slate-800 dark:text-slate-200"><?= htmlspecialchars($isDean || $isCoAuthor ? ($cert['faculty_name'] ?? '') : $currentUser['full_name']) ?></strong>
+                                    </div>
+                                    <?php if (!empty($cert['issuer'])): ?>
+                                        <div class="whitespace-normal break-words"><span class="text-slate-400">Issuer:</span> <?= htmlspecialchars($cert['issuer']) ?></div>
+                                    <?php endif; ?>
+                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono">
+                                        <span><?= htmlspecialchars(DateHelper::formatDate($cert['date_issued'] ?? null)) ?></span>
+                                        <?php if (!empty($cert['cert_number'])): ?>
+                                            <span>&bull; Ref: <?= htmlspecialchars($cert['cert_number']) ?></span>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold inline-flex items-center gap-1 <?= CategoryService::getBadgeClass($cert['category'] ?? '') ?>">
+                                            <i class="<?= CategoryService::getIcon($cert['category'] ?? '') ?> text-[9px]"></i>
+                                            <span><?= htmlspecialchars(CategoryService::getShortLabel($cert['category'] ?? '')) ?></span>
+                                        </span>
+                                        <?= renderScopeBadge($cert['scope'] ?? 'Institutional') ?>
+                                        <?= renderIndexingBadge($cert['indexing'] ?? '', $cert['category'] ?? '') ?>
+                                    </div>
                                 </div>
                             </td>
-                            <td class="p-3">
+                            <td class="hidden md:table-cell px-2.5 py-2.5 whitespace-normal break-words align-top">
                                 <?php if ($isDean): ?>
-                                    <span class="font-bold text-slate-800 dark:text-slate-200 block"><?= htmlspecialchars($cert['faculty_name']) ?></span>
-                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 block"><?= htmlspecialchars($cert['academic_rank'] ?? 'CICI Faculty') ?></span>
+                                    <span class="font-bold text-slate-800 dark:text-slate-200 block whitespace-normal break-words"><?= htmlspecialchars($cert['faculty_name']) ?></span>
+                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 block whitespace-normal break-words"><?= htmlspecialchars($cert['academic_rank'] ?? 'CICI Faculty') ?></span>
                                     <?php if (!empty($cert['co_authors'])): ?>
-                                        <span class="text-[9px] text-purple-600 dark:text-purple-400 font-medium block mt-0.5 truncate max-w-[150px]" title="Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
+                                        <span class="text-[9px] text-purple-600 dark:text-purple-400 font-medium block mt-0.5 whitespace-normal break-words" title="Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
                                             <i class="fa-solid fa-users text-[8px] mr-1"></i>Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>
                                         </span>
                                     <?php endif; ?>
@@ -592,46 +633,45 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                         </div>
                                         <div class="text-[10px] text-slate-600 dark:text-slate-300">
                                             <span class="text-slate-400 dark:text-slate-500 text-[9px] block">Uploaded by Lead Author:</span>
-                                            <strong class="text-slate-800 dark:text-slate-200 block truncate max-w-[150px]" title="<?= htmlspecialchars($cert['faculty_name']) ?>"><?= htmlspecialchars($cert['faculty_name']) ?></strong>
+                                            <strong class="text-slate-800 dark:text-slate-200 block whitespace-normal break-words" title="<?= htmlspecialchars($cert['faculty_name']) ?>"><?= htmlspecialchars($cert['faculty_name']) ?></strong>
                                         </div>
                                         <?php if (!empty($cert['co_authors'])): ?>
-                                            <div class="text-[9px] text-purple-600 dark:text-purple-400 font-medium truncate pt-0.5 max-w-[150px]" title="All Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
+                                            <div class="text-[9px] text-purple-600 dark:text-purple-400 font-medium pt-0.5 whitespace-normal break-words" title="All Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
                                                 <i class="fa-solid fa-users text-[8px] mr-1"></i>All: <?= htmlspecialchars($cert['co_authors']) ?>
                                             </div>
                                         <?php endif; ?>
                                     </div>
                                 <?php else: ?>
                                     <div class="space-y-0.5">
-                                        <span class="font-bold text-slate-800 dark:text-slate-200 block"><?= htmlspecialchars($currentUser['full_name']) ?> <span class="text-[9px] text-blue-600 dark:text-blue-400 font-bold">(You)</span></span>
-                                        <span class="text-[10px] text-slate-500 dark:text-slate-400 block"><?= htmlspecialchars($cert['academic_rank'] ?? ($profile['academic_rank'] ?? 'Lead Author / Uploader')) ?></span>
+                                        <span class="font-bold text-slate-800 dark:text-slate-200 block whitespace-normal break-words"><?= htmlspecialchars($currentUser['full_name']) ?> <span class="text-[9px] text-blue-600 dark:text-blue-400 font-bold">(You)</span></span>
+                                        <span class="text-[10px] text-slate-500 dark:text-slate-400 block whitespace-normal break-words"><?= htmlspecialchars($cert['academic_rank'] ?? ($profile['academic_rank'] ?? 'Lead Author / Uploader')) ?></span>
                                         <?php if (!empty($cert['co_authors'])): ?>
-                                            <span class="text-[9px] text-purple-600 dark:text-purple-400 font-medium block mt-0.5 truncate max-w-[150px]" title="Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
+                                            <span class="text-[9px] text-purple-600 dark:text-purple-400 font-medium block mt-0.5 whitespace-normal break-words" title="Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
                                                 <i class="fa-solid fa-users text-[8px] mr-1"></i>+<?= htmlspecialchars($cert['co_authors']) ?>
                                             </span>
                                         <?php endif; ?>
                                     </div>
                                 <?php endif; ?>
                             </td>
-                            <td class="p-3 font-mono text-slate-600 dark:text-slate-400">
+                            <td class="hidden md:table-cell px-2.5 py-2.5 font-mono text-slate-600 dark:text-slate-400 whitespace-normal break-all align-top">
                                 <?= !empty($cert['cert_number']) ? htmlspecialchars($cert['cert_number']) : '<span class="text-slate-300 dark:text-slate-600 italic">N/A</span>' ?>
                             </td>
-                            <td class="p-3 font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                            <td class="hidden md:table-cell px-2.5 py-2.5 font-mono text-slate-700 dark:text-slate-300 whitespace-normal break-words align-top">
                                 <span class="font-bold text-blue-950 dark:text-blue-300"><?= htmlspecialchars(DateHelper::formatDate($cert['date_issued'] ?? null)) ?></span>
                             </td>
-                            <td class="p-3 text-slate-600 dark:text-slate-400 max-w-[150px]">
-                                <div class="truncate font-medium" title="<?= htmlspecialchars($cert['issuer']) ?>"><?= htmlspecialchars($cert['issuer']) ?></div>
-                                <?php $place = !empty($cert['place_issued']) ? $cert['place_issued'] : (!empty($cert['venue']) ? $cert['venue'] : ''); ?>
+                            <td class="hidden md:table-cell px-2.5 py-2.5 text-slate-600 dark:text-slate-400 whitespace-normal break-words align-top">
+                                <div class="font-medium whitespace-normal break-words" title="<?= htmlspecialchars($cert['issuer']) ?>"><?= htmlspecialchars($cert['issuer']) ?></div>
                                 <?php if ($place): ?>
-                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5 truncate" title="Venue / Place: <?= htmlspecialchars($place) ?>">
-                                        <i class="fa-solid fa-location-dot text-rose-500 text-[9px] flex-shrink-0"></i>
+                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 flex items-start gap-1 mt-0.5 whitespace-normal break-words" title="Venue / Place: <?= htmlspecialchars($place) ?>">
+                                        <i class="fa-solid fa-location-dot text-rose-500 text-[9px] flex-shrink-0 mt-0.5"></i>
                                         <span><?= htmlspecialchars($place) ?></span>
                                     </span>
                                 <?php endif; ?>
                             </td>
-                            <td class="p-3 whitespace-nowrap">
+                            <td class="hidden md:table-cell px-2.5 py-2.5 whitespace-normal break-words align-top">
                                 <div class="flex flex-col gap-1 items-start">
-                                    <span class="px-2.5 py-1 rounded-md text-xs font-bold inline-flex items-center gap-1.5 <?= CategoryService::getBadgeClass($cert['category'] ?? '') ?>">
-                                        <i class="<?= CategoryService::getIcon($cert['category'] ?? '') ?> text-[10px]"></i>
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold inline-flex items-center gap-1 whitespace-normal <?= CategoryService::getBadgeClass($cert['category'] ?? '') ?>">
+                                        <i class="<?= CategoryService::getIcon($cert['category'] ?? '') ?> text-[10px] flex-shrink-0"></i>
                                         <span><?= htmlspecialchars(CategoryService::getShortLabel($cert['category'] ?? '')) ?></span>
                                     </span>
                                     <div class="flex items-center gap-1 flex-wrap">
@@ -640,44 +680,52 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                     </div>
                                 </div>
                             </td>
-                            <td class="p-3 text-center whitespace-nowrap">
-                                <span class="inline-flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800 text-[10px] font-bold">
-                                    <i class="fa-solid fa-lock text-[8px]"></i>
-                                    <span>AES-256</span>
-                                </span>
-                            </td>
-                            <td class="p-3 text-right whitespace-nowrap">
-                                <div class="inline-flex items-center gap-1">
+                            <td class="px-2.5 py-2.5 text-right align-top whitespace-nowrap">
+                                <div class="inline-flex items-center justify-end gap-1.5 relative">
                                     <button type="button"
                                             onclick="openDocPreview(<?= (int)$cert['id'] ?>, <?= htmlspecialchars(json_encode($cert['title']), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['issuer'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['date_issued'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['category'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['cert_number'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['scope'] ?? 'Institutional'), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['indexing'] ?? 'None'), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['place_issued'] ?? ($cert['venue'] ?? '')), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode(resolveAaccupArea($cert['accreditation_area'] ?? '', $cert['category'] ?? '')), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode(strtolower(ltrim($cert['file_type'] ?? 'pdf', '.'))), ENT_QUOTES, 'UTF-8') ?>)"
-                                            class="px-2.5 py-1 rounded bg-[#0d2342] dark:bg-slate-800 hover:bg-[#14335e] dark:hover:bg-slate-700 text-white text-[10px] font-bold inline-flex items-center gap-1 shadow-sm border border-transparent dark:border-slate-700 transition-all cursor-pointer"
+                                            class="px-2.5 py-1.5 rounded-lg bg-[#0d2342] dark:bg-slate-800 hover:bg-[#14335e] dark:hover:bg-slate-700 text-white text-[10px] font-bold inline-flex items-center gap-1 shadow-sm border border-transparent dark:border-slate-700 transition-all cursor-pointer"
                                             title="Preview Document In-App">
                                         <i class="fa-regular fa-eye"></i>
                                         <span>View</span>
                                     </button>
-                                    <a href="view_document.php?id=<?= $cert['id'] ?>&download=1&format=pdf"
-                                       class="touch-target p-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 text-xs transition-all"
-                                       title="Download PDF">
-                                        <i class="fa-solid fa-file-pdf"></i>
-                                    </a>
-                                    <?php if (strtolower(ltrim($cert['file_type'] ?? '', '.')) === 'docx'): ?>
-                                    <a href="view_document.php?id=<?= $cert['id'] ?>&download=1&format=docx"
-                                       class="touch-target p-1 rounded bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/70 text-blue-600 dark:text-blue-400 text-xs transition-all"
-                                       title="Download Editable Word (.docx)">
-                                        <i class="fa-solid fa-file-word"></i>
-                                    </a>
-                                    <?php endif; ?>
-                                    <button type="button"
-                                            onclick="openMoveModal([<?= (int)$cert['id'] ?>], <?= htmlspecialchars(json_encode($cert['title']), ENT_QUOTES, 'UTF-8') ?>, <?= !empty($cert['folder_id']) ? (int)$cert['folder_id'] : 'null' ?>)"
-                                            class="touch-target p-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 text-xs transition-all cursor-pointer"
-                                            title="Move to Folder">
-                                        <i class="fa-solid fa-folder-open"></i>
-                                    </button>
-                                    <button type="button" onclick="confirmDelete(<?= (int)$cert['id'] ?>, <?= htmlspecialchars(json_encode($cert['title']), ENT_QUOTES, 'UTF-8') ?>, <?= $isCoAuthor ? 'true' : 'false' ?>, <?= htmlspecialchars(json_encode($cert['faculty_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>)"
-                                            class="touch-target p-1 rounded hover:bg-rose-50 dark:hover:bg-rose-950/60 <?= $isCoAuthor ? 'text-purple-500 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300' : 'text-slate-400 hover:text-rose-600 dark:hover:text-rose-400' ?> transition-colors cursor-pointer"
-                                            title="<?= $isCoAuthor ? 'Remove from My Vault (Disassociate Co-Authorship)' : 'Permanently Delete Record' ?>">
-                                        <i class="<?= $isCoAuthor ? 'fa-solid fa-user-minus' : 'fa-regular fa-trash-can' ?>"></i>
-                                    </button>
+                                    <div class="relative inline-block text-left">
+                                        <button type="button"
+                                                onclick="toggleRowActionMenu(event, <?= (int)$cert['id'] ?>)"
+                                                class="px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs transition-colors cursor-pointer"
+                                                aria-haspopup="true"
+                                                title="More Actions">
+                                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                                        </button>
+                                        <div id="row-action-menu-<?= (int)$cert['id'] ?>"
+                                             class="row-action-menu hidden absolute right-0 <?= ($idx >= count($records) - 2 && count($records) > 2) ? 'bottom-full mb-1.5' : 'top-full mt-1.5' ?> w-48 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f1b33] shadow-xl py-1.5 z-50 text-left">
+                                            <a href="view_document.php?id=<?= $cert['id'] ?>&download=1&format=pdf"
+                                               class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
+                                                <i class="fa-solid fa-file-pdf text-rose-500 w-3.5"></i>
+                                                <span>Download PDF</span>
+                                            </a>
+                                            <?php if (strtolower(ltrim($cert['file_type'] ?? '', '.')) === 'docx'): ?>
+                                            <a href="view_document.php?id=<?= $cert['id'] ?>&download=1&format=docx"
+                                               class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
+                                                <i class="fa-solid fa-file-word text-blue-500 w-3.5"></i>
+                                                <span>Download Word (.docx)</span>
+                                            </a>
+                                            <?php endif; ?>
+                                            <button type="button"
+                                                    onclick="closeAllRowActionMenus(); openMoveModal([<?= (int)$cert['id'] ?>], <?= htmlspecialchars(json_encode($cert['title']), ENT_QUOTES, 'UTF-8') ?>, <?= !empty($cert['folder_id']) ? (int)$cert['folder_id'] : 'null' ?>)"
+                                                    class="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors text-left cursor-pointer">
+                                                <i class="fa-solid fa-folder-open text-amber-500 w-3.5"></i>
+                                                <span>Move to Folder</span>
+                                            </button>
+                                            <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
+                                            <button type="button"
+                                                    onclick="closeAllRowActionMenus(); confirmDelete(<?= (int)$cert['id'] ?>, <?= htmlspecialchars(json_encode($cert['title']), ENT_QUOTES, 'UTF-8') ?>, <?= $isCoAuthor ? 'true' : 'false' ?>, <?= htmlspecialchars(json_encode($cert['faculty_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>)"
+                                                    class="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold <?= $isCoAuthor ? 'text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/40' : 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40' ?> transition-colors text-left cursor-pointer">
+                                                <i class="<?= $isCoAuthor ? 'fa-solid fa-user-minus' : 'fa-regular fa-trash-can' ?> w-3.5"></i>
+                                                <span><?= $isCoAuthor ? 'Remove from My Vault' : 'Delete Record' ?></span>
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             </td>
                         </tr>
@@ -694,7 +742,8 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 $isOwner = ((int)$cert['faculty_id'] === (int)$currentUser['id']);
                 $isCoAuthor = !$isDean && !$isOwner;
             ?>
-            <div style="--stagger-i: <?= (int)$cardIdx ?>" class="stagger-item bg-white dark:bg-[#111c36] rounded-xl border <?= $isCoAuthor ? 'border-purple-200 dark:border-purple-900/60 ring-1 ring-purple-100 dark:ring-purple-900/30' : 'border-slate-200 dark:border-slate-800' ?> p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+            <div style="--stagger-i: <?= (int)$cardIdx ?>" class="stagger-item relative overflow-hidden bg-white dark:bg-[#111c36] dark:hover:bg-[#152344] rounded-xl border <?= $isCoAuthor ? 'border-purple-200 dark:border-purple-900/60 ring-1 ring-purple-100 dark:ring-purple-900/30 hover:border-purple-400 dark:hover:border-purple-500/70' : 'border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500/70' ?> p-4 shadow-sm hover:shadow-lg hover:shadow-slate-900/10 dark:hover:shadow-black/40 hover:-translate-y-1 transition-all duration-200 ease-out flex flex-col justify-between group">
+                <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[3px] <?= $isCoAuthor ? 'bg-purple-500' : 'bg-blue-500' ?> opacity-0 group-hover:opacity-100 transition-opacity duration-200"></span>
                 <div>
                     <!-- Card Header -->
                     <div class="flex items-start justify-between gap-2 mb-2">
@@ -730,7 +779,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                     </div>
 
                     <!-- Title -->
-                    <h3 class="text-xs font-bold text-slate-900 dark:text-slate-100 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" title="<?= htmlspecialchars($cert['title']) ?>">
+                    <h3 class="text-xs font-bold text-slate-900 dark:text-slate-100 whitespace-normal break-words group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" title="<?= htmlspecialchars($cert['title']) ?>">
                         <?= htmlspecialchars($cert['title']) ?>
                     </h3>
 
@@ -746,26 +795,23 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                             </div>
                             <div class="text-[10px] text-slate-600 dark:text-slate-300">
                                 <span class="text-slate-500 dark:text-slate-400 text-[9px] block">Uploaded by Lead Author:</span>
-                                <strong class="text-slate-800 dark:text-slate-200 block truncate" title="<?= htmlspecialchars($cert['faculty_name']) ?>"><?= htmlspecialchars($cert['faculty_name']) ?></strong>
+                                <strong class="text-slate-800 dark:text-slate-200 block whitespace-normal break-words" title="<?= htmlspecialchars($cert['faculty_name']) ?>"><?= htmlspecialchars($cert['faculty_name']) ?></strong>
                             </div>
                             <?php if (!empty($cert['co_authors'])): ?>
-                                <p class="text-[9px] text-purple-700 dark:text-purple-400 font-medium truncate pt-0.5" title="All Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
+                                <p class="text-[9px] text-purple-700 dark:text-purple-400 font-medium whitespace-normal break-words pt-0.5" title="All Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
                                     <i class="fa-solid fa-users text-[8px] mr-1"></i>Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>
                                 </p>
                             <?php endif; ?>
                         </div>
                     <?php else: ?>
                         <div class="mt-2 space-y-0.5">
-                            <p class="text-[11px] text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
-                                <i class="fa-solid fa-user-graduate text-[10px] text-indigo-400"></i>
-                                <span>Lead Author: <strong class="text-slate-800 dark:text-slate-200"><?= htmlspecialchars($cert['faculty_name'] ?? $currentUser['full_name']) ?></strong></span>
-                                <?php if (!$isDean && $isOwner): ?>
-                                    <span class="text-[9px] font-bold text-blue-600 dark:text-blue-400">(You)</span>
-                                <?php endif; ?>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-1.5">
+                                <i class="fa-solid fa-user-graduate text-[10px] text-indigo-400 mt-0.5 flex-shrink-0"></i>
+                                <span class="whitespace-normal break-words">Lead Author: <strong class="text-slate-800 dark:text-slate-200"><?= htmlspecialchars($cert['faculty_name'] ?? $currentUser['full_name']) ?></strong><?php if (!$isDean && $isOwner): ?> <span class="text-[9px] font-bold text-blue-600 dark:text-blue-400">(You)</span><?php endif; ?></span>
                             </p>
                             <?php if (!empty($cert['co_authors'])): ?>
-                                <p class="text-[10px] text-purple-600 dark:text-purple-400 flex items-center gap-1.5 truncate" title="Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
-                                    <i class="fa-solid fa-users text-[9px]"></i>
+                                <p class="text-[10px] text-purple-600 dark:text-purple-400 flex items-start gap-1.5 whitespace-normal break-words" title="Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
+                                    <i class="fa-solid fa-users text-[9px] mt-0.5 flex-shrink-0"></i>
                                     <span>Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?></span>
                                 </p>
                             <?php endif; ?>
@@ -774,23 +820,23 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
                     <!-- Cert No. -->
                     <?php if (!empty($cert['cert_number'])): ?>
-                        <p class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-2 flex items-center gap-1.5">
-                            <i class="fa-solid fa-hashtag text-[9px] text-slate-400"></i>
+                        <p class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-2 flex items-start gap-1.5 whitespace-normal break-all">
+                            <i class="fa-solid fa-hashtag text-[9px] text-slate-400 mt-0.5 flex-shrink-0"></i>
                             <span>Ref: <?= htmlspecialchars($cert['cert_number']) ?></span>
                         </p>
                     <?php endif; ?>
 
                     <!-- Issuer -->
-                    <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1 flex items-center gap-1.5">
-                        <i class="fa-solid fa-building-columns text-[10px] text-slate-400"></i>
-                        <span class="truncate"><?= htmlspecialchars($cert['issuer']) ?></span>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1 flex items-start gap-1.5">
+                        <i class="fa-solid fa-building-columns text-[10px] text-slate-400 mt-0.5 flex-shrink-0"></i>
+                        <span class="whitespace-normal break-words"><?= htmlspecialchars($cert['issuer']) ?></span>
                     </p>
 
                     <!-- Place Issued / Venue -->
                     <?php $place = !empty($cert['place_issued']) ? $cert['place_issued'] : (!empty($cert['venue']) ? $cert['venue'] : ''); ?>
                     <?php if ($place): ?>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5 truncate" title="Venue / Place: <?= htmlspecialchars($place) ?>">
-                            <i class="fa-solid fa-location-dot text-[10px] text-rose-500"></i>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 flex items-start gap-1.5 whitespace-normal break-words" title="Venue / Place: <?= htmlspecialchars($place) ?>">
+                            <i class="fa-solid fa-location-dot text-[10px] text-rose-500 mt-0.5 flex-shrink-0"></i>
                             <span>Venue / Place: <strong class="text-slate-700 dark:text-slate-300"><?= htmlspecialchars($place) ?></strong></span>
                         </p>
                     <?php endif; ?>
@@ -800,6 +846,11 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                         <i class="fa-regular fa-calendar-check text-[10px] text-blue-600"></i>
                         <span>Date Issued: <strong class="text-slate-800 dark:text-slate-200 font-mono"><?= htmlspecialchars(DateHelper::formatDate($cert['date_issued'] ?? null)) ?></strong></span>
                     </p>
+
+                    <!-- Folder Status Indicator -->
+                    <div class="mt-2">
+                        <?= renderFolderIndicatorBadge($cert, $folderLookup, $viewMode) ?>
+                    </div>
                 </div>
 
                 <!-- Card Actions matching Figure D.2 -->
@@ -1191,7 +1242,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 <img src="assets/images/isufst_logo.png" alt="ISUFST Official Seal" class="max-w-full max-h-full object-contain">
             </div>
             <div class="min-w-0 flex-1">
-                <h3 id="docPreviewTitle" class="text-xs sm:text-base font-extrabold text-slate-900 dark:text-white truncate">Document Preview</h3>
+                <h3 id="docPreviewTitle" class="text-xs sm:text-base font-extrabold text-slate-900 dark:text-white whitespace-normal break-words">Document Preview</h3>
                 <div id="docPreviewMeta" class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 flex-wrap mt-0.5">
                     <!-- Badges populated dynamically via openDocPreview -->
                 </div>
@@ -1526,6 +1577,24 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             submitBtn.disabled = false;
         }
     }
+
+    function closeAllRowActionMenus() {
+        document.querySelectorAll('.row-action-menu').forEach((menu) => menu.classList.add('hidden'));
+    }
+
+    function toggleRowActionMenu(event, certId) {
+        event.stopPropagation();
+        const target = document.getElementById('row-action-menu-' + certId);
+        if (!target) return;
+        const wasHidden = target.classList.contains('hidden');
+        closeAllRowActionMenus();
+        if (wasHidden) target.classList.remove('hidden');
+    }
+
+    document.addEventListener('click', closeAllRowActionMenus);
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAllRowActionMenus();
+    });
 </script>
 
 <?php require_once __DIR__ . '/../layouts/layout_end.php'; ?>

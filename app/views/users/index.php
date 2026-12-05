@@ -103,17 +103,17 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
 <!-- Users Table -->
 <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
-    <div class="overflow-x-auto">
+    <div class="w-full">
         <table class="w-full text-left text-xs border-collapse">
             <thead>
                 <tr class="bg-slate-50 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider">
-                    <th class="p-3">User & Profile</th>
-                    <th class="p-3">Role</th>
-                    <th class="p-3">Rank & Department</th>
-                    <th class="p-3">Employee ID</th>
-                    <th class="p-3 text-center">Archived Assets</th>
-                    <th class="p-3 text-center">Status</th>
-                    <th class="p-3 text-right">Actions</th>
+                    <th class="py-2.5 px-2.5 whitespace-normal break-words">User & Profile</th>
+                    <th class="py-2.5 px-2.5 hidden sm:table-cell whitespace-normal break-words">Role</th>
+                    <th class="py-2.5 px-2.5 hidden lg:table-cell whitespace-normal break-words">Rank & Department</th>
+                    <th class="py-2.5 px-2.5 hidden xl:table-cell whitespace-normal break-words">Employee ID</th>
+                    <th class="py-2.5 px-2.5 hidden md:table-cell text-center whitespace-normal break-words">Archived Assets</th>
+                    <th class="py-2.5 px-2.5 hidden sm:table-cell text-center whitespace-normal break-words">Status</th>
+                    <th class="py-2.5 px-2.5 text-right whitespace-normal">Actions</th>
                 </tr>
             </thead>
             <tbody id="users-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
@@ -130,8 +130,8 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                         $isSelf = (int)$u['id'] === (int)$currentUser['id'];
                     ?>
                         <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors <?= !$isActive ? 'bg-rose-50/30 dark:bg-rose-950/20' : '' ?>">
-                            <td class="p-3">
-                                <div class="flex items-center gap-2.5">
+                            <td class="py-2.5 px-2.5 whitespace-normal break-words">
+                                <div class="flex items-start sm:items-center gap-2.5 min-w-0">
                                     <?php $rowAvatar = (!empty($u['avatar_path']) && is_file(BASE_DIR . '/public/' . $u['avatar_path'])) ? $u['avatar_path'] : ''; ?>
                                     <div class="w-8 h-8 rounded-full overflow-hidden <?= $u['role'] === 'dean' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300' ?> flex items-center justify-center font-bold text-xs flex-shrink-0 shadow-inner">
                                         <?php if ($rowAvatar): ?>
@@ -140,49 +140,66 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                             <?= htmlspecialchars(mb_strtoupper(mb_substr($u['full_name'] ?? 'U', 0, 1, 'UTF-8')), ENT_QUOTES, 'UTF-8') ?>
                                         <?php endif; ?>
                                     </div>
-                                    <div>
-                                        <strong class="text-slate-900 dark:text-slate-100 block"><?= htmlspecialchars($u['full_name']) ?></strong>
-                                        <span class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">@<?= htmlspecialchars($u['username']) ?> &bull; <?= htmlspecialchars($u['email'] ?? 'No email') ?></span>
+                                    <div class="min-w-0 flex-1">
+                                        <strong class="text-slate-900 dark:text-slate-100 block break-words"><?= htmlspecialchars($u['full_name']) ?></strong>
+                                        <span class="text-[11px] text-slate-500 dark:text-slate-400 font-mono block break-all">@<?= htmlspecialchars($u['username']) ?> &bull; <?= htmlspecialchars($u['email'] ?? 'No email') ?></span>
+                                        <div class="xl:hidden flex flex-wrap items-center gap-1.5 mt-1 text-[10px]">
+                                            <span class="sm:hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-bold uppercase <?= $u['role'] === 'dean' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800' : 'bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800' ?>">
+                                                <?= strtoupper($u['role']) ?>
+                                            </span>
+                                            <span class="sm:hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full font-bold <?= $isActive ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800' ?>">
+                                                <?= $isActive ? 'Active' : 'Suspended' ?>
+                                            </span>
+                                            <span class="lg:hidden text-slate-600 dark:text-slate-300 font-medium break-words">
+                                                <?= htmlspecialchars($u['academic_rank'] ?? 'Faculty') ?> (<?= htmlspecialchars($u['department'] ?? 'CICI') ?>)
+                                            </span>
+                                            <span class="font-mono text-slate-500 dark:text-slate-400">
+                                                ID: <?= htmlspecialchars($u['employee_id'] ?? 'N/A') ?>
+                                            </span>
+                                            <span class="md:hidden font-mono text-slate-500 dark:text-slate-400">
+                                                &bull; <?= (int)($u['cert_count'] ?? $u['certificate_count'] ?? 0) ?> records
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </td>
 
-                            <td class="p-3">
+                            <td class="py-2.5 px-2.5 hidden sm:table-cell whitespace-normal break-words">
                                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase <?= $u['role'] === 'dean' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800' : 'bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800' ?>">
                                     <i class="fa-solid <?= $u['role'] === 'dean' ? 'fa-shield-halved' : 'fa-user' ?> text-[9px]"></i>
                                     <span><?= strtoupper($u['role']) ?></span>
                                 </span>
                             </td>
 
-                            <td class="p-3">
+                            <td class="py-2.5 px-2.5 hidden lg:table-cell whitespace-normal break-words">
                                 <span class="text-slate-800 dark:text-slate-200 font-medium block"><?= htmlspecialchars($u['academic_rank'] ?? 'Faculty') ?></span>
                                 <span class="text-[10px] text-slate-400 dark:text-slate-500"><?= htmlspecialchars($u['department'] ?? 'CICI') ?></span>
                             </td>
 
-                            <td class="p-3 font-mono text-[11px] text-slate-600 dark:text-slate-400">
+                            <td class="py-2.5 px-2.5 hidden xl:table-cell font-mono text-[11px] text-slate-600 dark:text-slate-400 whitespace-normal break-words">
                                 <?= htmlspecialchars($u['employee_id'] ?? 'N/A') ?>
                             </td>
 
-                            <td class="p-3 text-center">
-                                <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold font-mono text-[10px] border border-slate-200 dark:border-slate-700">
+                            <td class="py-2.5 px-2.5 hidden md:table-cell text-center whitespace-normal break-words">
+                                <span class="inline-block px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold font-mono text-[10px] border border-slate-200 dark:border-slate-700">
                                     <?= (int)($u['cert_count'] ?? $u['certificate_count'] ?? 0) ?> records
                                 </span>
                             </td>
 
-                            <td class="p-3 text-center">
+                            <td class="py-2.5 px-2.5 hidden sm:table-cell text-center whitespace-normal">
                                 <?php if ($isActive): ?>
-                                    <span id="user-status-badge-<?= (int)$u['id'] ?>" class="inline-flex items-center justify-center min-w-[5.25rem] gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 transition-colors">
+                                    <span id="user-status-badge-<?= (int)$u['id'] ?>" class="inline-flex items-center justify-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 transition-colors">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active
                                     </span>
                                 <?php else: ?>
-                                    <span id="user-status-badge-<?= (int)$u['id'] ?>" class="inline-flex items-center justify-center min-w-[5.25rem] gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800 transition-colors">
+                                    <span id="user-status-badge-<?= (int)$u['id'] ?>" class="inline-flex items-center justify-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800 transition-colors">
                                         <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Suspended
                                     </span>
                                 <?php endif; ?>
                             </td>
 
-                            <td class="p-3 text-right">
-                                <div class="inline-flex items-center gap-1.5">
+                            <td class="py-2.5 px-2.5 text-right">
+                                <div class="inline-flex items-center justify-end gap-1">
                                     <button type="button" onclick="openEditUserModal(<?= htmlspecialchars(json_encode($u), ENT_QUOTES, 'UTF-8') ?>)"
                                             class="touch-target p-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs transition-all cursor-pointer"
                                             title="Edit Profile">
@@ -592,10 +609,10 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 const nextActive = !currentlyActive;
                 if (badgeEl) {
                     if (nextActive) {
-                        badgeEl.className = 'inline-flex items-center justify-center min-w-[5.25rem] gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 transition-colors';
+                        badgeEl.className = 'inline-flex items-center justify-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 transition-colors';
                         badgeEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active';
                     } else {
-                        badgeEl.className = 'inline-flex items-center justify-center min-w-[5.25rem] gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800 transition-colors';
+                        badgeEl.className = 'inline-flex items-center justify-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800 transition-colors';
                         badgeEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Suspended';
                     }
                 }

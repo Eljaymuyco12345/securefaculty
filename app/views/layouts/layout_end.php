@@ -93,8 +93,8 @@
                                 </button>
                             </div>
                             <div class="min-w-0">
-                                <span class="font-bold text-slate-900 dark:text-slate-100 block truncate text-xs"><?= htmlspecialchars($modalUser['full_name'] ?? 'Faculty User') ?></span>
-                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-mono block truncate">@<?= htmlspecialchars($modalUser['username'] ?? 'user') ?></span>
+                                <span class="font-bold text-slate-900 dark:text-slate-100 block whitespace-normal break-words text-xs"><?= htmlspecialchars($modalUser['full_name'] ?? 'Faculty User') ?></span>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-mono block whitespace-normal break-words">@<?= htmlspecialchars($modalUser['username'] ?? 'user') ?></span>
                                 <div class="flex items-center gap-2 mt-1">
                                     <button type="button" onclick="document.getElementById('avatarFileInput').click()" class="text-[10px] font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
                                         <i class="fa-solid fa-camera mr-0.5"></i>Change Photo
@@ -129,7 +129,7 @@
                         </div>
                         <div>
                             <span class="text-slate-400 dark:text-slate-500 block text-[10px]">Specialization</span>
-                            <span class="font-semibold text-slate-700 dark:text-slate-200 truncate block" title="<?= htmlspecialchars($modalProfile['specialization'] ?? '') ?>"><?= htmlspecialchars($modalProfile['specialization'] ?? 'N/A') ?></span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-200 whitespace-normal break-words block"><?= htmlspecialchars($modalProfile['specialization'] ?? 'N/A') ?></span>
                         </div>
                     </div>
                     <div class="pt-2.5 mt-2 border-t border-slate-200/80 dark:border-slate-700/60 flex items-center justify-between gap-2">
@@ -1307,7 +1307,7 @@
                 </div>
                 <div class="flex items-center justify-between gap-2">
                     <span class="font-semibold text-slate-500 dark:text-slate-400">Latest File</span>
-                    <span id="cb-last-file" class="font-mono text-[11px] text-slate-600 dark:text-slate-300 truncate"><?= !empty($__cbState['last_backup_file']) ? htmlspecialchars($__cbState['last_backup_file'], ENT_QUOTES, 'UTF-8') : '—' ?></span>
+                    <span id="cb-last-file" class="font-mono text-[11px] text-slate-600 dark:text-slate-300 break-all text-right"><?= !empty($__cbState['last_backup_file']) ? htmlspecialchars($__cbState['last_backup_file'], ENT_QUOTES, 'UTF-8') : '—' ?></span>
                 </div>
             </div>
 

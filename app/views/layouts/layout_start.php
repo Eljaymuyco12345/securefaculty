@@ -599,7 +599,7 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                              class="hidden origin-top-right-menu absolute right-0 mt-2 w-[calc(100vw-1.5rem)] sm:w-72 max-w-[340px] bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl py-2 z-50 text-sm">
                             <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800">
                                 <div class="flex items-center justify-between gap-2">
-                                    <p class="font-bold text-slate-900 dark:text-slate-100 text-sm truncate"><?= htmlspecialchars($currentUser['full_name']) ?></p>
+                                    <p class="font-bold text-slate-900 dark:text-slate-100 text-sm whitespace-normal break-words"><?= htmlspecialchars($currentUser['full_name']) ?></p>
                                     <button type="button" onclick="openSettingsModal(); toggleUserDropdown(false); setTimeout(() => document.getElementById('self_display_name_input')?.focus(), 50);"
                                             title="Change Display Name"
                                             class="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 flex-shrink-0 cursor-pointer font-semibold">
@@ -615,33 +615,16 @@ $searchAction = basename($_SERVER['PHP_SELF']);
 
                             <div class="py-1 text-sm font-medium">
                                 <?php if ($isDean): ?>
-                                    <a href="vault.php" class="flex items-center gap-2.5 px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
-                                        <i class="fa-solid fa-building-columns w-4 text-indigo-500"></i>
-                                        <span>Institutional Department Vault</span>
-                                    </a>
                                     <a href="vault.php?faculty_id=<?= (int)$currentUser['id'] ?>" class="flex items-center gap-2.5 px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
                                         <i class="fa-solid fa-user-check w-4 text-emerald-500"></i>
                                         <span>My Personal Records</span>
-                                    </a>
-                                    <a href="upload.php" class="flex items-center gap-2.5 px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
-                                        <i class="fa-solid fa-cloud-arrow-up w-4 text-slate-400"></i>
-                                        <span>Ingest / Process Document</span>
                                     </a>
                                 <?php else: ?>
                                     <a href="vault.php" class="flex items-center gap-2.5 px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
                                         <i class="fa-solid fa-certificate w-4 text-emerald-500"></i>
                                         <span>My Personal Vault</span>
                                     </a>
-                                    <a href="upload.php" class="flex items-center gap-2.5 px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
-                                        <i class="fa-solid fa-cloud-arrow-up w-4 text-slate-400"></i>
-                                        <span>Ingest New Document</span>
-                                    </a>
                                 <?php endif; ?>
-                                <button type="button" onclick="openSettingsModal(); toggleUserDropdown(false)"
-                                        class="w-full flex items-center gap-2.5 px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors text-left text-sm">
-                                    <i class="fa-solid fa-user-gear w-4 text-slate-400"></i>
-                                    <span>Profile &amp; Account Settings</span>
-                                </button>
                             </div>
 
                             <div class="pt-1 border-t border-slate-100 dark:border-slate-800">

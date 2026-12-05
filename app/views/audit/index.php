@@ -123,16 +123,16 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     </div>
 
     <!-- Audit Ledger Table -->
-    <div class="overflow-x-auto flex-1">
+    <div class="w-full flex-1">
         <table class="w-full text-left text-xs border-collapse" id="auditTable">
             <thead>
                 <tr class="bg-slate-100/80 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-bold text-[11px] border-b border-slate-200 dark:border-slate-800">
-                    <th class="py-2.5 px-3 whitespace-nowrap">Timestamp (UTC)</th>
-                    <th class="py-2.5 px-3">User ID</th>
-                    <th class="py-2.5 px-3">Action Recorded</th>
-                    <th class="py-2.5 px-3">Affected Faculty Record</th>
-                    <th class="py-2.5 px-3">Source IP Address</th>
-                    <th class="py-2.5 px-3 text-center">Cryptographic Integrity</th>
+                    <th class="py-2.5 px-2.5 whitespace-normal break-words">Timestamp (UTC)</th>
+                    <th class="py-2.5 px-2.5 hidden sm:table-cell whitespace-normal break-words">User ID</th>
+                    <th class="py-2.5 px-2.5 whitespace-normal break-words">Action Recorded</th>
+                    <th class="py-2.5 px-2.5 whitespace-normal break-words">Affected Faculty Record</th>
+                    <th class="py-2.5 px-2.5 hidden md:table-cell whitespace-normal break-words">Source IP Address</th>
+                    <th class="py-2.5 px-2.5 hidden sm:table-cell text-center whitespace-normal break-words">Cryptographic Integrity</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-[11px]" id="auditTableBody">
@@ -197,25 +197,36 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                         ?>
                         <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors audit-log-row <?= !$isRecordValid ? 'bg-rose-50/30 dark:bg-rose-950/10' : '' ?>"
                             data-search="<?= strtolower($log['created_at'] . ' ' . $userId . ' ' . $actionLabel . ' ' . $affectedRecord . ' ' . $log['ip_address']) ?>">
-                            <td class="py-2.5 px-3 text-slate-600 dark:text-slate-400 font-mono whitespace-nowrap"><?= htmlspecialchars(DateHelper::formatDateTime($log['created_at'] ?? null)) ?></td>
-                            <td class="py-2.5 px-3 font-bold text-slate-900 dark:text-white font-mono"><?= htmlspecialchars($userId) ?></td>
-                            <td class="py-2.5 px-3">
+                            <td class="py-2.5 px-2.5 text-slate-600 dark:text-slate-400 font-mono whitespace-normal break-words"><?= htmlspecialchars(DateHelper::formatDateTime($log['created_at'] ?? null)) ?></td>
+                            <td class="py-2.5 px-2.5 hidden sm:table-cell font-bold text-slate-900 dark:text-white font-mono whitespace-normal break-words"><?= htmlspecialchars($userId) ?></td>
+                            <td class="py-2.5 px-2.5 whitespace-normal break-words">
                                 <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold border <?= $actionColor ?>">
                                     <?= htmlspecialchars($actionLabel) ?>
                                 </span>
+                                <span class="sm:hidden block mt-1 text-[10px] font-mono font-bold text-slate-600 dark:text-slate-300"><?= htmlspecialchars($userId) ?></span>
                             </td>
-                            <td class="py-2.5 px-3 text-slate-700 dark:text-slate-300 font-medium"><?= htmlspecialchars($affectedRecord) ?></td>
-                            <td class="py-2.5 px-3 text-slate-500 dark:text-slate-400 font-mono"><?= !empty($log['ip_address']) ? htmlspecialchars($log['ip_address']) : '<span class="text-rose-500 italic text-[10px]">Unrecorded / Void</span>' ?></td>
-                            <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                            <td class="py-2.5 px-2.5 text-slate-700 dark:text-slate-300 font-medium whitespace-normal break-words">
+                                <span><?= htmlspecialchars($affectedRecord) ?></span>
+                                <div class="md:hidden flex flex-wrap items-center gap-1.5 mt-1 text-[10px]">
+                                    <span class="font-mono text-slate-500 dark:text-slate-400 break-all">
+                                        IP: <?= !empty($log['ip_address']) ? htmlspecialchars($log['ip_address']) : 'Unrecorded' ?>
+                                    </span>
+                                    <span class="sm:hidden inline-flex items-center gap-1 font-bold <?= $isRecordValid ? 'text-blue-600 dark:text-blue-400' : 'text-rose-600 dark:text-rose-400' ?>">
+                                        &bull; <?= $isRecordValid ? 'Verified' : 'Unverified' ?> #<?= $isRecordValid ? $shortHash : 'mismatch' ?>
+                                    </span>
+                                </div>
+                            </td>
+                            <td class="py-2.5 px-2.5 hidden md:table-cell text-slate-500 dark:text-slate-400 font-mono whitespace-normal break-all"><?= !empty($log['ip_address']) ? htmlspecialchars($log['ip_address']) : '<span class="text-rose-500 italic text-[10px]">Unrecorded / Void</span>' ?></td>
+                            <td class="py-2.5 px-2.5 hidden sm:table-cell text-center whitespace-normal break-words">
                                 <?php if ($isRecordValid): ?>
-                                    <span class="inline-flex items-center gap-1.5 text-[10px] text-blue-600 dark:text-blue-400 font-bold bg-blue-50 dark:bg-blue-950/40 px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-blue-800/60 whitespace-nowrap"
+                                    <span class="inline-flex items-center gap-1.5 text-[10px] text-blue-600 dark:text-blue-400 font-bold bg-blue-50 dark:bg-blue-950/40 px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-blue-800/60"
                                           title="SHA-256 Cryptographic Seal: <?= $entryHash ?> (Log Entry Intact)">
                                         <i class="fa-solid fa-lock text-[9px] text-blue-500"></i>
                                         <span>Verified</span>
                                         <span class="font-mono text-[9px] opacity-70">#<?= $shortHash ?></span>
                                     </span>
                                 <?php else: ?>
-                                    <span class="inline-flex items-center gap-1.5 text-[10px] text-rose-600 dark:text-rose-400 font-bold bg-rose-50 dark:bg-rose-950/40 px-2.5 py-0.5 rounded-full border border-rose-200 dark:border-rose-800/60 ring-1 ring-rose-500/20 shadow-sm whitespace-nowrap"
+                                    <span class="inline-flex items-center gap-1.5 text-[10px] text-rose-600 dark:text-rose-400 font-bold bg-rose-50 dark:bg-rose-950/40 px-2.5 py-0.5 rounded-full border border-rose-200 dark:border-rose-800/60 ring-1 ring-rose-500/20 shadow-sm"
                                           title="Integrity Alert: Cryptographic seal broken or unverified record attributes">
                                         <i class="fa-solid fa-triangle-exclamation text-[9px] text-rose-500"></i>
                                         <span>Unverified</span>

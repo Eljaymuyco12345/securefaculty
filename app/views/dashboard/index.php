@@ -25,12 +25,6 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5 font-medium">Centralized Administrative Oversight & Real-Time Cloud Quota Monitor</p>
     </div>
     <div class="flex flex-wrap items-center gap-2.5">
-        <a href="backup.php"
-           title="Plan B: Generate and download an instant database snapshot for disaster recovery"
-           class="px-3.5 py-2 rounded-lg border border-emerald-300 dark:border-emerald-800/80 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-sm font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-database text-emerald-600 dark:text-emerald-400"></i>
-            <span>Plan B DB Backup</span>
-        </a>
         <button type="button" onclick="openCloudBackupModal(false)"
                 title="Run Google Drive Cloud Backup or configure daily reminder time"
                 class="px-3.5 py-2 rounded-lg border border-sky-300 dark:border-sky-800/80 bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-sm font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer">
@@ -150,18 +144,18 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         </form>
 
         <!-- Data Table matching Figure 4.3 (5 columns, NO Status) -->
-        <div class="overflow-x-auto flex-1">
+        <div class="w-full flex-1">
             <table class="w-full text-left text-sm border-collapse" id="dashboardTable">
                 <thead>
                     <tr class="bg-slate-100/80 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 font-extrabold text-xs uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
-                        <th class="py-3 px-3.5 whitespace-nowrap cursor-pointer hover:text-blue-600 dark:hover:text-blue-400" onclick="sortTableByTimestamp()">
+                        <th class="py-2.5 px-2.5 whitespace-normal break-words cursor-pointer hover:text-blue-600 dark:hover:text-blue-400" onclick="sortTableByTimestamp()">
                             Timestamp
                             <i class="fa-solid fa-sort text-[10px] text-slate-400 ml-1"></i>
                         </th>
-                        <th class="py-3 px-3.5">User ID</th>
-                        <th class="py-3 px-3.5">Action Taken</th>
-                        <th class="py-3 px-3.5">Affected Faculty Record</th>
-                        <th class="py-3 px-3.5">Source IP Address</th>
+                        <th class="py-2.5 px-2.5 hidden sm:table-cell whitespace-normal break-words">User ID</th>
+                        <th class="py-2.5 px-2.5 whitespace-normal break-words">Action Taken</th>
+                        <th class="py-2.5 px-2.5 whitespace-normal break-words">Affected Faculty Record</th>
+                        <th class="py-2.5 px-2.5 hidden md:table-cell whitespace-normal break-words">Source IP Address</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm" id="dashboardTableBody">
@@ -194,11 +188,17 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                             <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors table-row-item"
                                 data-action="<?= strtoupper($actionRaw) ?>"
                                 data-text="<?= strtolower($uid . ' ' . $actionLabel . ' ' . $faculty . ' ' . ($row['ip_address'] ?? '')) ?>">
-                                <td class="py-2.5 px-3.5 text-slate-600 dark:text-slate-400 font-mono text-xs whitespace-nowrap"><?= htmlspecialchars(DateHelper::formatDateTime($row['created_at'] ?? null)) ?></td>
-                                <td class="py-2.5 px-3.5 font-bold text-slate-900 dark:text-slate-100"><?= htmlspecialchars($uid) ?></td>
-                                <td class="py-2.5 px-3.5 text-slate-800 dark:text-slate-200 font-semibold"><?= htmlspecialchars($actionLabel) ?></td>
-                                <td class="py-2.5 px-3.5 text-slate-700 dark:text-slate-300 font-medium"><?= htmlspecialchars($faculty) ?></td>
-                                <td class="py-2.5 px-3.5 text-slate-500 dark:text-slate-400 font-mono text-xs"><?= htmlspecialchars($row['ip_address']) ?></td>
+                                <td class="py-2.5 px-2.5 text-slate-600 dark:text-slate-400 font-mono text-xs whitespace-normal break-words"><?= htmlspecialchars(DateHelper::formatDateTime($row['created_at'] ?? null)) ?></td>
+                                <td class="py-2.5 px-2.5 hidden sm:table-cell font-bold text-slate-900 dark:text-slate-100 whitespace-normal break-words"><?= htmlspecialchars($uid) ?></td>
+                                <td class="py-2.5 px-2.5 text-slate-800 dark:text-slate-200 font-semibold whitespace-normal break-words">
+                                    <span><?= htmlspecialchars($actionLabel) ?></span>
+                                    <span class="sm:hidden block text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 mt-0.5"><?= htmlspecialchars($uid) ?></span>
+                                </td>
+                                <td class="py-2.5 px-2.5 text-slate-700 dark:text-slate-300 font-medium whitespace-normal break-words">
+                                    <span><?= htmlspecialchars($faculty) ?></span>
+                                    <span class="md:hidden block text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 break-all">IP: <?= htmlspecialchars($row['ip_address'] ?? '') ?></span>
+                                </td>
+                                <td class="py-2.5 px-2.5 hidden md:table-cell text-slate-500 dark:text-slate-400 font-mono text-xs whitespace-normal break-all"><?= htmlspecialchars($row['ip_address']) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
