@@ -8,19 +8,19 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 ?>
 
 <!-- Title Header -->
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
-    <div>
-        <h1 class="text-base font-extrabold text-slate-800 dark:text-white tracking-tight">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 min-w-0">
+    <div class="min-w-0">
+        <h1 class="text-base font-extrabold text-slate-800 dark:text-white tracking-tight break-words">
             <?= $isDean ? 'Administrative Ingestion Gateway' : 'Faculty Document Ingestion' ?>
         </h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400">
+        <p class="text-xs text-slate-500 dark:text-slate-400 break-words">
             <?= $isDean ? 'Department-Wide Academic Document Ingestion & Institutional Ledger Clearance' : 'Faculty Personal Portfolio & Credential Archiving' ?>
         </p>
     </div>
-    <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 bg-white dark:bg-[#111c36] border border-slate-200 dark:border-slate-800 px-3 py-1 rounded-full shadow-sm">
-            <span class="w-2 h-2 rounded-full <?= $isDean ? 'bg-indigo-500' : 'bg-emerald-500' ?>"></span>
-            Clearance: <strong><?= $isDean ? 'Dean / Administrative Oversight' : 'Faculty Member Access' ?></strong>
+    <div class="flex items-center gap-2 min-w-0 max-w-full">
+        <span class="inline-flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 bg-white dark:bg-[#111c36] border border-slate-200 dark:border-slate-800 px-3 py-1 rounded-full shadow-sm max-w-full break-words">
+            <span class="w-2 h-2 rounded-full flex-shrink-0 <?= $isDean ? 'bg-indigo-500' : 'bg-emerald-500' ?>"></span>
+            <span>Clearance: <strong><?= $isDean ? 'Dean / Administrative Oversight' : 'Faculty Member Access' ?></strong></span>
         </span>
     </div>
 </div>
@@ -29,35 +29,35 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 <input type="file" id="file-input" multiple accept=".jpg,.jpeg,.png,.pdf,.docx,.zip" class="hidden">
 
 <!-- Main Container matching Figure 4.4: SMART PIPELINE - METADATA EXTRACTION LOOP (H-I-T-L Validation) -->
-<div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-5">
+<div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-5 min-w-0">
 
     <!-- Title Header of Card matching Figure 4.4 -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-2 border-b border-slate-100 dark:border-slate-800/60">
-        <div>
-            <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-slate-100 tracking-wider uppercase inline-block bg-slate-100 dark:bg-slate-800/80 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100 dark:border-slate-800/60 min-w-0">
+        <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-black text-slate-900 dark:text-slate-100 tracking-wider uppercase inline-block max-w-full break-words bg-slate-100 dark:bg-slate-800/80 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
                 UPLOAD &amp; SCAN - METADATA EXTRACTION LOOP (H-I-T-L Validation)
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Multi-stage workflow: Ingestion &rarr; Rasterization &rarr; OCR Extraction &rarr; H-I-T-L Verification &rarr; AES-256 Vault</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 break-words">Multi-stage workflow: Ingestion &rarr; Rasterization &rarr; OCR Extraction &rarr; H-I-T-L Verification &rarr; AES-256 Vault</p>
         </div>
         <button type="button" onclick="openProgressModal()"
-            class="px-3 py-1.5 rounded-lg border border-blue-300 dark:border-blue-800/60 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+            class="px-3 py-1.5 rounded-lg border border-blue-300 dark:border-blue-800/60 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer flex-shrink-0 w-full sm:w-auto">
             <i class="fa-solid fa-bars-progress text-blue-600 dark:text-blue-400"></i>
             <span>Stage Progress Telemetry</span>
         </button>
     </div>
 
     <!-- 4-Stage Horizontal Pipeline Header (Interactive & Live Animated Workflow) -->
-    <div>
-        <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 px-1">
+    <div class="min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 px-1">
             <span class="font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Pipeline Execution Stages:</span>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="resetPipelineToDefault()"
                     class="text-[10px] text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 font-bold flex items-center gap-1 hover:underline cursor-pointer"
                     title="Reset pipeline and dropzone to default initial state">
                     <i class="fa-solid fa-rotate-left"></i>
                     <span>Reset to Default</span>
                 </button>
-                <span class="text-slate-300 dark:text-slate-700">|</span>
+                <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
                 <span class="text-[10px] text-blue-600 dark:text-blue-400 italic">Click any stage below to inspect telemetry details</span>
             </div>
         </div>
@@ -106,16 +106,16 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     </div>
 
     <!-- Collapsible Technical Detail Banner for Clicked Stage -->
-    <div id="stage-info-box" class="p-3 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 rounded-xl text-xs text-slate-700 dark:text-slate-300 hidden animate-in fade-in duration-200">
-        <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-2">
-                <i id="stage-info-icon" class="fa-solid fa-circle-info text-blue-600 dark:text-blue-400 text-base"></i>
-                <div>
-                    <strong id="stage-info-title" class="text-slate-900 dark:text-white text-xs">Stage Architecture Details</strong>
-                    <p id="stage-info-desc" class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5"></p>
+    <div id="stage-info-box" class="p-3 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 rounded-xl text-xs text-slate-700 dark:text-slate-300 hidden animate-in fade-in duration-200 min-w-0">
+        <div class="flex flex-col sm:flex-row items-start justify-between gap-3">
+            <div class="flex items-start gap-2 min-w-0">
+                <i id="stage-info-icon" class="fa-solid fa-circle-info text-blue-600 dark:text-blue-400 text-base flex-shrink-0 mt-0.5"></i>
+                <div class="min-w-0">
+                    <strong id="stage-info-title" class="text-slate-900 dark:text-white text-xs break-words">Stage Architecture Details</strong>
+                    <p id="stage-info-desc" class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 break-words"></p>
                 </div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
                 <button type="button" onclick="openProgressModal()" class="text-[11px] font-bold text-blue-700 dark:text-blue-400 hover:underline">
                     View Live Telemetry Modal &rarr;
                 </button>
@@ -164,7 +164,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     <div id="work-area" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start hidden">
 
         <!-- Left Panel: REFERENCE RAW EXTRACTION (JSON Strings) matching Figure 4.4 (4 cols) -->
-        <div class="lg:col-span-4 bg-slate-100/90 dark:bg-[#0c1830] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-2">
+        <div class="lg:col-span-4 min-w-0 bg-slate-100/90 dark:bg-[#0c1830] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-2">
             <div class="text-center pb-2 border-b border-slate-200 dark:border-slate-800">
                 <h3 class="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-tight">
                     REFERENCE RAW EXTRACTION<br>
@@ -172,7 +172,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </h3>
             </div>
 
-            <div class="flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-slate-400">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-mono text-slate-600 dark:text-slate-400">
                 <span>Raw data Console:</span>
                 <span id="ocrConfidenceBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
                     Confidence: 98.4%
@@ -180,7 +180,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             </div>
 
             <!-- Raw JSON String Console Box matching Figure 4.4 -->
-            <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 p-3 font-mono text-[11px] text-slate-400 dark:text-slate-300 shadow-inner h-60 overflow-y-auto whitespace-pre-wrap italic" id="rawConsole">Awaiting document ingestion...
+            <div class="bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 p-3 font-mono text-[11px] text-slate-400 dark:text-slate-300 shadow-inner h-60 overflow-y-auto overflow-x-hidden whitespace-pre-wrap break-words italic" id="rawConsole">Awaiting document ingestion...
 
 Upload a file above to extract metadata.</div>
 
@@ -192,7 +192,7 @@ Upload a file above to extract metadata.</div>
         </div>
 
         <!-- Center Panel: SUGGESTED CORRECTION PATH (H-I-T-L Verification) matching Figure 4.4 (5 cols) -->
-        <div class="lg:col-span-5 bg-white dark:bg-[#0c1830] rounded-xl border border-slate-300 dark:border-slate-800 p-4 shadow-sm space-y-3" id="hitl-panel">
+        <div class="lg:col-span-5 min-w-0 bg-white dark:bg-[#0c1830] rounded-xl border border-slate-300 dark:border-slate-800 p-4 shadow-sm space-y-3" id="hitl-panel">
             <div class="text-center pb-2 border-b border-slate-200 dark:border-slate-800">
                 <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-tight">
                     SUGGESTED CORRECTION PATH<br>
@@ -262,7 +262,7 @@ Upload a file above to extract metadata.</div>
                             class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 font-medium focus:outline-none focus:border-blue-500">
                     </div>
                     <div>
-                        <div class="flex items-center justify-between mb-0.5">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-0.5">
                             <label id="field_date_label" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Date Issued (on Certificate):</label>
                             <span id="date-detect-status" class="text-[9px] font-semibold text-slate-400"></span>
                         </div>
@@ -308,7 +308,7 @@ Upload a file above to extract metadata.</div>
 
                 <!-- Accreditation Compliance & Classification Section -->
                 <div class="p-2.5 rounded-lg bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
                         <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
                             <i class="fa-solid fa-stamp text-blue-600 dark:text-blue-400"></i>
                             <span>Accreditation &amp; Classification</span>
@@ -378,7 +378,7 @@ Upload a file above to extract metadata.</div>
                 <div>
                     <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-0.5">Collaborators / Co-Authors (M:N Mapping):</label>
                     <select id="form-coauthors" multiple
-                        class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-xs text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:border-blue-500 h-16">
+                        class="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-xs text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:border-blue-500 h-20 sm:h-16">
                         <?php foreach ($facultyList as $f): ?>
                             <option value="<?= $f['id'] ?>"><?= htmlspecialchars($f['full_name']) ?></option>
                         <?php endforeach; ?>
@@ -387,14 +387,14 @@ Upload a file above to extract metadata.</div>
                 </div>
 
                 <!-- Action Buttons matching Figure 4.4 -->
-                <div class="pt-2 flex items-center gap-2">
+                <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
                     <button type="button" onclick="submitHitlApproval()"
-                        class="flex-1 py-2 px-3 rounded-lg bg-[#1da055] hover:bg-[#188c49] text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5">
+                        class="w-full sm:w-auto sm:flex-1 sm:min-w-[140px] py-2.5 sm:py-2 px-3 rounded-lg bg-[#1da055] hover:bg-[#188c49] text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-check text-xs"></i>
                         <span>Approve & Merge</span>
                     </button>
                     <button type="button" onclick="rejectHitl()"
-                        class="py-2 px-4 rounded-lg bg-[#d9383a] hover:bg-[#c02e30] text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5">
+                        class="w-full sm:w-auto py-2.5 sm:py-2 px-4 rounded-lg bg-[#d9383a] hover:bg-[#c02e30] text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-xmark text-xs"></i>
                         <span>Reject</span>
                     </button>
@@ -403,7 +403,7 @@ Upload a file above to extract metadata.</div>
         </div>
 
         <!-- Right Panel: AES-256 Engine & Traceable Audit Logs matching Figure 4.4 (3 cols) -->
-        <div class="lg:col-span-3 space-y-3 text-xs">
+        <div class="lg:col-span-3 min-w-0 space-y-3 text-xs">
 
             <!-- AES-256 Box matching Figure 4.4 -->
             <div class="p-3 bg-slate-100 dark:bg-[#0c1830] rounded-xl border border-slate-300 dark:border-slate-800 text-center" id="aes-box">
@@ -422,19 +422,19 @@ Upload a file above to extract metadata.</div>
                 </div>
 
                 <div class="space-y-1.5 text-[10px] font-mono text-slate-600 dark:text-slate-400">
-                    <div class="flex justify-between border-b border-slate-100 dark:border-slate-800 pb-1">
+                    <div class="flex flex-wrap justify-between gap-1 border-b border-slate-100 dark:border-slate-800 pb-1">
                         <span class="font-bold text-slate-700 dark:text-slate-300">Timestamp</span>
                         <span class="font-bold text-slate-700 dark:text-slate-300">User ID</span>
                     </div>
-                    <div class="flex justify-between">
+                    <div class="flex flex-wrap justify-between gap-1">
                         <span class="text-rose-600 dark:text-rose-400">Rejected Raw Action</span>
                         <span>2026-05-07 09:15:22</span>
                     </div>
-                    <div class="flex justify-between">
+                    <div class="flex flex-wrap justify-between gap-1">
                         <span class="text-rose-600 dark:text-rose-400">Rejected User Action</span>
                         <span>2026-05-07 11:30:10</span>
                     </div>
-                    <div class="flex justify-between">
+                    <div class="flex flex-wrap justify-between gap-1">
                         <span class="text-emerald-600 dark:text-emerald-400">Validated User Report</span>
                         <span>2026-05-07 11:30:10</span>
                     </div>
@@ -447,23 +447,23 @@ Upload a file above to extract metadata.</div>
 
     <!-- Batch ZIP Review Work Area (Revealed when a ZIP archive is ingested) -->
     <div id="batch-work-area" class="min-w-0 max-w-full overflow-hidden bg-white dark:bg-[#111c36] rounded-xl border border-slate-300 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4 hidden">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-            <div>
-                <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-tight flex items-center gap-2">
-                    <i class="fa-solid fa-file-zipper text-indigo-600 dark:text-indigo-400"></i>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800 min-w-0">
+            <div class="min-w-0">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-tight flex flex-wrap items-center gap-2">
+                    <i class="fa-solid fa-file-zipper text-indigo-600 dark:text-indigo-400 flex-shrink-0"></i>
                     <span>BATCH ARCHIVE PROCESSING (ZIP Ingestion)</span>
                     <span id="batch-id-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">Batch #0</span>
                 </h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Extracted documents from the uploaded archive ready for human verification and AES-256 vault committal.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 break-words">Extracted documents from the uploaded archive ready for human verification and AES-256 vault committal.</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 flex-shrink-0 w-full sm:w-auto">
                 <button type="button" onclick="openProgressModal()"
-                    class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+                    class="w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-gauge-high text-blue-600 dark:text-blue-400"></i>
                     <span>Telemetry Modal</span>
                 </button>
                 <button type="button" id="btn-batch-commit-all" onclick="commitEntireBatch()"
-                    class="px-4 py-1.5 rounded-lg bg-[#1da055] hover:bg-[#188c49] text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
+                    class="w-full sm:w-auto justify-center px-4 py-2 sm:py-1.5 rounded-lg bg-[#1da055] hover:bg-[#188c49] text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-shield-halved text-xs"></i>
                     <span>Approve &amp; Encrypt All Records</span>
                 </button>
@@ -495,18 +495,18 @@ Upload a file above to extract metadata.</div>
         </div>
 
         <!-- Batch Records Table -->
-        <div class="border border-slate-200 dark:border-slate-800 rounded-lg overflow-x-auto">
-            <table class="w-full text-left text-xs">
+        <div class="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+            <table class="w-full table-fixed md:table-auto text-left text-xs">
                 <thead class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 text-[11px] font-bold">
                     <tr>
-                        <th class="p-2.5">#</th>
-                        <th class="p-2.5">File Name</th>
-                        <th class="p-2.5">Extracted Title</th>
-                        <th class="p-2.5">Cert No.</th>
-                        <th class="p-2.5">Date Issued</th>
-                        <th class="p-2.5">Category</th>
-                        <th class="p-2.5">Duplicate / Status</th>
-                        <th class="p-2.5 text-center">Action</th>
+                        <th class="hidden sm:table-cell p-2.5 w-10">#</th>
+                        <th class="hidden md:table-cell p-2.5">File Name</th>
+                        <th class="p-2 sm:p-2.5">Extracted Title</th>
+                        <th class="hidden lg:table-cell p-2.5">Cert No.</th>
+                        <th class="hidden md:table-cell p-2.5">Date Issued</th>
+                        <th class="hidden md:table-cell p-2.5">Category</th>
+                        <th class="p-2 sm:p-2.5 w-[84px] sm:w-[96px] md:w-auto">Status</th>
+                        <th class="p-2 sm:p-2.5 w-[72px] sm:w-[84px] md:w-auto text-center">Action</th>
                     </tr>
                 </thead>
                 <tbody id="batch-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-[11px]">
@@ -519,8 +519,8 @@ Upload a file above to extract metadata.</div>
 </div>
 
 <!-- Instant File Size Error Modal (Direct Top-Level DOM Modal & Backdrop) -->
-<div id="file-size-error-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[99999] flex items-center justify-center p-4 hidden" onclick="if(event.target===this)closeFileSizeErrorModal()">
-    <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-rose-200 dark:border-rose-900/60 shadow-2xl max-w-md w-full p-6 text-center space-y-4">
+<div id="file-size-error-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[99999] flex items-center justify-center p-3 sm:p-4 hidden" onclick="if(event.target===this)closeFileSizeErrorModal()">
+    <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-rose-200 dark:border-rose-900/60 shadow-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 text-center space-y-4">
         <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-3xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/80 shadow-inner">
             <i class="fa-solid fa-triangle-exclamation animate-bounce"></i>
         </div>
@@ -530,16 +530,16 @@ Upload a file above to extract metadata.</div>
                 The selected file exceeds the strict 25MB system limit. To prevent getting stuck in Stage 1 or 2, the pipeline has stopped immediately.
             </p>
         </div>
-        <div class="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-xl text-left text-xs space-y-1">
-            <div class="flex items-center justify-between text-rose-900 dark:text-rose-200 font-bold">
+        <div class="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-xl text-left text-xs space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1 text-rose-900 dark:text-rose-200 font-bold">
                 <span>Selected File:</span>
-                <span id="file-size-modal-filename" class="font-mono truncate max-w-[180px]">-</span>
+                <span id="file-size-modal-filename" class="font-mono break-all text-right max-w-full">-</span>
             </div>
-            <div class="flex items-center justify-between text-rose-800 dark:text-rose-300">
+            <div class="flex flex-wrap items-center justify-between gap-1 text-rose-800 dark:text-rose-300">
                 <span>File Size:</span>
                 <span id="file-size-modal-filesize" class="font-mono font-bold">-</span>
             </div>
-            <div class="flex items-center justify-between text-rose-800 dark:text-rose-300">
+            <div class="flex flex-wrap items-center justify-between gap-1 text-rose-800 dark:text-rose-300">
                 <span>Maximum Allowed:</span>
                 <span class="font-mono font-bold">25.0 MB</span>
             </div>
@@ -556,27 +556,27 @@ Upload a file above to extract metadata.</div>
 
 <!-- Stage Progress & Live Telemetry Modal (Requirements 2, 3, 4) -->
 <div id="stage-progress-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden">
-    <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 max-h-[90dvh] overflow-y-auto">
         <!-- Modal Header -->
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 flex items-center justify-center text-base">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 flex items-center justify-center text-base flex-shrink-0">
                     <i class="fa-solid fa-bars-progress"></i>
                 </div>
-                <div>
-                    <h3 class="modal-title text-sm font-extrabold text-slate-900 dark:text-white">Certificate Pipeline Execution Telemetry</h3>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400" id="modal-subtext">Live stage checklist and cryptographic processing monitor</p>
+                <div class="min-w-0">
+                    <h3 class="modal-title text-sm font-extrabold text-slate-900 dark:text-white break-words">Certificate Pipeline Execution Telemetry</h3>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 break-words" id="modal-subtext">Live stage checklist and cryptographic processing monitor</p>
                 </div>
             </div>
-            <button type="button" onclick="closeProgressModal()" aria-label="Close telemetry modal" class="touch-target text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            <button type="button" onclick="closeProgressModal()" aria-label="Close telemetry modal" class="touch-target flex-shrink-0 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
                 <i class="fa-solid fa-xmark text-sm"></i>
             </button>
         </div>
 
         <!-- Overall Progress Section -->
         <div class="space-y-1.5 p-3.5 bg-slate-50 dark:bg-slate-900/70 rounded-xl border border-slate-200 dark:border-slate-800">
-            <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+                <span class="font-bold text-slate-800 dark:text-white flex flex-wrap items-center gap-1.5">
                     <span>Overall Progress:</span>
                     <span id="modal-status-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">Active</span>
                 </span>
@@ -585,9 +585,9 @@ Upload a file above to extract metadata.</div>
             <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
                 <div id="modal-progress-bar" class="bg-gradient-to-r from-blue-600 to-indigo-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">
-                <span id="modal-current-task" class="truncate max-w-xs font-mono">Stage: Ready for file ingestion</span>
-                <span id="modal-items-counter" class="font-mono tabular-nums font-semibold">0 / 0 items processed</span>
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">
+                <span id="modal-current-task" class="break-words font-mono min-w-0">Stage: Ready for file ingestion</span>
+                <span id="modal-items-counter" class="font-mono tabular-nums font-semibold flex-shrink-0">0 / 0 items processed</span>
             </div>
         </div>
 
@@ -596,68 +596,68 @@ Upload a file above to extract metadata.</div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block px-1">Pipeline Checkpoints:</span>
 
             <!-- Stage 1 -->
-            <div id="modal-stage-1" style="--stagger-i: 0" class="stagger-item p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between text-xs transition-all">
-                <div class="flex items-center gap-2.5">
-                    <span id="modal-icon-1" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold tabular-nums">1</span>
-                    <div>
+            <div id="modal-stage-1" style="--stagger-i: 0" class="stagger-item p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between gap-2 text-xs transition-all">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="modal-icon-1" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold tabular-nums flex-shrink-0">1</span>
+                    <div class="min-w-0">
                         <strong class="text-slate-800 dark:text-slate-200 block text-xs">Stage 1 — Ingestion &amp; Archive Unpack</strong>
-                        <span class="text-[10px] text-slate-500 dark:text-slate-400">MIME validation, format verification, ZIP unpack</span>
+                        <span class="text-[10px] text-slate-500 dark:text-slate-400 break-words">MIME validation, format verification, ZIP unpack</span>
                     </div>
                 </div>
-                <span id="modal-badge-1" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Pending</span>
+                <span id="modal-badge-1" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex-shrink-0 whitespace-nowrap">Pending</span>
             </div>
 
             <!-- Stage 2 -->
-            <div id="modal-stage-2" style="--stagger-i: 1" class="stagger-item p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between text-xs transition-all">
-                <div class="flex items-center gap-2.5">
-                    <span id="modal-icon-2" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold tabular-nums">2</span>
-                    <div>
+            <div id="modal-stage-2" style="--stagger-i: 1" class="stagger-item p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between gap-2 text-xs transition-all">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="modal-icon-2" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold tabular-nums flex-shrink-0">2</span>
+                    <div class="min-w-0">
                         <strong class="text-slate-800 dark:text-slate-200 block text-xs">Stage 2 — Rasterization &amp; Image Optimization</strong>
-                        <span class="text-[10px] text-slate-500 dark:text-slate-400">Dynamic downscaling under 5MB, targeted PDF rasterization</span>
+                        <span class="text-[10px] text-slate-500 dark:text-slate-400 break-words">Dynamic downscaling under 5MB, targeted PDF rasterization</span>
                     </div>
                 </div>
-                <span id="modal-badge-2" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Pending</span>
+                <span id="modal-badge-2" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex-shrink-0 whitespace-nowrap">Pending</span>
             </div>
 
             <!-- Stage 3 -->
-            <div id="modal-stage-3" style="--stagger-i: 2" class="stagger-item p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between text-xs transition-all">
-                <div class="flex items-center gap-2.5">
-                    <span id="modal-icon-3" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold tabular-nums">3</span>
-                    <div>
+            <div id="modal-stage-3" style="--stagger-i: 2" class="stagger-item p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between gap-2 text-xs transition-all">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="modal-icon-3" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold tabular-nums flex-shrink-0">3</span>
+                    <div class="min-w-0">
                         <strong class="text-slate-800 dark:text-slate-200 block text-xs">Stage 3 — OCR Metadata &amp; Date Normalization</strong>
-                        <span class="text-[10px] text-slate-500 dark:text-slate-400">Document title, certificate number, ISO YYYY-MM-DD issued date</span>
+                        <span class="text-[10px] text-slate-500 dark:text-slate-400 break-words">Document title, certificate number, ISO YYYY-MM-DD issued date</span>
                     </div>
                 </div>
-                <span id="modal-badge-3" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Pending</span>
+                <span id="modal-badge-3" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex-shrink-0 whitespace-nowrap">Pending</span>
             </div>
 
             <!-- Stage 4 -->
-            <div id="modal-stage-4" style="--stagger-i: 3" class="stagger-item p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between text-xs transition-all">
-                <div class="flex items-center gap-2.5">
-                    <span id="modal-icon-4" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold tabular-nums">4</span>
-                    <div>
+            <div id="modal-stage-4" style="--stagger-i: 3" class="stagger-item p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between gap-2 text-xs transition-all">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="modal-icon-4" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold tabular-nums flex-shrink-0">4</span>
+                    <div class="min-w-0">
                         <strong class="text-slate-800 dark:text-slate-200 block text-xs">Stage 4 — Duplicate Screening &amp; H-I-T-L Validation</strong>
-                        <span class="text-[10px] text-slate-500 dark:text-slate-400">SHA-256 fingerprint collision check &amp; Human-in-the-Loop review</span>
+                        <span class="text-[10px] text-slate-500 dark:text-slate-400 break-words">SHA-256 fingerprint collision check &amp; Human-in-the-Loop review</span>
                     </div>
                 </div>
-                <span id="modal-badge-4" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Pending</span>
+                <span id="modal-badge-4" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex-shrink-0 whitespace-nowrap">Pending</span>
             </div>
 
             <!-- Stage 5 -->
-            <div id="modal-stage-5" style="--stagger-i: 4" class="stagger-item p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between text-xs transition-all">
-                <div class="flex items-center gap-2.5">
-                    <span id="modal-icon-5" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold tabular-nums">5</span>
-                    <div>
+            <div id="modal-stage-5" style="--stagger-i: 4" class="stagger-item p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between gap-2 text-xs transition-all">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="modal-icon-5" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold tabular-nums flex-shrink-0">5</span>
+                    <div class="min-w-0">
                         <strong class="text-slate-800 dark:text-slate-200 block text-xs">Stage 5 — Cryptographic Archiving (AES-256)</strong>
-                        <span class="text-[10px] text-slate-500 dark:text-slate-400">AES-256-CBC encryption at rest &amp; audit ledger committal</span>
+                        <span class="text-[10px] text-slate-500 dark:text-slate-400 break-words">AES-256-CBC encryption at rest &amp; audit ledger committal</span>
                     </div>
                 </div>
-                <span id="modal-badge-5" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Pending</span>
+                <span id="modal-badge-5" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex-shrink-0 whitespace-nowrap">Pending</span>
             </div>
         </div>
 
         <!-- Telemetry Numbers Grid -->
-        <div class="grid grid-cols-4 gap-2 text-center text-xs pt-1">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs pt-1">
             <div class="p-2 rounded bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
                 <span class="text-[10px] text-slate-400 dark:text-slate-500 block font-mono">Total</span>
                 <strong id="modal-count-total" class="text-slate-900 dark:text-white font-bold">1</strong>
@@ -678,31 +678,31 @@ Upload a file above to extract metadata.</div>
 
         <!-- Collapsible Error & Warning Inspector (Requirement 3) -->
         <div id="modal-error-box" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs space-y-1.5">
-            <div class="flex items-center justify-between text-rose-800 dark:text-rose-300 font-bold">
+            <div class="flex flex-wrap items-center justify-between gap-1 text-rose-800 dark:text-rose-300 font-bold">
                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-exclamation"></i> Telemetry Alerts &amp; Errors:</span>
                 <span id="modal-error-badge" class="text-[10px] px-1.5 py-0.2 rounded bg-rose-200 dark:bg-rose-900/60 text-rose-900 dark:text-rose-200">0 errors</span>
             </div>
-            <div id="modal-error-list" class="max-h-28 overflow-y-auto font-mono text-[11px] text-rose-700 dark:text-rose-300 space-y-1">
+            <div id="modal-error-list" class="max-h-28 overflow-y-auto font-mono text-[11px] text-rose-700 dark:text-rose-300 space-y-1 break-words">
             </div>
         </div>
 
 
         <!-- Modal Actions -->
-        <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800 text-xs">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2.5 sm:gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs">
             <button type="button" onclick="toggleErrorInspector()" id="btn-toggle-errors"
-                class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold flex items-center gap-1">
+                class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold flex items-center justify-center sm:justify-start gap-1 py-1 cursor-pointer">
                 <i class="fa-solid fa-list-check"></i>
                 <span id="lbl-toggle-errors">Inspect Error Log (0)</span>
             </button>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
                 <button type="button" onclick="resetPipelineToDefault()"
-                    class="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400 font-bold transition-all shadow-sm cursor-pointer flex items-center gap-1.5"
+                    class="w-full sm:w-auto justify-center px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400 font-bold transition-all shadow-sm cursor-pointer flex items-center gap-1.5"
                     title="Reset pipeline and dropzone to default initial state">
                     <i class="fa-solid fa-rotate-left text-xs"></i>
                     <span>Reset to Default</span>
                 </button>
                 <button type="button" onclick="closeProgressModal()"
-                    class="px-4 py-2 rounded-lg bg-[#0d2342] dark:bg-blue-600 hover:bg-[#14335e] dark:hover:bg-blue-500 text-white font-bold transition-all shadow-sm cursor-pointer">
+                    class="w-full sm:w-auto justify-center px-4 py-2 rounded-lg bg-[#0d2342] dark:bg-blue-600 hover:bg-[#14335e] dark:hover:bg-blue-500 text-white font-bold transition-all shadow-sm cursor-pointer">
                     Close Telemetry
                 </button>
             </div>
@@ -1080,10 +1080,10 @@ Upload a file above to extract metadata.</div>
             const icon = document.getElementById(`modal-icon-${i}`);
             if (!row || !badge || !icon) continue;
 
-            row.className = "p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between text-xs transition-all";
-            badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400";
+            row.className = "p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between gap-2 text-xs transition-all";
+            badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex-shrink-0 whitespace-nowrap";
             badge.textContent = "Pending";
-            icon.className = "w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold";
+            icon.className = "w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold flex-shrink-0";
             icon.textContent = i;
         }
 
@@ -1229,22 +1229,22 @@ Upload a file above to extract metadata.</div>
             if (!row || !badge || !icon) continue;
 
             if (i < activeStage) {
-                row.className = "p-2.5 rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/30 flex items-center justify-between text-xs transition-all";
-                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300";
+                row.className = "p-2.5 rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/30 flex items-center justify-between gap-2 text-xs transition-all";
+                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 flex-shrink-0 whitespace-nowrap";
                 badge.textContent = "Completed";
-                icon.className = "w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold";
+                icon.className = "w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0";
                 icon.innerHTML = '<i class="fa-solid fa-check"></i>';
             } else if (i === activeStage) {
-                row.className = "p-2.5 rounded-lg border-2 border-blue-500 bg-blue-50 dark:bg-blue-950/40 flex items-center justify-between text-xs transition-all shadow-sm";
-                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white animate-pulse";
+                row.className = "p-2.5 rounded-lg border-2 border-blue-500 bg-blue-50 dark:bg-blue-950/40 flex items-center justify-between gap-2 text-xs transition-all shadow-sm";
+                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white animate-pulse flex-shrink-0 whitespace-nowrap";
                 badge.textContent = "In Progress";
-                icon.className = "w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold";
+                icon.className = "w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0";
                 icon.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i>';
             } else {
-                row.className = "p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between text-xs transition-all";
-                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400";
+                row.className = "p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1830] flex items-center justify-between gap-2 text-xs transition-all";
+                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex-shrink-0 whitespace-nowrap";
                 badge.textContent = "Pending";
-                icon.className = "w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold";
+                icon.className = "w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center text-[11px] font-bold flex-shrink-0";
                 icon.textContent = i;
             }
         }
@@ -1410,7 +1410,7 @@ Upload a file above to extract metadata.</div>
                     </div>
                     <div>
                         <p class="text-sm font-bold text-rose-900 dark:text-rose-100">Upload Blocked: File Size Exceeds 25MB</p>
-                        <p class="text-xs text-rose-700 dark:text-rose-300 mt-1">"${escapeHtml(fileName)}" is <strong>${fileSizeMB}MB</strong> (system limit is 25MB). Please select a file under 25MB.</p>
+                        <p class="text-xs text-rose-700 dark:text-rose-300 mt-1 break-all">"${escapeHtml(fileName)}" is <strong>${fileSizeMB}MB</strong> (system limit is 25MB). Please select a file under 25MB.</p>
                     </div>
                     <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
                         <button type="button" onclick="resetPipelineToDefault(); document.getElementById('file-input').click();"
@@ -1531,8 +1531,8 @@ Upload a file above to extract metadata.</div>
         if (isMultiple) {
             banner.innerHTML = `
                 <div class="flex flex-col items-center justify-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 py-3">
-                    <div class="flex items-center gap-2">
-                        <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <div class="flex flex-wrap items-center justify-center gap-2 text-center">
+                        <svg class="animate-spin h-4 w-4 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
@@ -1552,12 +1552,12 @@ Upload a file above to extract metadata.</div>
             const isZip = file.name.toLowerCase().endsWith('.zip');
             banner.innerHTML = `
                 <div class="flex flex-col items-center justify-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 py-3">
-                    <div class="flex items-center gap-2">
-                        <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <div class="flex flex-wrap items-center justify-center gap-2 text-center max-w-full">
+                        <svg class="animate-spin h-4 w-4 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
-                        <span>Stage 1: ${isZip ? 'Unpacking ZIP archive & pre-screening certificates' : 'Optimizing & rasterizing ' + file.name}...</span>
+                        <span class="break-all">Stage 1: ${isZip ? 'Unpacking ZIP archive & pre-screening certificates' : 'Optimizing & rasterizing ' + escapeHtml(file.name)}...</span>
                     </div>
                     <button type="button" onclick="resetPipelineToDefault()"
                         class="mt-1 px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400 text-[11px] font-bold shadow-sm transition-all cursor-pointer">
@@ -1573,11 +1573,11 @@ Upload a file above to extract metadata.</div>
             updateModalProgress(45, 'Stage 2: Outbound HTTPS Handshake with OCR Engine...');
             banner.innerHTML = `
                 <div class="flex flex-col items-center justify-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 py-3">
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center justify-center gap-2 text-center">
                         <i class="fa-solid fa-cloud-arrow-up animate-pulse text-base"></i>
                         <span>Stage 2: Outbound HTTPS Cloud Handshake with OCR Engine...</span>
                     </div>
-                    <div class="flex items-center gap-2 mt-1">
+                    <div class="flex flex-wrap items-center justify-center gap-2 mt-1">
                         <button type="button" onclick="openProgressModal()"
                             class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold border border-indigo-200 dark:border-indigo-800 transition-all cursor-pointer">
                             <i class="fa-solid fa-bars-progress mr-1"></i> View Telemetry
@@ -1623,9 +1623,9 @@ Upload a file above to extract metadata.</div>
 
             banner.innerHTML = `
                 <div class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-center">
-                    <div class="text-xs font-bold text-emerald-800 dark:text-emerald-200 flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>
-                        <span>Stage 3 Active: Extraction Complete for "${data.original_name}"!</span>
+                    <div class="text-xs font-bold text-emerald-800 dark:text-emerald-200 flex flex-wrap items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 flex-shrink-0"></i>
+                        <span class="break-all">Stage 3 Active: Extraction Complete for "${escapeHtml(data.original_name)}"!</span>
                     </div>
                     <p class="text-[11px] text-emerald-700 dark:text-emerald-300 mt-1">Review the Suggested Correction Path below, adjust fields if necessary, then click <strong>Approve &amp; Merge</strong> to encrypt with AES-256.</p>
                 </div>
@@ -1786,8 +1786,8 @@ Upload a file above to extract metadata.</div>
         const banner = document.getElementById('upload-banner');
         banner.innerHTML = `
             <div class="p-3 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 rounded-xl text-center">
-                <div class="text-xs font-bold text-indigo-900 dark:text-indigo-200 flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-file-zipper text-indigo-600 dark:text-indigo-400"></i>
+                <div class="text-xs font-bold text-indigo-900 dark:text-indigo-200 flex flex-wrap items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-file-zipper text-indigo-600 dark:text-indigo-400 flex-shrink-0"></i>
                     <span>Batch Archive Ingested: ${data.total} Documents Unpacked &amp; Extracted</span>
                 </div>
                 <p class="text-[11px] text-indigo-700 dark:text-indigo-300 mt-1">Review the batch items below, inspect any duplicate flags, then click <strong>Approve &amp; Encrypt All Records</strong>.</p>
@@ -1812,37 +1812,41 @@ Upload a file above to extract metadata.</div>
             const tr = document.createElement('tr');
             tr.className = "hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors";
             tr.innerHTML = `
-                <td class="p-2.5 font-mono text-slate-400 dark:text-slate-500 font-bold">${idx + 1}</td>
-                <td class="p-2.5 font-medium text-slate-800 dark:text-slate-200">
+                <td class="hidden sm:table-cell p-2.5 font-mono text-slate-400 dark:text-slate-500 font-bold">${idx + 1}</td>
+                <td class="hidden md:table-cell p-2.5 font-medium text-slate-800 dark:text-slate-200">
                     <div class="flex items-center gap-1.5">
                         <i class="fa-solid ${item.file_type === 'pdf' ? 'fa-file-pdf text-rose-500' : 'fa-file-image text-blue-500'}"></i>
                         <span class="whitespace-normal break-all">${escapeHtml(item.original_name)}</span>
                     </div>
                 </td>
-                <td class="p-2.5 font-bold text-slate-900 dark:text-white whitespace-normal break-words">
+                <td class="p-2 sm:p-2.5 font-bold text-slate-900 dark:text-white whitespace-normal break-words align-top">
                     ${escapeHtml(item.metadata?.title || 'Untitled Document')}
+                    <div class="md:hidden mt-1 text-[10px] font-normal text-slate-500 dark:text-slate-400 space-y-0.5">
+                        <div class="break-all">${escapeHtml(item.original_name)}</div>
+                        <div class="break-words">${escapeHtml(item.metadata?.category || 'Seminar')} &bull; ${escapeHtml(item.metadata?.date_issued || '—')}</div>
+                    </div>
                 </td>
-                <td class="p-2.5 font-mono text-slate-600 dark:text-slate-400">${escapeHtml(item.metadata?.cert_number || '—')}</td>
-                <td class="p-2.5 font-mono text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml(item.metadata?.date_issued || '—')}</td>
-                <td class="p-2.5">
+                <td class="hidden lg:table-cell p-2.5 font-mono text-slate-600 dark:text-slate-400">${escapeHtml(item.metadata?.cert_number || '—')}</td>
+                <td class="hidden md:table-cell p-2.5 font-mono text-slate-600 dark:text-slate-400 whitespace-normal">${escapeHtml(item.metadata?.date_issued || '—')}</td>
+                <td class="hidden md:table-cell p-2.5">
                     <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                         ${escapeHtml(item.metadata?.category || 'Seminar')}
                     </span>
                 </td>
-                <td class="p-2.5">
+                <td class="p-2 sm:p-2.5 align-top">
                     ${item.duplicate_warning ? `
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-800 flex items-center gap-1 w-fit" title="${escapeHtml(item.duplicate_warning.message)}">
+                        <span class="px-1.5 sm:px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-800 inline-flex items-center gap-1 whitespace-nowrap" title="${escapeHtml(item.duplicate_warning.message)}">
                             <i class="fa-solid fa-triangle-exclamation text-[9px]"></i> Duplicate
                         </span>
                     ` : `
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800 flex items-center gap-1 w-fit">
+                        <span class="px-1.5 sm:px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800 inline-flex items-center gap-1 whitespace-nowrap">
                             <i class="fa-solid fa-check text-[9px]"></i> Clean
                         </span>
                     `}
                 </td>
-                <td class="p-2.5 text-center">
+                <td class="p-2 sm:p-2.5 text-center align-top">
                     <button type="button" onclick="loadBatchItemIntoHitl(${idx})"
-                        class="px-2.5 py-1 rounded bg-[#0d2342] hover:bg-[#14335e] text-white text-[10px] font-bold shadow-sm transition-all cursor-pointer">
+                        class="px-2 sm:px-2.5 py-1.5 sm:py-1 rounded bg-[#0d2342] hover:bg-[#14335e] text-white text-[10px] font-bold shadow-sm transition-all cursor-pointer whitespace-nowrap">
                         Review
                     </button>
                 </td>

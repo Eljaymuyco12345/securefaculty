@@ -32,19 +32,55 @@ class UserServiceTest extends TestCase {
         $this->assertFalse($emptyRes['success']);
         $this->assertEquals(400, $emptyRes['code']);
 
-        // Password too short (< 6 chars)
+        // Password too short (< 8 chars, boundary 7 chars)
         $shortPassRes = UserService::create([
             'username' => $this->testUsername,
-            'password' => '12345',
+            'password' => 'Abc@123',
             'full_name' => 'Short Pass User'
         ]);
         $this->assertFalse($shortPassRes['success']);
         $this->assertEquals(400, $shortPassRes['code']);
 
+        // Weak password (missing uppercase)
+        $noUpperRes = UserService::create([
+            'username' => $this->testUsername,
+            'password' => 'validpass@123',
+            'full_name' => 'No Upper User'
+        ]);
+        $this->assertFalse($noUpperRes['success']);
+        $this->assertEquals(400, $noUpperRes['code']);
+
+        // Weak password (missing lowercase)
+        $noLowerRes = UserService::create([
+            'username' => $this->testUsername,
+            'password' => 'VALIDPASS@123',
+            'full_name' => 'No Lower User'
+        ]);
+        $this->assertFalse($noLowerRes['success']);
+        $this->assertEquals(400, $noLowerRes['code']);
+
+        // Weak password (missing digit)
+        $noDigitRes = UserService::create([
+            'username' => $this->testUsername,
+            'password' => 'ValidPass@abc',
+            'full_name' => 'No Digit User'
+        ]);
+        $this->assertFalse($noDigitRes['success']);
+        $this->assertEquals(400, $noDigitRes['code']);
+
+        // Weak password (missing special character)
+        $weakPassRes = UserService::create([
+            'username' => $this->testUsername,
+            'password' => 'ValidPass123',
+            'full_name' => 'Weak Pass User'
+        ]);
+        $this->assertFalse($weakPassRes['success']);
+        $this->assertEquals(400, $weakPassRes['code']);
+
         // Valid creation
         $validRes = UserService::create([
             'username' => $this->testUsername,
-            'password' => 'ValidPass123',
+            'password' => 'ValidPass@123',
             'full_name' => 'Valid Test Faculty',
             'role' => 'faculty'
         ]);
@@ -54,7 +90,7 @@ class UserServiceTest extends TestCase {
         // Duplicate username rejected
         $dupRes = UserService::create([
             'username' => $this->testUsername,
-            'password' => 'AnotherPass123',
+            'password' => 'AnotherPass@123',
             'full_name' => 'Duplicate Attempt'
         ]);
         $this->assertFalse($dupRes['success']);
@@ -64,7 +100,7 @@ class UserServiceTest extends TestCase {
     public function testToggleStatusAndSelfGuard(): void {
         $userRes = UserService::create([
             'username' => $this->testUsername,
-            'password' => 'Password123',
+            'password' => 'Password@123',
             'full_name' => 'Toggle User'
         ]);
         $userId = (int)$userRes['user_id'];
@@ -84,7 +120,7 @@ class UserServiceTest extends TestCase {
     public function testResetPasswordValidation(): void {
         $userRes = UserService::create([
             'username' => $this->testUsername,
-            'password' => 'Password123',
+            'password' => 'Password@123',
             'full_name' => 'Reset User'
         ]);
         $userId = (int)$userRes['user_id'];
@@ -103,7 +139,7 @@ class UserServiceTest extends TestCase {
     public function testDeleteUserAndSelfGuard(): void {
         $userRes = UserService::create([
             'username' => $this->testUsername,
-            'password' => 'Password123',
+            'password' => 'Password@123',
             'full_name' => 'Delete User'
         ]);
         $userId = (int)$userRes['user_id'];

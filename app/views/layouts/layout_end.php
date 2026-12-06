@@ -7,8 +7,8 @@
             </main>
 
             <!-- Standard System Footer -->
-            <footer class="py-3.5 px-6 safe-area-bottom bg-white dark:bg-[#0c1830] border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-sm text-slate-500 dark:text-slate-400 gap-2 flex-shrink-0 transition-colors">
-                <div class="flex items-center gap-2.5">
+            <footer class="py-3.5 px-4 sm:px-6 safe-area-bottom bg-white dark:bg-[#0c1830] border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-sm text-slate-500 dark:text-slate-400 gap-2 flex-shrink-0 transition-colors">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2.5 gap-y-1 text-center sm:text-left">
                     <img src="assets/images/isufst_logo.png" alt="ISUFST" class="w-6 h-5 object-contain inline-block">
                     <span class="font-extrabold text-slate-800 dark:text-slate-200">SecureFaculty</span>
                     <span class="text-slate-300 dark:text-slate-600">•</span>
@@ -32,8 +32,8 @@
     <?php require_once __DIR__ . '/legal_modals.php'; ?>
 
     <!-- 1. System Preferences & Settings Modal -->
-    <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="if(event.target===this)closeSettingsModal()">
-        <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-md w-full p-6 space-y-4">
+    <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden" onclick="if(event.target===this)closeSettingsModal()">
+        <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-gear text-slate-600 dark:text-slate-400 text-sm"></i>
@@ -50,12 +50,12 @@
                     <label for="self_display_name_input" class="font-semibold text-slate-700 dark:text-slate-200 block">
                         My Profile Display Name (<?= ($isDean ?? false) ? 'Dean Signatory' : 'Faculty Holder' ?>):
                     </label>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
                         <input type="text" id="self_display_name_input" maxlength="150"
                                value="<?= htmlspecialchars($currentUser['full_name'] ?? '') ?>"
                                placeholder="Enter your official name & honorifics..."
                                onkeydown="if(event.key==='Enter'){event.preventDefault();saveSelfDisplayName();}"
-                               class="flex-1 px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500">
+                               class="flex-1 min-w-0 px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500">
                         <button type="button" id="btn_save_self_name" onclick="saveSelfDisplayName()"
                                 class="px-3 py-1.5 rounded-lg bg-[#1da055] hover:bg-[#188c49] text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer flex-shrink-0">
                             <i class="fa-solid fa-check text-[10px]"></i>
@@ -74,7 +74,7 @@
                     $isModalDean = (($modalUser['role'] ?? '') === 'dean');
                 ?>
                 <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/80 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80 dark:border-slate-700/60">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80 dark:border-slate-700/60">
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="relative flex-shrink-0 group">
                                 <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="uploadProfileAvatar(this)">
@@ -95,7 +95,7 @@
                             <div class="min-w-0">
                                 <span class="font-bold text-slate-900 dark:text-slate-100 block whitespace-normal break-words text-xs"><?= htmlspecialchars($modalUser['full_name'] ?? 'Faculty User') ?></span>
                                 <span class="text-[10px] text-slate-500 dark:text-slate-400 font-mono block whitespace-normal break-words">@<?= htmlspecialchars($modalUser['username'] ?? 'user') ?></span>
-                                <div class="flex items-center gap-2 mt-1">
+                                <div class="flex flex-wrap items-center gap-2 mt-1">
                                     <button type="button" onclick="document.getElementById('avatarFileInput').click()" class="text-[10px] font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
                                         <i class="fa-solid fa-camera mr-0.5"></i>Change Photo
                                     </button>
@@ -110,29 +110,29 @@
                         </span>
                     </div>
                     <div id="avatar-status-msg" class="hidden text-[11px] p-2 rounded-lg"></div>
-                    <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px]">
-                        <div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 sm:gap-y-1.5 text-[11px]">
+                        <div class="min-w-0">
                             <span class="text-slate-400 dark:text-slate-500 block text-[10px]">Employee ID</span>
-                            <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono"><?= htmlspecialchars($modalProfile['employee_id'] ?? 'N/A') ?></span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono break-words block"><?= htmlspecialchars($modalProfile['employee_id'] ?? 'N/A') ?></span>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <span class="text-slate-400 dark:text-slate-500 block text-[10px]">Department</span>
-                            <span class="font-semibold text-slate-700 dark:text-slate-200"><?= htmlspecialchars($modalUser['department'] ?? 'CICI') ?></span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-200 break-words block"><?= htmlspecialchars($modalUser['department'] ?? 'CICI') ?></span>
                         </div>
-                        <div class="col-span-2">
+                        <div class="sm:col-span-2 min-w-0">
                             <span class="text-slate-400 dark:text-slate-500 block text-[10px]">Email Address</span>
-                            <span class="font-semibold text-slate-700 dark:text-slate-200 break-all"><?= htmlspecialchars($modalEmail !== '' ? $modalEmail : 'Not set') ?></span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-200 break-all block"><?= htmlspecialchars($modalEmail !== '' ? $modalEmail : 'Not set') ?></span>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <span class="text-slate-400 dark:text-slate-500 block text-[10px]">Academic Rank</span>
-                            <span class="font-semibold text-slate-700 dark:text-slate-200"><?= htmlspecialchars($modalProfile['academic_rank'] ?? 'Faculty Member') ?></span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-200 break-words block"><?= htmlspecialchars($modalProfile['academic_rank'] ?? 'Faculty Member') ?></span>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <span class="text-slate-400 dark:text-slate-500 block text-[10px]">Specialization</span>
                             <span class="font-semibold text-slate-700 dark:text-slate-200 whitespace-normal break-words block"><?= htmlspecialchars($modalProfile['specialization'] ?? 'N/A') ?></span>
                         </div>
                     </div>
-                    <div class="pt-2.5 mt-2 border-t border-slate-200/80 dark:border-slate-700/60 flex items-center justify-between gap-2">
+                    <div class="pt-2.5 mt-2 border-t border-slate-200/80 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-2">
                         <span class="text-[11px] text-slate-500 dark:text-slate-400">Account Security</span>
                         <button type="button" onclick="closeSettingsModal(); openChangePasswordModal();"
                                 class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
@@ -152,15 +152,15 @@
     </div>
 
     <!-- 2. System Universal Alert & Validation Modal (Replaces browser alert()) -->
-    <div id="system-alert-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="if(event.target===this){this.classList.add('hidden');if(typeof setBodyModalLock==='function')setBodyModalLock(false);}">
-        <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
+    <div id="system-alert-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden" onclick="if(event.target===this){this.classList.add('hidden');if(typeof setBodyModalLock==='function')setBodyModalLock(false);}">
+        <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 text-center space-y-4">
             <div id="alert-icon-container" class="optical-center w-14 h-14 rounded-full mx-auto flex items-center justify-center text-2xl shadow-inner">
                 <!-- Icon injected dynamically -->
             </div>
 
-            <div>
-                <h3 id="alert-modal-title" class="modal-title text-sm font-bold text-slate-900 dark:text-slate-100 tracking-tight"></h3>
-                <p id="alert-modal-message" class="pretty-text prose-measure text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed"></p>
+            <div class="min-w-0">
+                <h3 id="alert-modal-title" class="modal-title text-sm font-bold text-slate-900 dark:text-slate-100 tracking-tight break-words"></h3>
+                <p id="alert-modal-message" class="pretty-text prose-measure text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed break-words"></p>
             </div>
 
             <div class="pt-2">
@@ -173,19 +173,19 @@
     </div>
 
     <!-- 3. System Universal Confirmation Modal (Replaces browser confirm()) -->
-    <div id="system-confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="if(event.target===this){this.classList.add('hidden');if(typeof setBodyModalLock==='function')setBodyModalLock(false);}">
-        <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-md w-full p-6 space-y-4">
+    <div id="system-confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden" onclick="if(event.target===this){this.classList.add('hidden');if(typeof setBodyModalLock==='function')setBodyModalLock(false);}">
+        <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 space-y-4">
             <div class="flex items-start gap-3.5">
                 <div id="confirm-icon-box" class="optical-center w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
                     <!-- Icon injected dynamically -->
                 </div>
-                <div>
-                    <h3 id="confirm-modal-title" class="modal-title text-sm font-bold text-slate-900 dark:text-slate-100">Confirm Action</h3>
-                    <p id="confirm-modal-message" class="pretty-text prose-measure text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed"></p>
+                <div class="min-w-0 flex-1">
+                    <h3 id="confirm-modal-title" class="modal-title text-sm font-bold text-slate-900 dark:text-slate-100 break-words">Confirm Action</h3>
+                    <p id="confirm-modal-message" class="pretty-text prose-measure text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed break-words"></p>
                 </div>
             </div>
 
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2 text-xs">
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-end gap-2 text-xs">
                 <button type="button" id="confirm-modal-cancel"
                     class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold transition-all">
                     Cancel
@@ -199,20 +199,20 @@
     </div>
 
     <!-- 5. Interactive System Tutorial Modal Dialog -->
-    <div id="system-tutorial-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" onclick="if(event.target===this)closeSystemTutorial()">
-        <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+    <div id="system-tutorial-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden" onclick="if(event.target===this)closeSystemTutorial()">
+        <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-3xl w-full max-h-[90dvh] flex flex-col overflow-hidden">
             <!-- Modal Header -->
-            <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-gradient-to-r from-[#0d2342] to-[#1e447b] text-white flex-shrink-0">
-                <div class="flex items-center gap-3">
+            <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 bg-gradient-to-r from-[#0d2342] to-[#1e447b] text-white flex-shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
                     <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-md flex-shrink-0 overflow-hidden">
                         <img src="assets/images/isufst_logo.png" alt="ISUFST Logo" class="max-w-full max-h-full object-contain">
                     </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-extrabold tracking-tight">SecureFaculty System Guide &amp; Walkthrough</h3>
-                        <p class="text-xs text-blue-200">Interactive step-by-step tutorial for faculty &amp; administrators</p>
+                    <div class="min-w-0">
+                        <h3 class="text-sm sm:text-base font-extrabold tracking-tight break-words">SecureFaculty System Guide &amp; Walkthrough</h3>
+                        <p class="text-xs text-blue-200 break-words">Interactive step-by-step tutorial for faculty &amp; administrators</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeSystemTutorial()" aria-label="Close Tutorial" class="touch-target text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors">
+                <button type="button" onclick="closeSystemTutorial()" aria-label="Close Tutorial" class="touch-target text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors flex-shrink-0">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -247,7 +247,7 @@
             </div>
 
             <!-- Tab Content Scrollable Area -->
-            <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700 dark:text-slate-300 flex-1">
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-4 text-sm text-slate-700 dark:text-slate-300 flex-1 min-h-0">
 
                 <!-- Tab 1: Overview -->
                 <div id="tut-pane-overview" class="tut-content-pane space-y-4">
@@ -347,9 +347,9 @@
                                 <span class="w-7 h-7 rounded-lg <?= $c['badge_bg'] ?> flex items-center justify-center flex-shrink-0">
                                     <i class="<?= $c['icon'] ?> text-xs"></i>
                                 </span>
-                                <div>
-                                    <strong class="text-slate-900 dark:text-slate-100 block"><?= htmlspecialchars($c['short_label']) ?></strong>
-                                    <span class="text-[10px] text-slate-400 font-mono"><?= htmlspecialchars($c['label']) ?></span>
+                                <div class="min-w-0">
+                                    <strong class="text-slate-900 dark:text-slate-100 block break-words"><?= htmlspecialchars($c['short_label']) ?></strong>
+                                    <span class="text-[10px] text-slate-400 font-mono break-words block"><?= htmlspecialchars($c['label']) ?></span>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -439,7 +439,7 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 flex-shrink-0">
+            <div class="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 flex-shrink-0">
                 <div class="flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span>ISUFST CICI Faculty Records Management</span>
@@ -854,7 +854,11 @@
                 savedZoom = '1.07';
                 localStorage.setItem('securefaculty_zoom', '1.07');
             }
-            document.documentElement.style.zoom = savedZoom;
+            if (window.innerWidth >= 1024) {
+                document.documentElement.style.zoom = savedZoom;
+            } else {
+                document.documentElement.style.zoom = '1.0';
+            }
             updateZoomButtons(savedZoom);
         });
 
@@ -925,25 +929,25 @@
     </script>
 
     <!-- Change Password Modal (Self-Service for Faculty & Dean) -->
-    <div id="change-password-modal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white dark:bg-[#111c36] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+    <div id="change-password-modal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-[#111c36] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-md max-h-[90dvh] overflow-y-auto">
+            <div class="px-4 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
                         <i class="fa-solid fa-key text-sm"></i>
                     </div>
-                    <div>
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Change Password</h3>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Update your personal account credentials</p>
+                    <div class="min-w-0">
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white break-words">Change Password</h3>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 break-words">Update your personal account credentials</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeChangePasswordModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer">
+                <button type="button" onclick="closeChangePasswordModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer flex-shrink-0">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <form id="changePasswordForm" onsubmit="submitChangePassword(event)" class="p-5 space-y-3.5 text-xs">
-                <div id="cp-error-box" class="hidden p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs"></div>
-                <div id="cp-success-box" class="hidden p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs"></div>
+            <form id="changePasswordForm" onsubmit="submitChangePassword(event)" class="p-4 sm:p-6 space-y-3.5 text-xs">
+                <div id="cp-error-box" class="hidden p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs break-words"></div>
+                <div id="cp-success-box" class="hidden p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs break-words"></div>
 
                 <div>
                     <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Current Password</label>
@@ -961,7 +965,7 @@
                            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500">
                 </div>
 
-                <div class="pt-2 flex items-center justify-end gap-2">
+                <div class="pt-2 flex flex-wrap items-center justify-end gap-2">
                     <button type="button" onclick="closeChangePasswordModal()"
                             class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer">
                         Cancel
@@ -1246,21 +1250,21 @@
     </script>
 
     <!-- Session Inactivity Warning Modal -->
-    <div id="session-timeout-modal" class="fixed inset-0 z-[90] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="session-timeout-title">
-        <div class="w-full max-w-md rounded-2xl border border-amber-500/30 bg-slate-900 p-6 shadow-2xl text-slate-100">
+    <div id="session-timeout-modal" class="fixed inset-0 z-[90] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="session-timeout-title">
+        <div class="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-amber-500/30 bg-slate-900 p-4 sm:p-6 shadow-2xl text-slate-100">
             <div class="flex items-start gap-3.5">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30">
                     <i class="fas fa-hourglass-half"></i>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <h3 id="session-timeout-title" class="text-base font-bold text-white">Session Expiring Soon</h3>
-                    <p class="mt-1 text-xs leading-relaxed text-slate-300">
+                    <h3 id="session-timeout-title" class="text-base font-bold text-white break-words">Session Expiring Soon</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-slate-300 break-words">
                         For your security, you will be automatically signed out due to inactivity in
                         <span id="session-timeout-countdown" class="font-mono font-bold text-amber-300">60s</span>.
                     </p>
                 </div>
             </div>
-            <div class="mt-5 flex items-center justify-end gap-2.5">
+            <div class="mt-5 flex flex-wrap items-center justify-end gap-2.5">
                 <a href="logout.php?reason=timeout" class="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white transition">
                     Sign Out Now
                 </a>
@@ -1276,19 +1280,19 @@
         $__cbState = CloudBackupService::getState();
     ?>
     <!-- Dean Cloud Backup & Daily Reminder Modal -->
-    <div id="cloud-backup-modal" class="fixed inset-0 z-[92] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cloud-backup-modal-title" onclick="if (event.target === this) closeCloudBackupModal()">
-        <div class="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111c36] p-6 shadow-2xl text-slate-800 dark:text-slate-100 space-y-4">
+    <div id="cloud-backup-modal" class="fixed inset-0 z-[92] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="cloud-backup-modal-title" onclick="if (event.target === this) closeCloudBackupModal()">
+        <div class="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111c36] p-4 sm:p-6 shadow-2xl text-slate-800 dark:text-slate-100 space-y-4">
             <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3 min-w-0">
                     <div id="cb-modal-icon" class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg shrink-0">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                     </div>
-                    <div>
-                        <h3 id="cloud-backup-modal-title" class="text-base font-bold text-slate-900 dark:text-white">Google Drive Cloud Backup</h3>
-                        <p id="cb-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Encrypts MySQL/SQLite + syncs Vault &amp; Avatars to Google Drive.</p>
+                    <div class="min-w-0">
+                        <h3 id="cloud-backup-modal-title" class="text-base font-bold text-slate-900 dark:text-white break-words">Google Drive Cloud Backup</h3>
+                        <p id="cb-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400 break-words">Encrypts MySQL/SQLite + syncs Vault &amp; Avatars to Google Drive.</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeCloudBackupModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer" aria-label="Close">
+                <button type="button" onclick="closeCloudBackupModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer flex-shrink-0" aria-label="Close">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -1301,23 +1305,23 @@
 
             <!-- Last Backup Status -->
             <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
-                <div class="flex items-center justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-1">
                     <span class="font-semibold text-slate-500 dark:text-slate-400">Last Cloud Backup</span>
-                    <span id="cb-last-at" class="font-mono font-semibold text-slate-800 dark:text-slate-200"><?= !empty($__cbState['last_backup_at']) ? htmlspecialchars($__cbState['last_backup_at'], ENT_QUOTES, 'UTF-8') : 'Never' ?></span>
+                    <span id="cb-last-at" class="font-mono font-semibold text-slate-800 dark:text-slate-200 break-words"><?= !empty($__cbState['last_backup_at']) ? htmlspecialchars($__cbState['last_backup_at'], ENT_QUOTES, 'UTF-8') : 'Never' ?></span>
                 </div>
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="font-semibold text-slate-500 dark:text-slate-400">Latest File</span>
-                    <span id="cb-last-file" class="font-mono text-[11px] text-slate-600 dark:text-slate-300 break-all text-right"><?= !empty($__cbState['last_backup_file']) ? htmlspecialchars($__cbState['last_backup_file'], ENT_QUOTES, 'UTF-8') : '—' ?></span>
+                    <span id="cb-last-file" class="font-mono text-[11px] text-slate-600 dark:text-slate-300 break-all text-left sm:text-right"><?= !empty($__cbState['last_backup_file']) ? htmlspecialchars($__cbState['last_backup_file'], ENT_QUOTES, 'UTF-8') : '—' ?></span>
                 </div>
             </div>
 
             <!-- Daily Reminder Time Settings -->
             <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                     <label for="cb-reminder-enabled" class="text-xs font-bold text-slate-700 dark:text-slate-200">Daily Backup Reminder</label>
                     <input type="checkbox" id="cb-reminder-enabled" <?= !empty($__cbState['reminder_enabled']) ? 'checked' : '' ?> class="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-sky-600 cursor-pointer">
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <label for="cb-reminder-time" class="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">Remind me daily at:</label>
                     <input type="time" id="cb-reminder-time" value="<?= htmlspecialchars($__cbState['reminder_time'] ?? '12:00', ENT_QUOTES, 'UTF-8') ?>" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono text-slate-800 dark:text-slate-100">
                     <button type="button" onclick="saveCloudBackupSettings()" id="cb-save-settings-btn" class="ml-auto px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition cursor-pointer">
@@ -1343,16 +1347,16 @@
                     <i id="cb-run-icon" class="fa-solid fa-circle-check text-base"></i>
                     <p id="cb-run-status" class="font-bold text-sm"></p>
                 </div>
-                <p id="cb-run-message" class="leading-relaxed opacity-90"></p>
+                <p id="cb-run-message" class="leading-relaxed opacity-90 break-words"></p>
                 <details id="cb-run-details" class="hidden pt-1">
                     <summary class="cursor-pointer text-[11px] font-semibold opacity-75 hover:opacity-100">Technical details</summary>
-                    <pre id="cb-run-log" class="mt-2 max-h-28 overflow-y-auto text-[10.5px] font-mono whitespace-pre-wrap opacity-80"></pre>
+                    <pre id="cb-run-log" class="mt-2 max-h-28 overflow-y-auto text-[10.5px] font-mono whitespace-pre-wrap break-words opacity-80"></pre>
                 </details>
             </div>
 
             <!-- Actions -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-                <div id="cb-snooze-actions" class="hidden flex items-center gap-2">
+                <div id="cb-snooze-actions" class="hidden flex flex-wrap items-center gap-2">
                     <button type="button" onclick="snoozeCloudBackupReminder(60)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
                         Remind in 1 hr
                     </button>
@@ -1360,7 +1364,7 @@
                         Dismiss today
                     </button>
                 </div>
-                <div id="cb-default-actions" class="flex items-center gap-2 ml-auto">
+                <div id="cb-default-actions" class="flex flex-wrap items-center justify-end gap-2 ml-auto">
                     <button type="button" onclick="closeCloudBackupModal()" class="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
                         Close
                     </button>
@@ -1369,7 +1373,7 @@
                         <span>Backup to Google Drive Now</span>
                     </button>
                 </div>
-                <div id="cb-done-actions" class="hidden flex items-center gap-2 ml-auto">
+                <div id="cb-done-actions" class="hidden flex flex-wrap items-center justify-end gap-2 ml-auto">
                     <button type="button" onclick="closeCloudBackupModal()" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition cursor-pointer">
                         OK
                     </button>

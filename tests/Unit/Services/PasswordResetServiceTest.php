@@ -64,6 +64,16 @@ class PasswordResetServiceTest extends TestCase {
         $this->assertTrue(password_verify('newpass123', $updated['password_hash']));
     }
 
+    public function testRequestOtpRejectsUsernameOnlyAndEmptyInputs(): void {
+        $emptyRes = PasswordResetService::requestOtp('');
+        $this->assertFalse($emptyRes['success']);
+        $this->assertEquals(400, $emptyRes['code']);
+
+        $usernameRes = PasswordResetService::requestOtp('otp_test_user');
+        $this->assertFalse($usernameRes['success']);
+        $this->assertEquals(400, $usernameRes['code']);
+    }
+
     public function testRequestOtpUnknownEmailReturnsGenericSuccess(): void {
         $res = PasswordResetService::requestOtp('nonexistent.user@isufst.edu.ph');
         $this->assertTrue($res['success']);
@@ -78,6 +88,11 @@ class PasswordResetServiceTest extends TestCase {
 
         $pdo->prepare("INSERT INTO password_resets (user_id, email, token_hash, attempts, expires_at) VALUES (?, ?, ?, 0, ?)")
             ->execute([$this->testUserId, $this->testEmail, $hash, $expiresAt]);
+
+        // Username-only identifier is rejected
+        $usernameVerify = PasswordResetService::verifyOtpAndReset('otp_test_user', $otp, 'resetpass99', 'resetpass99');
+        $this->assertFalse($usernameVerify['success']);
+        $this->assertEquals(400, $usernameVerify['code']);
 
         // Wrong OTP increments attempts
         $bad = PasswordResetService::verifyOtpAndReset($this->testEmail, '000000', 'resetpass99', 'resetpass99');

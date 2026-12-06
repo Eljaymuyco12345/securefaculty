@@ -14,7 +14,7 @@ $currentSearch = $_GET['search'] ?? '';
 $searchAction = basename($_SERVER['PHP_SELF']);
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="overflow-x-clip">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -104,7 +104,12 @@ $searchAction = basename($_SERVER['PHP_SELF']);
             --oklch-border-contrast: color-mix(in oklab, oklch(0.42 0.05 255), white 18%);
         }
         html {
-            font-size: 17.5px; /* Larger base typography for enhanced readability across all pages */
+            font-size: 15px; /* Crisp mobile base typography and rem scale */
+        }
+        @media (min-width: 640px) {
+            html {
+                font-size: 17.5px; /* Larger base typography for enhanced readability across tablet/desktop */
+            }
         }
         @media (min-width: 1024px) {
             html {
@@ -359,15 +364,15 @@ $searchAction = basename($_SERVER['PHP_SELF']);
         }
     </style>
 </head>
-<body class="bg-[#f0f4f8] dark:bg-[#081225] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased">
+<body class="bg-[#f0f4f8] dark:bg-[#081225] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased overflow-x-hidden">
 
     <!-- Real-Time Network & Offline Status Banner (Item 11 Option A) -->
-    <div id="system-offline-banner" class="hidden fixed top-0 inset-x-0 z-[100] px-4 py-2 text-xs font-semibold shadow-md flex items-center justify-between transition-all duration-300">
-        <div class="flex items-center gap-2 mx-auto">
-            <i id="offline-icon" class="fa-solid fa-wifi-slash text-sm"></i>
-            <span id="offline-message">Offline Mode: Local AES-256 Vault & Document Viewing operational. Cloud OCR extraction paused.</span>
+    <div id="system-offline-banner" class="hidden fixed top-0 inset-x-0 z-[100] px-4 py-2 text-xs font-semibold shadow-md flex items-center justify-between gap-2 transition-all duration-300">
+        <div class="flex items-center gap-2 mx-auto min-w-0">
+            <i id="offline-icon" class="fa-solid fa-wifi-slash text-sm flex-shrink-0"></i>
+            <span id="offline-message" class="break-words">Offline Mode: Local AES-256 Vault & Document Viewing operational. Cloud OCR extraction paused.</span>
         </div>
-        <button type="button" onclick="document.getElementById('system-offline-banner').classList.add('hidden')" aria-label="Dismiss network alert" class="touch-target text-xs opacity-75 hover:opacity-100 p-2 min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer rounded-lg hover:bg-black/10 transition-colors">
+        <button type="button" onclick="document.getElementById('system-offline-banner').classList.add('hidden')" aria-label="Dismiss network alert" class="touch-target text-xs opacity-75 hover:opacity-100 p-2 min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer rounded-lg hover:bg-black/10 transition-colors flex-shrink-0">
             <i class="fa-solid fa-xmark"></i>
         </button>
     </div>
@@ -376,15 +381,15 @@ $searchAction = basename($_SERVER['PHP_SELF']);
     <div id="sidebar-backdrop" onclick="toggleSidebar(false)"
          class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden lg:hidden transition-opacity"></div>
 
-    <div class="flex-1 flex relative">
+    <div class="flex-1 flex relative min-w-0">
 
         <!-- Unified Left Navy Sidebar (Fixed to Viewport & Fits All Displays) -->
         <aside id="main-sidebar"
                class="fixed inset-y-0 left-0 z-50 w-60 sidebar-navy safe-area-sidebar select-none text-slate-300 flex flex-col justify-between flex-shrink-0 border-r border-[#08182f] transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out -left-[1px]">
             <div class="flex-1 min-h-0 flex flex-col overflow-y-auto">
                 <!-- Brand / Logo matching Figure 4.3 with Official ISUFST Seal -->
-                <div class="h-14 px-3.5 flex items-center justify-between border-b border-[#14335e] flex-shrink-0">
-                    <div class="flex items-center gap-2.5">
+                <div class="h-14 px-3.5 flex items-center justify-between gap-2 border-b border-[#14335e] flex-shrink-0">
+                    <div class="flex items-center gap-2.5 min-w-0">
                         <div class="w-9 h-9 rounded-lg bg-white p-0.5 flex items-center justify-center shadow-sm flex-shrink-0 overflow-hidden">
                             <img src="assets/images/isufst_logo.png" alt="ISUFST Logo" class="max-w-full max-h-full object-contain">
                         </div>
@@ -394,7 +399,7 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                         </div>
                     </div>
                     <!-- Close button on mobile -->
-                    <button type="button" onclick="toggleSidebar(false)" class="text-slate-400 hover:text-white lg:hidden p-1">
+                    <button type="button" onclick="toggleSidebar(false)" aria-label="Close Navigation Menu" class="text-slate-400 hover:text-white lg:hidden p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors">
                         <i class="fa-solid fa-xmark text-base"></i>
                     </button>
                 </div>
@@ -492,16 +497,16 @@ $searchAction = basename($_SERVER['PHP_SELF']);
         <div class="flex-1 flex flex-col min-w-0 lg:pl-60">
 
             <!-- Unified Top Header Bar matching Figure 4.3 -->
-            <header class="h-14 bg-white dark:bg-[#0c1830] border-b border-slate-200 dark:border-slate-800/80 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 shadow-sm flex-shrink-0 transition-colors">
-                <div class="flex items-center gap-3">
+            <header class="h-14 bg-white dark:bg-[#0c1830] border-b border-slate-200 dark:border-slate-800/80 px-3 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30 shadow-sm flex-shrink-0 transition-colors">
+                <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
                     <!-- Hamburger button on mobile -->
                     <button type="button" onclick="toggleSidebar(true)" aria-label="Open Navigation Menu"
-                            class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 lg:hidden text-lg p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none transition-colors">
+                            class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 lg:hidden text-lg p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none transition-colors flex-shrink-0">
                         <i class="fa-solid fa-bars"></i>
                     </button>
 
                     <!-- Global Functional Search Bar -->
-                    <form method="GET" action="<?= htmlspecialchars($searchAction) ?>" class="relative w-28 xs:w-36 sm:w-64 md:w-80">
+                    <form method="GET" action="<?= htmlspecialchars($searchAction) ?>" class="relative flex-1 min-w-0 max-w-[210px] sm:max-w-xs md:w-80">
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                             <i class="fa-solid fa-magnifying-glass text-sm"></i>
                         </div>
@@ -517,7 +522,7 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                 </div>
 
                 <!-- Right Header Actions matching Figure 4.3 -->
-                <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-1 sm:gap-3 flex-shrink-0">
 
                     <!-- Theme Toggle Button (Light / Dark Mode) -->
                     <button type="button" onclick="toggleTheme()" id="themeToggleBtn" aria-label="Toggle Dark / Light Mode"
@@ -537,31 +542,31 @@ $searchAction = basename($_SERVER['PHP_SELF']);
 
                         <!-- Notification Dropdown Menu -->
                         <div id="notifications-dropdown"
-                             class="hidden origin-top-right-menu absolute right-0 mt-2 w-[calc(100vw-1.5rem)] sm:w-80 max-w-[340px] bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl py-2 z-50 text-xs">
-                            <div class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                                <span class="font-bold text-slate-900 dark:text-slate-100">System Telemetry & Alerts</span>
-                                <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">Online</span>
+                             class="hidden origin-top-right-menu fixed inset-x-3 top-14 sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 w-auto sm:w-80 max-w-[calc(100vw-1.5rem)] sm:max-w-[340px] max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl py-2 z-50 text-xs">
+                            <div class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                                <span class="font-bold text-slate-900 dark:text-slate-100 truncate min-w-0">System Telemetry & Alerts</span>
+                                <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 flex-shrink-0">Online</span>
                             </div>
                             <div class="divide-y divide-slate-100 dark:divide-slate-800">
                                 <div class="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-2.5">
-                                    <i class="fa-solid fa-shield-halved text-blue-600 dark:text-blue-400 mt-0.5"></i>
-                                    <div>
-                                        <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px]">AES-256 Vault Active</p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Volatile memory decryption with zero plain disk exposure.</p>
+                                    <i class="fa-solid fa-shield-halved text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0"></i>
+                                    <div class="min-w-0">
+                                        <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px] break-words">AES-256 Vault Active</p>
+                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">Volatile memory decryption with zero plain disk exposure.</p>
                                     </div>
                                 </div>
                                 <div class="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-2.5">
-                                    <i class="fa-solid fa-gauge-high text-indigo-600 dark:text-indigo-400 mt-0.5"></i>
-                                    <div>
-                                        <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px]">API Quota Monitored</p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">25,000 threshold synchronized with cloud OCR engine.</p>
+                                    <i class="fa-solid fa-gauge-high text-indigo-600 dark:text-indigo-400 mt-0.5 flex-shrink-0"></i>
+                                    <div class="min-w-0">
+                                        <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px] break-words">API Quota Monitored</p>
+                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums break-words">25,000 threshold synchronized with cloud OCR engine.</p>
                                     </div>
                                 </div>
                                 <div class="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-2.5">
-                                    <i class="fa-solid fa-clipboard-check text-emerald-600 dark:text-emerald-400 mt-0.5"></i>
-                                    <div>
-                                        <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px]">RA 10173 Audit Ledger</p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Real-time immutable logging active for all operations.</p>
+                                    <i class="fa-solid fa-clipboard-check text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0"></i>
+                                    <div class="min-w-0">
+                                        <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px] break-words">RA 10173 Audit Ledger</p>
+                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">Real-time immutable logging active for all operations.</p>
                                     </div>
                                 </div>
                             </div>
@@ -575,7 +580,7 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                     ?>
                     <div class="relative">
                         <button type="button" id="userMenuBtn" onclick="toggleUserDropdown()"
-                                class="flex items-center gap-2.5 pl-2 pr-1.5 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all text-left">
+                                class="flex items-center gap-2.5 p-1 sm:pl-2 sm:pr-1.5 min-w-[44px] min-h-[44px] justify-center sm:justify-start rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all text-left">
                             <div id="header-avatar-box" class="w-9 h-9 rounded-full overflow-hidden <?= $isDean ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300' ?> flex items-center justify-center font-bold text-sm shadow-inner flex-shrink-0">
                                 <?php if ($headerAvatarUrl): ?>
                                     <img src="<?= htmlspecialchars($headerAvatarUrl) ?>" alt="Profile Picture" class="w-full h-full object-cover">
@@ -583,12 +588,12 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                                     <i class="<?= $isDean ? 'fa-solid fa-user-shield' : 'fa-solid fa-user-graduate' ?>"></i>
                                 <?php endif; ?>
                             </div>
-                            <div class="hidden sm:block text-left text-sm leading-tight">
+                            <div class="hidden sm:block text-left text-sm leading-tight min-w-0">
                                 <div class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 text-sm">
-                                    <span><?= htmlspecialchars($currentUser['full_name']) ?></span>
-                                    <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                                    <span class="truncate max-w-[140px] md:max-w-[180px]"><?= htmlspecialchars($currentUser['full_name']) ?></span>
+                                    <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 flex-shrink-0"></i>
                                 </div>
-                                <div class="text-xs text-slate-400 font-medium">
+                                <div class="text-xs text-slate-400 font-medium truncate">
                                     <?= $isDean ? "Dean / Administrator" : "CICI Faculty Member" ?>
                                 </div>
                             </div>
@@ -596,10 +601,10 @@ $searchAction = basename($_SERVER['PHP_SELF']);
 
                         <!-- User Profile Dropdown Menu -->
                         <div id="user-dropdown"
-                             class="hidden origin-top-right-menu absolute right-0 mt-2 w-[calc(100vw-1.5rem)] sm:w-72 max-w-[340px] bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl py-2 z-50 text-sm">
+                             class="hidden origin-top-right-menu fixed inset-x-3 top-14 sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 w-auto sm:w-72 max-w-[calc(100vw-1.5rem)] sm:max-w-[340px] bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl py-2 z-50 text-sm">
                             <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800">
                                 <div class="flex items-center justify-between gap-2">
-                                    <p class="font-bold text-slate-900 dark:text-slate-100 text-sm whitespace-normal break-words"><?= htmlspecialchars($currentUser['full_name']) ?></p>
+                                    <p class="font-bold text-slate-900 dark:text-slate-100 text-sm whitespace-normal break-words min-w-0"><?= htmlspecialchars($currentUser['full_name']) ?></p>
                                     <button type="button" onclick="openSettingsModal(); toggleUserDropdown(false); setTimeout(() => document.getElementById('self_display_name_input')?.focus(), 50);"
                                             title="Change Display Name"
                                             class="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 flex-shrink-0 cursor-pointer font-semibold">
@@ -607,7 +612,7 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                                         <span>Edit</span>
                                     </button>
                                 </div>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5"><?= htmlspecialchars($currentUser['username']) ?> &bull; <?= htmlspecialchars($currentUser['department'] ?? 'CICI') ?></p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5 break-words"><?= htmlspecialchars($currentUser['username']) ?> &bull; <?= htmlspecialchars($currentUser['department'] ?? 'CICI') ?></p>
                                 <span class="inline-block mt-1.5 text-xs font-bold px-2 py-0.5 rounded <?= $isDean ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' ?>">
                                     <?= $isDean ? 'Administrative Dean Access' : 'Faculty Access' ?>
                                 </span>
@@ -640,4 +645,4 @@ $searchAction = basename($_SERVER['PHP_SELF']);
             </header>
 
             <!-- Page Dynamic Body Container -->
-            <main id="main-workspace-content" class="flex-1 p-4 sm:p-6 space-y-4">
+            <main id="main-workspace-content" class="flex-1 min-w-0 p-3 sm:p-6 space-y-4">

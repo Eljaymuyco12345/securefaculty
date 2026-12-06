@@ -24,8 +24,12 @@ class UserService {
             return ['success' => false, 'code' => 400, 'message' => 'Username must be between 3 and 32 characters and contain only letters, numbers, dots, underscores, or hyphens.'];
         }
 
-        if (strlen($password) < 6 || strlen($password) > 128) {
-            return ['success' => false, 'code' => 400, 'message' => 'Password must be between 6 and 128 characters.'];
+        if (strlen($password) < 8 || strlen($password) > 128) {
+            return ['success' => false, 'code' => 400, 'message' => 'Password must be between 8 and 128 characters.'];
+        }
+
+        if (!preg_match('/[A-Z]/', $password) || !preg_match('/[a-z]/', $password) || !preg_match('/[0-9]/', $password) || !preg_match('/[^a-zA-Z0-9]/', $password)) {
+            return ['success' => false, 'code' => 400, 'message' => 'Password must include at least one uppercase letter, one lowercase letter, one number, and one special character.'];
         }
 
         if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {

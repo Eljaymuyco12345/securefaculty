@@ -3,7 +3,7 @@ $smtpConfigured = $smtpConfigured ?? false;
 $csrfToken = AuthService::getCsrfToken();
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="overflow-x-clip">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -50,8 +50,8 @@ $csrfToken = AuthService::getCsrfToken();
         }
     </style>
 </head>
-<body class="grid-bg min-h-screen flex items-center justify-center p-4 text-slate-800 dark:text-slate-100">
-    <div class="w-full max-w-md bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-8 space-y-5">
+<body class="grid-bg min-h-screen flex items-center justify-center p-3 sm:p-4 overflow-x-hidden text-slate-800 dark:text-slate-100">
+    <div class="w-full max-w-md min-w-0 bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-5 sm:p-8 space-y-5">
         <div class="text-center space-y-1">
             <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto mb-2 border border-blue-200 dark:border-blue-800">
                 <i class="fa-solid fa-envelope-open-text text-xl"></i>
@@ -68,9 +68,9 @@ $csrfToken = AuthService::getCsrfToken();
         <form id="fpStep1Form" onsubmit="handleRequestOtp(event)" class="space-y-4 text-xs">
             <div>
                 <label for="fp_identifier" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Registered Email Address or Username
+                    Registered Email Address
                 </label>
-                <input type="text" id="fp_identifier" required autofocus placeholder="e.g. mikhail.aguilar@isufst.edu.ph or mikhail"
+                <input type="email" id="fp_identifier" required autofocus placeholder="e.g. mikhail.aguilar@isufst.edu.ph"
                        class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
             <button type="submit" id="fp-btn-step1"
@@ -113,7 +113,7 @@ $csrfToken = AuthService::getCsrfToken();
             </button>
         </form>
 
-        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
             <a href="login.php" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">
                 &larr; Back to Sign In
             </a>
@@ -128,7 +128,7 @@ $csrfToken = AuthService::getCsrfToken();
             const box = document.getElementById('fp-alert');
             if (!box) return;
             box.textContent = message;
-            box.className = 'p-3 rounded-lg text-xs border ';
+            box.className = 'p-3 rounded-lg text-xs border break-words ';
             if (type === 'success') {
                 box.className += 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300';
             } else {
