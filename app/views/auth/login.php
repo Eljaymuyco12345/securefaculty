@@ -3,7 +3,7 @@ $error = $error ?? null;
 $msg = $msg ?? null;
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="overflow-x-clip">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -115,33 +115,33 @@ $msg = $msg ?? null;
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-[#081225] text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-200">
 
-    <main class="min-h-screen flex flex-col lg:flex-row">
+    <main class="min-h-screen flex flex-col lg:flex-row min-w-0">
 
         <!-- LEFT: Brand Header + Centered Login Form -->
-        <section class="w-full lg:w-1/2 flex-1 flex flex-col justify-between p-6 sm:p-10 xl:p-14 bg-slate-50 dark:bg-[#081225] relative z-10">
+        <section class="w-full lg:w-1/2 min-w-0 flex-1 flex flex-col justify-between p-4 sm:p-10 xl:p-14 bg-slate-50 dark:bg-[#081225] relative z-10">
 
             <!-- Top-Left Brand + Mobile Theme Toggle -->
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <div class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 p-2 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center">
+            <div class="flex items-center justify-between gap-2 min-w-0">
+                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white dark:bg-slate-800 p-2 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center flex-shrink-0">
                         <img src="assets/images/isufst_logo.png" alt="ISUFST Seal" class="max-w-full max-h-full object-contain">
                     </div>
-                    <div class="leading-tight">
-                        <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white block">SecureFaculty</span>
-                        <span class="text-sm font-medium text-slate-500 dark:text-slate-400">ISUFST &bull; CICI</span>
+                    <div class="leading-tight min-w-0">
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white block truncate">SecureFaculty</span>
+                        <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 block truncate">ISUFST &bull; CICI</span>
                     </div>
                 </div>
 
                 <button type="button" onclick="toggleTheme()" aria-label="Toggle visual theme"
-                    class="lg:hidden p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                    class="lg:hidden p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer flex-shrink-0">
                     <i class="fa-solid fa-moon dark:hidden text-xs"></i>
                     <i class="fa-solid fa-sun hidden dark:inline text-xs text-amber-400"></i>
                 </button>
             </div>
 
             <!-- Semi-Centered Login Card -->
-            <div class="my-auto py-8 w-full max-w-[400px] mx-auto">
-                <div class="bg-white dark:bg-[#0f1b33] border border-slate-200 dark:border-slate-800 rounded-2xl p-7 sm:p-8 shadow-sm">
+            <div class="my-auto py-6 sm:py-8 w-full max-w-[400px] mx-auto">
+                <div class="bg-white dark:bg-[#0f1b33] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-8 shadow-sm">
                     <div class="mb-6">
                         <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Log in</h2>
                         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Enter your CICI account credentials.</p>
@@ -204,7 +204,7 @@ $msg = $msg ?? null;
                         </div>
 
                         <div>
-                            <div class="flex items-center justify-between mb-1.5">
+                            <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
                                 <label for="password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                     Password
                                 </label>

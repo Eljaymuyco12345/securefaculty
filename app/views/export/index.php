@@ -136,9 +136,9 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 <!-- Controls & Actions (Hidden during physical printing) -->
 <div id="reportControls" class="space-y-3">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs pb-2 border-b border-slate-200 dark:border-slate-800 gap-3">
-        <div>
-            <h1 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">Institutional Records &amp; Accreditation Ledger</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">AACCUP / CHED Compliance Audit Readiness &amp; Official Departmental Archive Report</p>
+        <div class="min-w-0">
+            <h1 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight break-words">Institutional Records &amp; Accreditation Ledger</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 break-words">AACCUP / CHED Compliance Audit Readiness &amp; Official Departmental Archive Report</p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
             <a href="vault.php"
@@ -169,7 +169,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 <?= $isDean ? 'xl:grid-cols-8' : 'xl:grid-cols-7' ?> gap-2.5 text-xs items-end">
                 <!-- Date From -->
-                <div>
+                <div class="min-w-0">
                     <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
                         <i class="fa-regular fa-calendar-check text-blue-600 dark:text-blue-400 mr-1"></i>Date From:
                     </label>
@@ -179,7 +179,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </div>
 
                 <!-- Date To -->
-                <div>
+                <div class="min-w-0">
                     <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
                         <i class="fa-regular fa-calendar-check text-blue-600 dark:text-blue-400 mr-1"></i>Date To:
                     </label>
@@ -189,7 +189,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </div>
 
                 <!-- Category -->
-                <div>
+                <div class="min-w-0">
                     <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
                         <i class="fa-solid fa-layer-group text-indigo-500 mr-1"></i>Category:
                     </label>
@@ -207,7 +207,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
                 <?php if ($isDean): ?>
                 <!-- Faculty Member (Dean Oversight) -->
-                <div>
+                <div class="min-w-0">
                     <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
                         <i class="fa-solid fa-user-graduate text-indigo-500 mr-1"></i>Faculty Member:
                     </label>
@@ -224,7 +224,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 <?php endif; ?>
 
                 <!-- Scope / Level -->
-                <div>
+                <div class="min-w-0">
                     <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
                         <i class="fa-solid fa-earth-americas text-indigo-500 mr-1"></i>Scope / Level:
                     </label>
@@ -239,7 +239,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </div>
 
                 <!-- Indexing Status -->
-                <div>
+                <div class="min-w-0">
                     <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
                         <i class="fa-solid fa-certificate text-amber-500 mr-1"></i>Indexing:
                     </label>
@@ -254,7 +254,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </div>
 
                 <!-- Keyword Search -->
-                <div>
+                <div class="min-w-0">
                     <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
                         <i class="fa-solid fa-magnifying-glass text-slate-400 mr-1"></i>Keyword Search:
                     </label>
@@ -265,7 +265,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </div>
 
                 <!-- Apply and Reset Buttons -->
-                <div class="flex items-center gap-1.5 w-full">
+                <div class="flex items-center gap-1.5 w-full min-w-0">
                     <button type="submit"
                             class="flex-1 min-h-[38px] py-2 sm:py-1.5 px-3 rounded-lg bg-[#0d2342] dark:bg-blue-600 hover:bg-[#14335e] dark:hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-filter text-[10px]"></i>
@@ -380,7 +380,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 </div>
 
 <!-- Report Sheet Container (Dark Themed on Screen, Clean Paper on Print) -->
-<div class="report-sheet bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-9 space-y-6 mt-3 transition-colors">
+<div class="report-sheet bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 md:p-9 space-y-6 mt-3 transition-colors">
 
     <!-- Official Institutional Letterhead -->
     <div class="text-center border-b-2 border-slate-900 dark:border-slate-700 pb-4 flex flex-col items-center">
@@ -388,20 +388,20 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             <img src="assets/images/isufst_logo.png" alt="ISUFST Official Seal" class="max-w-full max-h-full object-contain filter drop-shadow-sm">
         </div>
         <p class="text-[10px] font-serif uppercase tracking-widest text-slate-500 dark:text-slate-400">Republic of the Philippines</p>
-        <h2 class="text-base font-bold uppercase font-serif text-slate-900 dark:text-white tracking-wide mt-0.5">
+        <h2 class="text-base font-bold uppercase font-serif text-slate-900 dark:text-white tracking-wide mt-0.5 break-words">
             Iloilo State University of Fisheries Science and Technology
         </h2>
-        <h3 class="text-xs font-semibold uppercase text-slate-800 dark:text-slate-200">
+        <h3 class="text-xs font-semibold uppercase text-slate-800 dark:text-slate-200 break-words">
             College of Informatics and Computing Innovations
         </h3>
-        <p class="text-[10px] text-slate-400 dark:text-slate-500">Main Campus – Poblacion Site, Barotac Nuevo, Iloilo | cici@isufst.edu.ph</p>
+        <p class="text-[10px] text-slate-400 dark:text-slate-500 break-words">Main Campus – Poblacion Site, Barotac Nuevo, Iloilo | cici@isufst.edu.ph</p>
     </div>
 
     <!-- Audit Metadata Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-600 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 pb-3">
-        <div>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div class="min-w-0 break-words">
             <h4 class="font-extrabold text-slate-900 dark:text-white uppercase">OFFICIAL CERTIFICATE &amp; ACCREDITATION LEDGER</h4>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 break-words">
                 Category Scope: <strong class="text-slate-800 dark:text-slate-200"><?= htmlspecialchars($category) ?></strong> &bull;
                 <?php if ($isDean && $targetFacultyId && !empty($targetFacultyName)): ?>
                     Faculty: <strong class="text-indigo-600 dark:text-indigo-400"><?= htmlspecialchars($targetFacultyName) ?></strong> &bull;
@@ -416,7 +416,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             </p>
             <p class="text-[10px] text-slate-400 dark:text-slate-500 italic mt-0.5">Note: Date filters strictly evaluate the authentic Issued Date printed on each document, not system upload timestamps.</p>
         </div>
-        <div class="text-right text-[11px] mt-2 sm:mt-0 font-mono text-slate-600 dark:text-slate-400">
+        <div class="text-left sm:text-right text-[11px] mt-2 sm:mt-0 font-mono text-slate-600 dark:text-slate-400 min-w-0 break-words">
             <p><strong>Audited By:</strong> <?= htmlspecialchars($currentUser['full_name']) ?></p>
             <p><strong>Generated On:</strong> <?= date(DateHelper::DATETIME_FORMAT) ?></p>
             <p><strong>Total Records:</strong> <?= count($records) ?></p>
@@ -425,12 +425,12 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
     <!-- Table with Repeating Headers Across Pages -->
     <div class="w-full">
-        <table class="w-full text-left text-xs border border-slate-200 dark:border-slate-800">
+        <table class="w-full table-fixed sm:table-auto print:table-auto text-left text-xs border border-slate-200 dark:border-slate-800">
             <thead>
                 <tr class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-800 text-[10px] uppercase tracking-wider">
                     <th class="p-2 border-r border-slate-200 dark:border-slate-800 w-8 text-center hidden sm:table-cell print:table-cell">#</th>
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 whitespace-normal break-words">Document / Certificate Title</th>
-                    <th class="p-2 border-r border-slate-200 dark:border-slate-800 whitespace-normal break-words">Certificate Holder</th>
+                    <th class="w-[56%] sm:w-auto p-2 border-r border-slate-200 dark:border-slate-800 whitespace-normal break-words">Document / Certificate Title</th>
+                    <th class="w-[44%] sm:w-auto p-2 border-r border-slate-200 dark:border-slate-800 whitespace-normal break-words">Certificate Holder</th>
                     <th class="p-2 border-r border-slate-200 dark:border-slate-800 hidden xl:table-cell print:table-cell whitespace-normal break-words">Cert Ref</th>
                     <th class="p-2 border-r border-slate-200 dark:border-slate-800 hidden md:table-cell print:table-cell whitespace-normal break-words">Date Issued</th>
                     <th class="p-2 border-r border-slate-200 dark:border-slate-800 hidden lg:table-cell print:table-cell whitespace-normal break-words">Issuing Authority</th>
@@ -451,14 +451,14 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                         <?php $place = !empty($r['place_issued']) ? $r['place_issued'] : (!empty($r['venue']) ? $r['venue'] : ''); ?>
                         <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="p-2 border-r border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 font-mono text-center hidden sm:table-cell print:table-cell"><?= $idx + 1 ?></td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 font-bold text-slate-900 dark:text-white whitespace-normal break-words">
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 font-bold text-slate-900 dark:text-white whitespace-normal break-words [overflow-wrap:anywhere]">
                                 <span><?= htmlspecialchars($r['title']) ?></span>
                                 <span class="text-[9px] text-slate-400 dark:text-slate-500 font-mono block"><?= strtoupper(htmlspecialchars($r['file_type'])) ?></span>
                                 <div class="xl:hidden print:hidden flex flex-wrap items-center gap-1.5 mt-1 font-normal text-[10px] text-slate-600 dark:text-slate-300">
                                     <span class="md:hidden px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200 dark:border-blue-800"><?= htmlspecialchars($r['category']) ?></span>
                                     <span class="md:hidden font-mono"><?= htmlspecialchars(DateHelper::formatDate($r['date_issued'] ?? null)) ?></span>
                                     <?php if (!empty($r['cert_number'])): ?>
-                                        <span class="font-mono text-slate-500 dark:text-slate-400">Ref: <?= htmlspecialchars($r['cert_number']) ?></span>
+                                        <span class="font-mono text-slate-500 dark:text-slate-400 break-all">Ref: <?= htmlspecialchars($r['cert_number']) ?></span>
                                     <?php endif; ?>
                                     <?php if (!empty($r['issuer'])): ?>
                                         <span class="lg:hidden break-words">Issuer: <?= htmlspecialchars($r['issuer']) ?></span>
@@ -473,7 +473,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                     </span>
                                 </div>
                             </td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200 whitespace-normal break-words">
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 text-slate-800 dark:text-slate-200 whitespace-normal break-words [overflow-wrap:anywhere]">
                                 <?php
                                     $isLead = ((int)$r['faculty_id'] === (int)$currentUser['id']);
                                     $isCoAuth = !$isDean && !$isLead;
@@ -491,7 +491,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                     </span>
                                 <?php endif; ?>
                             </td>
-                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 hidden xl:table-cell print:table-cell font-mono text-slate-700 dark:text-slate-300 whitespace-normal break-words">
+                            <td class="p-2 border-r border-slate-100 dark:border-slate-800 hidden xl:table-cell print:table-cell font-mono text-slate-700 dark:text-slate-300 whitespace-normal break-all">
                                 <?= !empty($r['cert_number']) ? htmlspecialchars($r['cert_number']) : '<span class="text-slate-400 dark:text-slate-600 italic">N/A</span>' ?>
                             </td>
                             <td class="p-2 border-r border-slate-100 dark:border-slate-800 hidden md:table-cell print:table-cell font-mono text-slate-800 dark:text-slate-200 font-semibold whitespace-normal break-words">
@@ -536,26 +536,32 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
     <!-- Official Signatures Block (Page-break protected) -->
     <div class="print-signature-block mt-8 pt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 text-xs text-slate-700 dark:text-slate-300">
-        <div>
+        <div class="min-w-0 break-words">
             <p class="text-slate-400 dark:text-slate-500 mb-8">Prepared and Certified by:</p>
-            <p class="font-bold border-t border-slate-300 dark:border-slate-700 pt-1 inline-block w-full sm:w-auto sm:min-w-[220px] text-slate-900 dark:text-white">
+            <p class="font-bold border-t border-slate-300 dark:border-slate-700 pt-1 inline-block w-full sm:w-auto sm:min-w-[220px] text-slate-900 dark:text-white break-words">
                 <?= htmlspecialchars($currentUser['full_name']) ?>
             </p>
             <p class="text-[10px] text-slate-400 dark:text-slate-500 font-mono">CICI Department Officer / Auditor</p>
         </div>
-        <div class="sm:text-right">
+        <div class="sm:text-right min-w-0 break-words">
             <p class="text-slate-400 dark:text-slate-500 mb-8">Attested Compliance:</p>
-            <p class="font-bold border-t border-slate-300 dark:border-slate-700 pt-1 inline-block w-full sm:w-auto sm:min-w-[220px] text-slate-900 dark:text-white">
+            <p class="font-bold border-t border-slate-300 dark:border-slate-700 pt-1 inline-block w-full sm:w-auto sm:min-w-[220px] text-slate-900 dark:text-white break-words">
                 REPUBLIC ACT NO. 10173
             </p>
             <p class="text-[10px] text-slate-400 dark:text-slate-500 font-mono">Data Privacy Act &amp; AACCUP Quality Standard</p>
         </div>
     </div>
 
+    <!-- Official Document Control Footer (Screen & Print) -->
+    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+        <span>ISUFST &bull; College of Informatics and Computing Innovations (CICI)</span>
+        <span>SecureFaculty Accreditation Ledger &bull; RA 10173 Compliant &bull; Generated <?= date('Y-m-d H:i') ?></span>
+    </div>
+
     <!-- Bottom Standout Download Actions (Screen Only) -->
     <div class="pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between flex-wrap gap-3 print:hidden">
         <span class="text-xs text-slate-500 dark:text-slate-400">Ready to export official ledger with cryptographic verification?</span>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             <a href="export.php?format=csv<?= $category !== 'All' ? '&category=' . urlencode($category) : '' ?><?= $search ? '&search=' . urlencode($search) : '' ?><?= $dateFrom ? '&date_from=' . urlencode($dateFrom) : '' ?><?= $dateTo ? '&date_to=' . urlencode($dateTo) : '' ?><?= $issuedYear ? '&issued_year=' . urlencode($issuedYear) : '' ?><?= ($scope && $scope !== 'All') ? '&scope=' . urlencode($scope) : '' ?><?= ($indexing && $indexing !== 'All') ? '&indexing=' . urlencode($indexing) : '' ?><?= ($isDean && $targetFacultyId) ? '&faculty_id=' . $targetFacultyId : '' ?><?= !empty($rawIds) ? '&ids=' . urlencode($rawIds) : '' ?>"
                class="px-4 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center gap-2 shadow-sm transition-all cursor-pointer"
                title="Export Official Raw Accreditation Ledger in CSV Format">

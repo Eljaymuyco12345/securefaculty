@@ -134,72 +134,74 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 ?>
 
 <!-- Title Banner -->
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-    <div>
-        <h1 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 min-w-0">
+    <div class="min-w-0">
+        <h1 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight break-words">
             <?= $isDean ? 'Institutional Repository & Faculty Vault' : 'Faculty Personal Digital Vault' ?>
         </h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 break-words">
             Cryptographically Isolated Academic Assets &bull; AES-256-CBC Encrypted
         </p>
     </div>
-    <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 bg-white dark:bg-[#111c36] border border-slate-200 dark:border-slate-800 px-3 py-1 rounded-full shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            Profile: <strong><?= htmlspecialchars($currentUser['full_name']) ?></strong> (<?= htmlspecialchars($profile['academic_rank'] ?? ($isDean ? 'CICI Dean' : 'CICI Faculty')) ?>)
+    <div class="flex items-center gap-2 min-w-0 max-w-full">
+        <span class="inline-flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 bg-white dark:bg-[#111c36] border border-slate-200 dark:border-slate-800 px-3 py-1 rounded-full shadow-sm max-w-full break-words">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
+            <span>Profile: <strong><?= htmlspecialchars($currentUser['full_name']) ?></strong> (<?= htmlspecialchars($profile['academic_rank'] ?? ($isDean ? 'CICI Dean' : 'CICI Faculty')) ?>)</span>
         </span>
     </div>
 </div>
 
 <!-- Header Profile Summary Box -->
-<div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-    <div class="flex items-center gap-3.5">
+<div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 min-w-0">
+    <div class="flex items-center gap-3.5 min-w-0">
         <div class="w-12 h-12 rounded-xl <?= $isDean ? 'bg-indigo-100 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300' : 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300' ?> flex items-center justify-center text-xl flex-shrink-0 shadow-inner">
             <i class="<?= $isDean ? 'fa-solid fa-building-columns' : 'fa-solid fa-graduation-cap' ?>"></i>
         </div>
-        <div>
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-                <span><?= htmlspecialchars($currentUser['full_name']) ?></span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+        <div class="min-w-0 flex-1">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white tracking-tight flex flex-wrap items-center gap-2 min-w-0">
+                <span class="break-words"><?= htmlspecialchars($currentUser['full_name']) ?></span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex-shrink-0">
                     AES-256 Vault Active
                 </span>
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 break-words">
                 <?= htmlspecialchars($profile['academic_rank'] ?? ($isDean ? 'Department Dean' : 'Faculty')) ?> &bull; Employee ID: <?= htmlspecialchars($profile['employee_id'] ?? 'ISUFST-1001') ?> &bull; CICI Department
             </p>
         </div>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2.5 text-xs">
-        <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-mono text-[11px]">
-            Total Assets: <strong class="text-slate-900 dark:text-white"><?= count($records) ?></strong>
-        </span>
+    <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-2.5 text-xs min-w-0 w-full md:w-auto">
+        <div class="flex items-center justify-between gap-2 w-full sm:w-auto">
+            <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-mono text-[11px]">
+                Total Assets: <strong class="text-slate-900 dark:text-white"><?= count($records) ?></strong>
+            </span>
 
-        <!-- View Mode Switcher -->
-        <?php $folderQuerySuffix = ($folderFilter !== 'all') ? '&folder_id=' . urlencode((string)$folderFilter) : ''; ?>
-        <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111c36] p-0.5 shadow-sm">
-            <a href="vault.php?view=table&category=<?= urlencode($category) ?>&search=<?= urlencode($search) ?>&date_from=<?= urlencode($dateFrom) ?>&date_to=<?= urlencode($dateTo) ?>&issued_year=<?= urlencode($issuedYear) ?><?= ($scope && $scope !== 'All') ? '&scope=' . urlencode($scope) : '' ?><?= $isDean && $targetFacultyId ? '&faculty_id=' . $targetFacultyId : '' ?><?= $folderQuerySuffix ?>"
-               class="px-2.5 py-1 rounded text-xs font-bold transition-all flex items-center gap-1.5 <?= $viewMode === 'table' ? 'bg-[#0d2342] text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200' ?>"
-               title="Table List View">
-                <i class="fa-solid fa-table-list"></i>
-                <span class="hidden sm:inline">Table View</span>
-            </a>
-            <a href="vault.php?view=grid&category=<?= urlencode($category) ?>&search=<?= urlencode($search) ?>&date_from=<?= urlencode($dateFrom) ?>&date_to=<?= urlencode($dateTo) ?>&issued_year=<?= urlencode($issuedYear) ?><?= ($scope && $scope !== 'All') ? '&scope=' . urlencode($scope) : '' ?><?= $isDean && $targetFacultyId ? '&faculty_id=' . $targetFacultyId : '' ?><?= $folderQuerySuffix ?>"
-               class="px-2.5 py-1 rounded text-xs font-bold transition-all flex items-center gap-1.5 <?= $viewMode === 'grid' ? 'bg-[#0d2342] text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200' ?>"
-               title="Card Grid View">
-                <i class="fa-solid fa-grip"></i>
-                <span class="hidden sm:inline">Grid View</span>
-            </a>
+            <!-- View Mode Switcher -->
+            <?php $folderQuerySuffix = ($folderFilter !== 'all') ? '&folder_id=' . urlencode((string)$folderFilter) : ''; ?>
+            <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111c36] p-0.5 shadow-sm flex-shrink-0">
+                <a href="vault.php?view=table&category=<?= urlencode($category) ?>&search=<?= urlencode($search) ?>&date_from=<?= urlencode($dateFrom) ?>&date_to=<?= urlencode($dateTo) ?>&issued_year=<?= urlencode($issuedYear) ?><?= ($scope && $scope !== 'All') ? '&scope=' . urlencode($scope) : '' ?><?= $isDean && $targetFacultyId ? '&faculty_id=' . $targetFacultyId : '' ?><?= $folderQuerySuffix ?>"
+                   class="px-2.5 py-1.5 sm:py-1 rounded text-xs font-bold transition-all flex items-center gap-1.5 <?= $viewMode === 'table' ? 'bg-[#0d2342] text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200' ?>"
+                   title="Table List View">
+                    <i class="fa-solid fa-table-list"></i>
+                    <span class="hidden sm:inline">Table View</span>
+                </a>
+                <a href="vault.php?view=grid&category=<?= urlencode($category) ?>&search=<?= urlencode($search) ?>&date_from=<?= urlencode($dateFrom) ?>&date_to=<?= urlencode($dateTo) ?>&issued_year=<?= urlencode($issuedYear) ?><?= ($scope && $scope !== 'All') ? '&scope=' . urlencode($scope) : '' ?><?= $isDean && $targetFacultyId ? '&faculty_id=' . $targetFacultyId : '' ?><?= $folderQuerySuffix ?>"
+                   class="px-2.5 py-1.5 sm:py-1 rounded text-xs font-bold transition-all flex items-center gap-1.5 <?= $viewMode === 'grid' ? 'bg-[#0d2342] text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200' ?>"
+                   title="Card Grid View">
+                    <i class="fa-solid fa-grip"></i>
+                    <span class="hidden sm:inline">Grid View</span>
+                </a>
+            </div>
         </div>
 
         <!-- Direct Link to Accreditation Report & PDF -->
         <a href="export.php?category=<?= urlencode($category) ?>&search=<?= urlencode($search) ?>&date_from=<?= urlencode($dateFrom) ?>&date_to=<?= urlencode($dateTo) ?>&issued_year=<?= urlencode($issuedYear) ?><?= ($scope && $scope !== 'All') ? '&scope=' . urlencode($scope) : '' ?><?= $isDean && $targetFacultyId ? '&faculty_id=' . $targetFacultyId : '' ?>"
-           class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 via-rose-500 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-rose-600/30 ring-2 ring-rose-400/40 hover:ring-rose-300 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer">
+           class="w-full sm:w-auto justify-center px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 via-rose-500 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-rose-600/30 ring-2 ring-rose-400/40 hover:ring-rose-300 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer">
             <i class="fa-solid fa-file-pdf text-sm animate-pulse"></i>
             <span>Official Report &amp; PDF</span>
         </a>
 
-        <a href="upload.php" class="px-3.5 py-1.5 bg-[#1da055] hover:bg-[#188c49] text-white rounded-lg font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
+        <a href="upload.php" class="w-full sm:w-auto justify-center px-3.5 py-2 sm:py-1.5 bg-[#1da055] hover:bg-[#188c49] text-white rounded-lg font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-cloud-arrow-up text-xs"></i>
             <span>Ingest Document</span>
         </a>
@@ -207,10 +209,10 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 </div>
 
 <!-- Folders & Breadcrumb Bar -->
-<div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3 shadow-sm space-y-3 transition-colors">
-    <div class="flex flex-wrap items-center justify-between gap-2">
+<div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3 shadow-sm space-y-3 transition-colors min-w-0">
+    <div class="flex flex-wrap items-center justify-between gap-2 min-w-0">
         <!-- Breadcrumb -->
-        <nav aria-label="Vault Folder Breadcrumb" class="flex items-center gap-1.5 text-xs font-semibold flex-wrap">
+        <nav aria-label="Vault Folder Breadcrumb" class="flex items-center gap-1.5 text-xs font-semibold flex-wrap min-w-0">
             <a href="vault.php?view=<?= urlencode($viewMode) ?>&folder_id=all<?= $category !== 'All' ? '&category=' . urlencode($category) : '' ?>"
                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg transition-all <?= $folderFilter === 'all' ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400' ?>">
                 <i class="fa-solid fa-vault text-blue-600 dark:text-blue-400 text-[11px]"></i>
@@ -219,9 +221,9 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             <?php if ($currentFolder): ?>
                 <?php $cfColors = getFolderColorClasses($currentFolder['color'] ?? 'blue'); ?>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border <?= $cfColors['bg'] ?> text-slate-900 dark:text-white font-bold">
-                    <i class="fa-solid fa-folder-open <?= $cfColors['icon'] ?> text-xs"></i>
-                    <span><?= htmlspecialchars($currentFolder['name']) ?></span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border <?= $cfColors['bg'] ?> text-slate-900 dark:text-white font-bold max-w-full break-words">
+                    <i class="fa-solid fa-folder-open <?= $cfColors['icon'] ?> text-xs flex-shrink-0"></i>
+                    <span class="break-words"><?= htmlspecialchars($currentFolder['name']) ?></span>
                 </span>
             <?php elseif ($folderFilter === 'unfiled'): ?>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
@@ -233,7 +235,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         </nav>
 
         <!-- Quick Actions: Unfiled Only Pill & + New Folder -->
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             <?php
                 $unfiledToggleUrl = 'vault.php?view=' . urlencode($viewMode) . '&folder_id=' . ($folderFilter === 'unfiled' ? 'all' : 'unfiled');
                 if ($category !== 'All') $unfiledToggleUrl .= '&category=' . urlencode($category);
@@ -267,7 +269,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                         if ($category !== 'All') $folderOpenUrl .= '&category=' . urlencode($category);
                         if ($isDean && $targetFacultyId) $folderOpenUrl .= '&faculty_id=' . $targetFacultyId;
                     ?>
-                    <div class="group flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800/80 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-sm transition-all">
+                    <div class="group flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800/80 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-sm transition-all min-w-0">
                         <a href="<?= $folderOpenUrl ?>" class="flex items-center gap-2.5 min-w-0 flex-1">
                             <div class="w-9 h-9 rounded-lg border <?= $fClasses['bg'] ?> flex items-center justify-center flex-shrink-0">
                                 <i class="fa-solid fa-folder <?= $fClasses['icon'] ?> text-base"></i>
@@ -310,8 +312,8 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 </div>
 
 <!-- Category Tabs Filter -->
-<div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#111c36] p-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm text-xs transition-colors">
-    <div class="flex flex-wrap gap-1.5">
+<div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#111c36] p-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm text-xs transition-colors min-w-0">
+    <div class="flex flex-wrap gap-1.5 min-w-0">
         <?php
         $tabs = [
             'All' => 'All Categories',
@@ -336,7 +338,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             if ($folderFilter !== 'all') $tabUrl .= '&folder_id=' . urlencode((string)$folderFilter);
         ?>
             <a href="<?= $tabUrl ?>"
-               class="px-3 py-1.5 rounded-lg text-xs transition-all <?= $isActive ? 'bg-[#0d2342] dark:bg-blue-600 text-white font-bold shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700' ?>">
+               class="px-3 py-1.5 rounded-lg text-xs break-words max-w-full transition-all <?= $isActive ? 'bg-[#0d2342] dark:bg-blue-600 text-white font-bold shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700' ?>">
                 <?= $label ?>
             </a>
         <?php endforeach; ?>
@@ -345,7 +347,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         $activeFilterCount = ($search !== '' ? 1 : 0) + ($dateFrom !== '' ? 1 : 0) + ($dateTo !== '' ? 1 : 0) + ($issuedYear !== '' ? 1 : 0) + (($scope ?? 'All') !== 'All' ? 1 : 0) + ($isDean && $targetFacultyId ? 1 : 0);
     ?>
     <button type="button" onclick="toggleVaultFilters()" id="vaultFilterToggleBtn" aria-expanded="true" aria-controls="vaultFilterDisclosure"
-            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-[11px] flex items-center gap-1.5 transition-all cursor-pointer">
+            class="w-full sm:w-auto justify-center px-2.5 py-2 sm:py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-[11px] flex items-center gap-1.5 transition-all cursor-pointer">
         <i class="fa-solid fa-sliders text-[10px] text-blue-600 dark:text-blue-400"></i>
         <span>Date &amp; Search Filters</span>
         <?php if ($activeFilterCount > 0): ?>
@@ -368,9 +370,9 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             <input type="hidden" name="folder_id" value="<?= htmlspecialchars((string)$folderFilter) ?>">
         <?php endif; ?>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-2.5 text-xs items-end">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-2.5 text-xs items-end">
             <!-- Date Issued From -->
-            <div>
+            <div class="min-w-0">
                 <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
                     <i class="fa-regular fa-calendar-check text-blue-600 dark:text-blue-400 mr-1"></i>Issued From:
                 </label>
@@ -422,7 +424,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
             <?php if ($isDean): ?>
             <!-- Faculty Member (Dean Oversight) -->
-            <div>
+            <div class="min-w-0">
                 <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
                     <i class="fa-solid fa-user-graduate text-indigo-500 mr-1"></i>Faculty Holder:
                 </label>
@@ -437,11 +439,11 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </select>
             </div>
             <?php else: ?>
-            <div></div>
+            <div class="hidden xl:block"></div>
             <?php endif; ?>
 
             <!-- Keyword Search -->
-            <div>
+            <div class="min-w-0">
                 <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
                     <i class="fa-solid fa-magnifying-glass text-slate-400 mr-1"></i>Search Keyword:
                 </label>
@@ -452,7 +454,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             </div>
 
             <!-- Action Buttons -->
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                 <button type="submit"
                         class="flex-1 py-1.5 px-3 rounded-lg bg-[#0d2342] dark:bg-slate-800 hover:bg-[#14335e] dark:hover:bg-slate-700 text-white font-bold text-xs shadow-sm border border-transparent dark:border-slate-700 transition-all flex items-center justify-center gap-1 cursor-pointer">
                     <i class="fa-solid fa-filter text-[10px]"></i>
@@ -468,9 +470,9 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             </div>
         </div>
 
-        <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800">
-            <span class="flex items-center gap-1.5">
-                <i class="fa-solid fa-shield-halved text-emerald-600 dark:text-emerald-400 text-xs"></i>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800">
+            <span class="flex items-start sm:items-center gap-1.5">
+                <i class="fa-solid fa-shield-halved text-emerald-600 dark:text-emerald-400 text-xs mt-0.5 sm:mt-0 flex-shrink-0"></i>
                 <span class="font-medium text-slate-600 dark:text-slate-300">Strict Date Filtering: Evaluates certificate's actual <strong>Issued Date</strong> (normalized ISO YYYY-MM-DD), not system upload timestamp.</span>
             </span>
             <span class="font-mono tabular-nums text-slate-600 dark:text-slate-300">Matching Records: <strong><?= count($records) ?></strong></span>
@@ -481,28 +483,28 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 </div>
 
 <!-- Bulk Actions Toolbar (Requirement 9) -->
-<div id="bulk-toolbar" class="hidden bg-slate-900 text-white rounded-xl p-3 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs animate-in fade-in duration-200">
-    <div class="flex items-center gap-3">
+<div id="bulk-toolbar" class="hidden bg-slate-900 text-white rounded-xl p-3 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs animate-in fade-in duration-200 min-w-0">
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
         <label class="flex items-center gap-2 font-bold cursor-pointer">
             <input type="checkbox" id="bulk-select-all" onchange="toggleSelectAll(this)" class="rounded border-slate-500 dark:border-slate-600 dark:bg-slate-800 text-blue-600 accent-blue-600 focus:ring-blue-500 w-4 h-4">
             <span id="bulk-selection-count">0 items selected</span>
         </label>
-        <span class="text-white/40">|</span>
+        <span class="hidden sm:inline text-white/40">|</span>
         <span class="text-slate-300 text-[11px]">Select records for batch actions</span>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 min-w-0">
         <button type="button" onclick="openBulkMoveModal()"
-                class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
+                class="w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-folder-open"></i>
             <span>Move to Folder</span>
         </button>
         <button type="button" onclick="exportSelected()"
-                class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 via-rose-500 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-rose-600/40 ring-2 ring-rose-400/40 hover:ring-rose-300 transition-all flex items-center gap-2 cursor-pointer active:scale-95">
+                class="w-full sm:w-auto justify-center px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 via-rose-500 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-rose-600/40 ring-2 ring-rose-400/40 hover:ring-rose-300 transition-all flex items-center gap-2 cursor-pointer active:scale-95">
             <i class="fa-solid fa-file-pdf text-sm animate-pulse"></i>
             <span>Export Selected (PDF)</span>
         </button>
         <button type="button" onclick="confirmBulkDelete()"
-                class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
+                class="w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
             <i class="fa-regular fa-trash-can"></i>
             <span>Permanently Delete Selected</span>
         </button>
@@ -521,7 +523,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 <?= $search || $dateFrom || $dateTo || $issuedYear ? 'No records match the selected Issued Date range or keyword.' : 'Ingest your seminars, publications, or certificates via Upload & Scan to securely archive them.' ?>
             </p>
         </div>
-        <div class="pt-2 flex items-center justify-center gap-2">
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-2">
             <?php if ($search || $dateFrom || $dateTo || $issuedYear): ?>
                 <a href="vault.php?view=<?= urlencode($viewMode) ?><?= $folderFilter !== 'all' ? '&folder_id=' . urlencode((string)$folderFilter) : '' ?>" class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">
                     Reset Date &amp; Keyword Filters
@@ -535,22 +537,22 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     </div>
 <?php elseif ($viewMode === 'table'): ?>
     <!-- Table View (Requirement 5 & 6) -->
-    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-visible transition-colors">
-        <div class="w-full">
-            <table class="w-full text-left text-xs">
+    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-visible transition-colors min-w-0 max-w-full">
+        <div class="w-full min-w-0">
+            <table class="w-full table-fixed xl:table-auto text-left text-xs">
                 <thead class="bg-slate-50 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold">
                     <tr>
-                        <th class="px-2.5 py-2.5 w-9 text-center">
+                        <th class="px-2 sm:px-2.5 py-2.5 w-9 sm:w-10 text-center">
                             <input type="checkbox" onchange="toggleSelectAll(this)" class="rounded border-slate-300 dark:border-slate-600 dark:bg-slate-800 text-blue-600 accent-blue-600 focus:ring-blue-500 w-4 h-4 cursor-pointer">
                         </th>
-                        <th class="hidden md:table-cell px-2.5 py-2.5 w-9 text-slate-400 font-mono">#</th>
-                        <th class="px-2.5 py-2.5">Document Title</th>
+                        <th class="hidden xl:table-cell px-2.5 py-2.5 w-9 text-slate-400 font-mono">#</th>
+                        <th class="px-2 sm:px-2.5 py-2.5">Document Title</th>
                         <th class="hidden md:table-cell px-2.5 py-2.5"><?= $isDean ? 'Certificate Holder / Lead Author' : 'Authorship & Attribution' ?></th>
-                        <th class="hidden md:table-cell px-2.5 py-2.5">Cert No. / Ref</th>
-                        <th class="hidden md:table-cell px-2.5 py-2.5">Date Issued</th>
-                        <th class="hidden md:table-cell px-2.5 py-2.5">Issuing Authority</th>
+                        <th class="hidden xl:table-cell px-2.5 py-2.5">Cert No. / Ref</th>
+                        <th class="hidden md:table-cell px-2.5 py-2.5 md:w-[100px] xl:w-auto">Date Issued</th>
+                        <th class="hidden xl:table-cell px-2.5 py-2.5">Issuing Authority</th>
                         <th class="hidden md:table-cell px-2.5 py-2.5">Category</th>
-                        <th class="px-2.5 py-2.5 text-right">Actions</th>
+                        <th class="px-2 sm:px-2.5 py-2.5 w-[104px] sm:w-[116px] xl:w-auto text-right">Actions</th>
                     </tr>
                 </thead>
                 <tbody id="vaultTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-[11px]">
@@ -564,7 +566,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                             <td class="px-2.5 py-2.5 text-center align-top transition-shadow duration-150 <?= $isCoAuthor ? 'group-hover:shadow-[inset_3px_0_0_0_#a855f7]' : 'group-hover:shadow-[inset_3px_0_0_0_#3b82f6]' ?>">
                                 <input type="checkbox" name="record_select" value="<?= $cert['id'] ?>" onchange="updateSelectionBar()" class="record-checkbox rounded border-slate-300 dark:border-slate-600 dark:bg-slate-800 text-blue-600 accent-blue-600 focus:ring-blue-500 w-4 h-4 cursor-pointer">
                             </td>
-                            <td class="hidden md:table-cell px-2.5 py-2.5 font-mono text-slate-400 font-bold align-top"><?= $idx + 1 ?></td>
+                            <td class="hidden xl:table-cell px-2.5 py-2.5 font-mono text-slate-400 font-bold align-top"><?= $idx + 1 ?></td>
                             <td class="px-2.5 py-2.5 font-bold text-slate-900 dark:text-slate-100 whitespace-normal break-words align-top">
                                 <div class="flex items-center gap-1.5 flex-wrap mb-1">
                                     <?php if ($isCoAuthor): ?>
@@ -591,9 +593,20 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                     <span><?= round(($cert['file_size'] ?? 1024) / 1024) ?> KB</span>
                                     <span class="font-sans"><?= renderFolderIndicatorBadge($cert, $folderLookup, $viewMode) ?></span>
                                 </div>
+                                <!-- Tablet / small-desktop inline Issuer & Ref (md..lg) -->
+                                <?php if (!empty($cert['issuer']) || !empty($cert['cert_number'])): ?>
+                                <div class="hidden md:block xl:hidden mt-1.5 space-y-0.5 text-[10px] font-normal text-slate-500 dark:text-slate-400">
+                                    <?php if (!empty($cert['issuer'])): ?>
+                                        <div class="whitespace-normal break-words"><span class="text-slate-400">Issuer:</span> <?= htmlspecialchars($cert['issuer']) ?></div>
+                                    <?php endif; ?>
+                                    <?php if (!empty($cert['cert_number'])): ?>
+                                        <div class="font-mono break-all"><span class="text-slate-400">Ref:</span> <?= htmlspecialchars($cert['cert_number']) ?></div>
+                                    <?php endif; ?>
+                                </div>
+                                <?php endif; ?>
                                 <!-- Mobile inline metadata (< md) -->
                                 <div class="md:hidden mt-2 space-y-1 text-[10px] font-normal text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-1.5">
-                                    <div>
+                                    <div class="whitespace-normal break-words">
                                         <span class="text-slate-400">Author:</span>
                                         <strong class="text-slate-800 dark:text-slate-200"><?= htmlspecialchars($isDean || $isCoAuthor ? ($cert['faculty_name'] ?? '') : $currentUser['full_name']) ?></strong>
                                     </div>
@@ -603,7 +616,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                     <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono">
                                         <span><?= htmlspecialchars(DateHelper::formatDate($cert['date_issued'] ?? null)) ?></span>
                                         <?php if (!empty($cert['cert_number'])): ?>
-                                            <span>&bull; Ref: <?= htmlspecialchars($cert['cert_number']) ?></span>
+                                            <span class="break-all">&bull; Ref: <?= htmlspecialchars($cert['cert_number']) ?></span>
                                         <?php endif; ?>
                                     </div>
                                     <div class="flex flex-wrap items-center gap-1 pt-0.5">
@@ -653,13 +666,13 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                     </div>
                                 <?php endif; ?>
                             </td>
-                            <td class="hidden md:table-cell px-2.5 py-2.5 font-mono text-slate-600 dark:text-slate-400 whitespace-normal break-all align-top">
+                            <td class="hidden xl:table-cell px-2.5 py-2.5 font-mono text-slate-600 dark:text-slate-400 whitespace-normal break-all align-top">
                                 <?= !empty($cert['cert_number']) ? htmlspecialchars($cert['cert_number']) : '<span class="text-slate-300 dark:text-slate-600 italic">N/A</span>' ?>
                             </td>
                             <td class="hidden md:table-cell px-2.5 py-2.5 font-mono text-slate-700 dark:text-slate-300 whitespace-normal break-words align-top">
                                 <span class="font-bold text-blue-950 dark:text-blue-300"><?= htmlspecialchars(DateHelper::formatDate($cert['date_issued'] ?? null)) ?></span>
                             </td>
-                            <td class="hidden md:table-cell px-2.5 py-2.5 text-slate-600 dark:text-slate-400 whitespace-normal break-words align-top">
+                            <td class="hidden xl:table-cell px-2.5 py-2.5 text-slate-600 dark:text-slate-400 whitespace-normal break-words align-top">
                                 <div class="font-medium whitespace-normal break-words" title="<?= htmlspecialchars($cert['issuer']) ?>"><?= htmlspecialchars($cert['issuer']) ?></div>
                                 <?php if ($place): ?>
                                     <span class="text-[10px] text-slate-500 dark:text-slate-400 flex items-start gap-1 mt-0.5 whitespace-normal break-words" title="Venue / Place: <?= htmlspecialchars($place) ?>">
@@ -698,7 +711,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                             <i class="fa-solid fa-ellipsis-vertical"></i>
                                         </button>
                                         <div id="row-action-menu-<?= (int)$cert['id'] ?>"
-                                             class="row-action-menu hidden absolute right-0 <?= ($idx >= count($records) - 2 && count($records) > 2) ? 'bottom-full mb-1.5' : 'top-full mt-1.5' ?> w-48 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f1b33] shadow-xl py-1.5 z-50 text-left">
+                                             class="row-action-menu hidden absolute right-0 <?= ($idx >= count($records) - 2 && count($records) > 2) ? 'bottom-full mb-1.5' : 'top-full mt-1.5' ?> w-48 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f1b33] shadow-xl py-1.5 z-50 text-left">
                                             <a href="view_document.php?id=<?= $cert['id'] ?>&download=1&format=pdf"
                                                class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
                                                 <i class="fa-solid fa-file-pdf text-rose-500 w-3.5"></i>
@@ -742,12 +755,12 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 $isOwner = ((int)$cert['faculty_id'] === (int)$currentUser['id']);
                 $isCoAuthor = !$isDean && !$isOwner;
             ?>
-            <div style="--stagger-i: <?= (int)$cardIdx ?>" class="stagger-item relative overflow-hidden bg-white dark:bg-[#111c36] dark:hover:bg-[#152344] rounded-xl border <?= $isCoAuthor ? 'border-purple-200 dark:border-purple-900/60 ring-1 ring-purple-100 dark:ring-purple-900/30 hover:border-purple-400 dark:hover:border-purple-500/70' : 'border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500/70' ?> p-4 shadow-sm hover:shadow-lg hover:shadow-slate-900/10 dark:hover:shadow-black/40 hover:-translate-y-1 transition-all duration-200 ease-out flex flex-col justify-between group">
+            <div style="--stagger-i: <?= (int)$cardIdx ?>" class="stagger-item relative overflow-hidden bg-white dark:bg-[#111c36] dark:hover:bg-[#152344] rounded-xl border <?= $isCoAuthor ? 'border-purple-200 dark:border-purple-900/60 ring-1 ring-purple-100 dark:ring-purple-900/30 hover:border-purple-400 dark:hover:border-purple-500/70' : 'border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500/70' ?> p-4 shadow-sm hover:shadow-lg hover:shadow-slate-900/10 dark:hover:shadow-black/40 hover:-translate-y-1 transition-all duration-200 ease-out flex flex-col justify-between group min-w-0">
                 <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[3px] <?= $isCoAuthor ? 'bg-purple-500' : 'bg-blue-500' ?> opacity-0 group-hover:opacity-100 transition-opacity duration-200"></span>
-                <div>
+                <div class="min-w-0">
                     <!-- Card Header -->
-                    <div class="flex items-start justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-1.5 flex-wrap">
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                             <input type="checkbox" name="record_select" value="<?= $cert['id'] ?>" onchange="updateSelectionBar()" class="record-checkbox rounded border-slate-300 dark:border-slate-600 dark:bg-slate-800 text-blue-600 accent-blue-600 focus:ring-blue-500 w-4 h-4 cursor-pointer">
                             <span class="px-2.5 py-1 rounded-md text-xs font-bold inline-flex items-center gap-1.5 <?= CategoryService::getBadgeClass($cert['category'] ?? '') ?>">
                                 <i class="<?= CategoryService::getIcon($cert['category'] ?? '') ?> text-[10px]"></i>
@@ -786,7 +799,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                     <!-- Authorship Attribution Section -->
                     <?php if ($isCoAuthor): ?>
                         <div class="mt-2.5 p-2.5 rounded-lg bg-purple-50/90 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/70 text-[11px] space-y-1">
-                            <div class="flex items-center justify-between text-purple-900 dark:text-purple-200 font-bold text-[10px]">
+                            <div class="flex flex-wrap items-center justify-between gap-1 text-purple-900 dark:text-purple-200 font-bold text-[10px]">
                                 <span class="flex items-center gap-1">
                                     <i class="fa-solid fa-user-group text-[9px] text-purple-600 dark:text-purple-400"></i>
                                     <span>Co-Author Record</span>
@@ -820,30 +833,30 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
                     <!-- Cert No. -->
                     <?php if (!empty($cert['cert_number'])): ?>
-                        <p class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-2 flex items-start gap-1.5 whitespace-normal break-all">
+                        <p class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-2 flex items-start gap-1.5 whitespace-normal break-all min-w-0">
                             <i class="fa-solid fa-hashtag text-[9px] text-slate-400 mt-0.5 flex-shrink-0"></i>
-                            <span>Ref: <?= htmlspecialchars($cert['cert_number']) ?></span>
+                            <span class="min-w-0 break-all">Ref: <?= htmlspecialchars($cert['cert_number']) ?></span>
                         </p>
                     <?php endif; ?>
 
                     <!-- Issuer -->
-                    <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1 flex items-start gap-1.5">
+                    <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1 flex items-start gap-1.5 min-w-0">
                         <i class="fa-solid fa-building-columns text-[10px] text-slate-400 mt-0.5 flex-shrink-0"></i>
-                        <span class="whitespace-normal break-words"><?= htmlspecialchars($cert['issuer']) ?></span>
+                        <span class="min-w-0 whitespace-normal break-words"><?= htmlspecialchars($cert['issuer']) ?></span>
                     </p>
 
                     <!-- Place Issued / Venue -->
                     <?php $place = !empty($cert['place_issued']) ? $cert['place_issued'] : (!empty($cert['venue']) ? $cert['venue'] : ''); ?>
                     <?php if ($place): ?>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 flex items-start gap-1.5 whitespace-normal break-words" title="Venue / Place: <?= htmlspecialchars($place) ?>">
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 flex items-start gap-1.5 whitespace-normal break-words min-w-0" title="Venue / Place: <?= htmlspecialchars($place) ?>">
                             <i class="fa-solid fa-location-dot text-[10px] text-rose-500 mt-0.5 flex-shrink-0"></i>
-                            <span>Venue / Place: <strong class="text-slate-700 dark:text-slate-300"><?= htmlspecialchars($place) ?></strong></span>
+                            <span class="min-w-0 whitespace-normal break-words">Venue / Place: <strong class="text-slate-700 dark:text-slate-300"><?= htmlspecialchars($place) ?></strong></span>
                         </p>
                     <?php endif; ?>
 
                     <!-- Date Issued -->
-                    <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5 font-mono">
-                        <i class="fa-regular fa-calendar-check text-[10px] text-blue-600"></i>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-1.5 font-mono">
+                        <i class="fa-regular fa-calendar-check text-[10px] text-blue-600 flex-shrink-0"></i>
                         <span>Date Issued: <strong class="text-slate-800 dark:text-slate-200 font-mono"><?= htmlspecialchars(DateHelper::formatDate($cert['date_issued'] ?? null)) ?></strong></span>
                     </p>
 
@@ -854,7 +867,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </div>
 
                 <!-- Card Actions matching Figure D.2 -->
-                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <button type="button"
                             onclick="openDocPreview(<?= (int)$cert['id'] ?>, <?= htmlspecialchars(json_encode($cert['title']), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['issuer'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['date_issued'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['category'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['cert_number'] ?? ''), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['scope'] ?? 'Institutional'), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['indexing'] ?? 'None'), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode($cert['place_issued'] ?? ($cert['venue'] ?? '')), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode(resolveAaccupArea($cert['accreditation_area'] ?? '', $cert['category'] ?? '')), ENT_QUOTES, 'UTF-8') ?>, <?= htmlspecialchars(json_encode(strtolower(ltrim($cert['file_type'] ?? 'pdf', '.'))), ENT_QUOTES, 'UTF-8') ?>)"
                             class="px-2.5 py-1 rounded bg-[#0d2342] dark:bg-slate-800 hover:bg-[#14335e] dark:hover:bg-slate-700 text-white text-[11px] font-bold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
@@ -863,7 +876,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                         <span>Decrypt &amp; View</span>
                     </button>
 
-                    <div class="flex items-center gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
                         <a href="view_document.php?id=<?= $cert['id'] ?>&download=1&format=pdf"
                            class="p-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 text-xs transition-all"
                            title="Download PDF">
@@ -1087,7 +1100,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         if (metaEl) {
             let metaHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">${escapeDocHtml(category || 'Record')}</span>`;
             if (issuer) {
-                metaHtml += `<span class="flex items-center gap-1"><i class="fa-solid fa-building-columns text-[9px] text-slate-400"></i> ${escapeDocHtml(issuer)}</span>`;
+                metaHtml += `<span class="flex items-center gap-1 break-words min-w-0"><i class="fa-solid fa-building-columns text-[9px] text-slate-400 flex-shrink-0"></i> <span class="break-words">${escapeDocHtml(issuer)}</span></span>`;
             }
             if (date) {
                 const isResearch = (category === 'Research Publication');
@@ -1095,7 +1108,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 metaHtml += `<span class="flex items-center gap-1 font-mono" title="${isResearch ? 'Publication Date' : 'Date Issued'}"><i class="fa-regular fa-calendar-check text-[9px] text-emerald-500"></i> ${dateLabelText}${escapeDocHtml(date)}</span>`;
             }
             if (certNo) {
-                metaHtml += `<span class="font-mono text-slate-400 text-[10px]">#${escapeDocHtml(certNo)}</span>`;
+                metaHtml += `<span class="font-mono text-slate-400 text-[10px] break-all">#${escapeDocHtml(certNo)}</span>`;
             }
             metaEl.innerHTML = metaHtml;
         }
@@ -1106,7 +1119,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             
             // 1. AACCUP Area
             const areaVal = aaccupArea || (category === 'Research Publication' ? 'Area V: Research' : (category === 'Instructional Material' ? 'Area III: Curriculum and Instruction' : 'Area VIII: Faculty Development'));
-            accHtml += `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10.5px] font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800" title="AACCUP Evaluation Area"><i class="fa-solid fa-award text-indigo-500 text-[10px]"></i><span>${escapeDocHtml(areaVal)}</span></span>`;
+            accHtml += `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10.5px] font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 max-w-full break-words" title="AACCUP Evaluation Area"><i class="fa-solid fa-award text-indigo-500 text-[10px] flex-shrink-0"></i><span class="min-w-0 break-words">${escapeDocHtml(areaVal)}</span></span>`;
 
             // 2. Scope / Classification Badge
             const scopeVal = scope || 'Institutional';
@@ -1145,7 +1158,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
             // 4. Venue / Place Issued
             if (venue && venue !== 'None' && venue !== 'N/A') {
-                accHtml += `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10.5px] font-medium bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800" title="Venue / Place Issued"><i class="fa-solid fa-location-dot text-rose-500 text-[10px]"></i><span>${escapeDocHtml(venue)}</span></span>`;
+                accHtml += `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10.5px] font-medium bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 max-w-full break-words" title="Venue / Place Issued"><i class="fa-solid fa-location-dot text-rose-500 text-[10px] flex-shrink-0"></i><span class="min-w-0 break-words">${escapeDocHtml(venue)}</span></span>`;
             }
 
             accProfileEl.innerHTML = accHtml;
@@ -1234,9 +1247,9 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 }
 </style>
 
-<dialog id="docPreviewModal" aria-labelledby="docPreviewTitle" class="fixed inset-0 m-auto p-0 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0c1830] text-slate-800 dark:text-slate-100 shadow-2xl max-w-6xl w-[92vw] sm:w-[96vw] h-[90dvh] sm:h-[90vh] max-h-[90dvh] sm:max-h-[90vh] flex-col overflow-hidden outline-none z-50">
+<dialog id="docPreviewModal" aria-labelledby="docPreviewTitle" class="fixed inset-0 m-auto p-0 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0c1830] text-slate-800 dark:text-slate-100 shadow-2xl max-w-6xl w-[96vw] h-[92dvh] sm:h-[90vh] max-h-[92dvh] sm:max-h-[90vh] flex-col overflow-hidden outline-none z-50">
     <!-- Header -->
-    <div class="px-4 sm:px-5 py-3 sm:py-3.5 bg-slate-50 dark:bg-[#111c36] border-b border-slate-200 dark:border-slate-800 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 flex-shrink-0">
+    <div class="px-3 sm:px-5 py-2.5 sm:py-3.5 bg-slate-50 dark:bg-[#111c36] border-b border-slate-200 dark:border-slate-800 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 flex-shrink-0">
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 p-1 flex items-center justify-center flex-shrink-0 shadow-sm">
                 <img src="assets/images/isufst_logo.png" alt="ISUFST Official Seal" class="max-w-full max-h-full object-contain">
@@ -1250,28 +1263,28 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         </div>
 
         <!-- Controls -->
-        <div class="flex items-center gap-2 flex-shrink-0 w-full sm:w-auto justify-between sm:justify-start">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 flex-shrink-0 w-full sm:w-auto justify-between sm:justify-start">
             <a id="docPreviewNewTab" href="#" target="_blank" rel="noopener noreferrer"
-               class="px-3 py-1.5 min-h-[38px] sm:min-h-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm"
+               class="px-2 sm:px-3 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-[11px] sm:text-xs flex items-center gap-1.5 transition-all shadow-sm"
                title="Open in a separate browser tab if needed">
                 <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                 <span class="inline">Open in Tab</span>
             </a>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
                 <a id="docPreviewDownloadDocx" href="#"
-                   class="hidden px-3.5 py-1.5 min-h-[38px] sm:min-h-0 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm active:scale-95 cursor-pointer"
+                   class="hidden px-2 sm:px-3.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] sm:text-xs flex items-center gap-1.5 transition-all shadow-sm active:scale-95 cursor-pointer"
                    title="Download Original Editable Word (.docx)">
                     <i class="fa-solid fa-file-word text-xs"></i>
-                    <span>Download DOCX</span>
+                    <span>DOCX</span>
                 </a>
                 <a id="docPreviewDownload" href="#"
-                   class="px-3.5 py-1.5 min-h-[38px] sm:min-h-0 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm active:scale-95 cursor-pointer"
+                   class="px-2 sm:px-3.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] sm:text-xs flex items-center gap-1.5 transition-all shadow-sm active:scale-95 cursor-pointer"
                    title="Download Decrypted PDF Copy">
                     <i class="fa-solid fa-download text-xs"></i>
-                    <span>Download PDF</span>
+                    <span>PDF</span>
                 </a>
                 <button type="button" onclick="closeDocPreview()"
-                        class="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-base cursor-pointer"
+                        class="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-base cursor-pointer"
                         title="Close Preview (Esc)">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
@@ -1280,7 +1293,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     </div>
 
     <!-- Accreditation Profile Bar -->
-    <div id="docPreviewAccreditationProfile" class="px-4 sm:px-5 py-2.5 bg-slate-100/90 dark:bg-[#0c1830] border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs flex-shrink-0">
+    <div id="docPreviewAccreditationProfile" class="px-3 sm:px-5 py-2 sm:py-2.5 bg-slate-100/90 dark:bg-[#0c1830] border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs flex-shrink-0">
         <!-- Badges populated dynamically via openDocPreview -->
     </div>
 
@@ -1315,10 +1328,10 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 </script>
 
 <!-- Create / Rename Folder Modal -->
-<div id="folderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111c36] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
-        <div class="px-5 py-3.5 bg-slate-50 dark:bg-[#0c1830] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-            <h3 id="folderModalTitle" class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+<div id="folderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
+    <div class="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-white dark:bg-[#111c36] border border-slate-200 dark:border-slate-700 shadow-2xl">
+        <div class="px-5 py-3.5 bg-slate-50 dark:bg-[#0c1830] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <h3 id="folderModalTitle" class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
                 <i class="fa-solid fa-folder-plus text-blue-600 dark:text-blue-400"></i>
                 <span>New Virtual Folder</span>
             </h3>
@@ -1326,7 +1339,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
-        <form id="folderModalForm" onsubmit="submitFolderModal(event)" class="p-5 space-y-4 text-xs">
+        <form id="folderModalForm" onsubmit="submitFolderModal(event)" class="p-4 sm:p-5 space-y-4 text-xs">
             <input type="hidden" id="folderModalMode" value="create">
             <input type="hidden" id="folderModalId" value="">
             <div>
@@ -1358,8 +1371,8 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                     <?php endforeach; ?>
                 </div>
             </div>
-            <div id="folderModalError" class="hidden p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-[11px] font-semibold"></div>
-            <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div id="folderModalError" class="hidden p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-[11px] font-semibold break-words"></div>
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                 <button type="button" onclick="closeFolderModal()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer">
                     Cancel
                 </button>
@@ -1372,10 +1385,10 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 </div>
 
 <!-- Move Certificates to Folder Modal -->
-<div id="moveFolderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="moveFolderModalTitle">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111c36] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
-        <div class="px-5 py-3.5 bg-slate-50 dark:bg-[#0c1830] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-            <h3 id="moveFolderModalTitle" class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+<div id="moveFolderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="moveFolderModalTitle">
+    <div class="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-white dark:bg-[#111c36] border border-slate-200 dark:border-slate-700 shadow-2xl">
+        <div class="px-5 py-3.5 bg-slate-50 dark:bg-[#0c1830] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <h3 id="moveFolderModalTitle" class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
                 <i class="fa-solid fa-folder-open text-blue-600 dark:text-blue-400"></i>
                 <span>Move to Folder</span>
             </h3>
@@ -1383,8 +1396,8 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
-        <form id="moveFolderForm" onsubmit="submitMoveModal(event)" class="p-5 space-y-4 text-xs">
-            <p id="moveFolderSubtitle" class="text-slate-600 dark:text-slate-300 text-[11px]"></p>
+        <form id="moveFolderForm" onsubmit="submitMoveModal(event)" class="p-4 sm:p-5 space-y-4 text-xs">
+            <p id="moveFolderSubtitle" class="text-slate-600 dark:text-slate-300 text-[11px] break-words"></p>
             <div>
                 <label for="moveTargetFolderSelect" class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">Destination Folder</label>
                 <select id="moveTargetFolderSelect" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-medium focus:outline-none focus:border-blue-500">
@@ -1396,8 +1409,8 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                     <?php endforeach; ?>
                 </select>
             </div>
-            <div id="moveFolderError" class="hidden p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-[11px] font-semibold"></div>
-            <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div id="moveFolderError" class="hidden p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-[11px] font-semibold break-words"></div>
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                 <button type="button" onclick="closeMoveModal()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer">
                     Cancel
                 </button>

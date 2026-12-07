@@ -48,8 +48,8 @@ class PasswordResetService {
      */
     public static function requestOtp(string $identifier): array {
         $identifier = trim($identifier);
-        if ($identifier === '') {
-            return ['success' => false, 'code' => 400, 'message' => 'Please enter your registered email address or username.'];
+        if ($identifier === '' || !filter_var($identifier, FILTER_VALIDATE_EMAIL)) {
+            return ['success' => false, 'code' => 400, 'message' => 'Please enter a valid registered email address.'];
         }
 
         $genericSuccess = [
@@ -106,8 +106,8 @@ class PasswordResetService {
         $identifier = trim($identifier);
         $otp = trim($otp);
 
-        if ($identifier === '' || !preg_match('/^\d{6}$/', $otp)) {
-            return ['success' => false, 'code' => 400, 'message' => 'Please enter your email/username and a valid 6-digit OTP code.'];
+        if ($identifier === '' || !filter_var($identifier, FILTER_VALIDATE_EMAIL) || !preg_match('/^\d{6}$/', $otp)) {
+            return ['success' => false, 'code' => 400, 'message' => 'Please enter your registered email address and a valid 6-digit OTP code.'];
         }
 
         if ($newPassword === '' || $newPassword !== $confirmPassword) {
@@ -162,15 +162,18 @@ class PasswordResetService {
     }
 
     private static function findActiveUserByIdentifier(string $identifier): ?array {
+        if (!filter_var($identifier, FILTER_VALIDATE_EMAIL)) {
+            return null;
+        }
         $pdo = Database::getConnection();
         $stmt = $pdo->prepare("
             SELECT id, username, full_name, email, is_active
             FROM users
-            WHERE (LOWER(email) = LOWER(?) OR LOWER(username) = LOWER(?))
+            WHERE LOWER(email) = LOWER(?)
               AND is_active = 1
             LIMIT 1
         ");
-        $stmt->execute([$identifier, $identifier]);
+        $stmt->execute([$identifier]);
         $row = $stmt->fetch();
         return $row ?: null;
     }

@@ -13,13 +13,13 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
 <!-- Title Banner -->
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
-    <div>
-        <h1 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">User & Access Management</h1>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+    <div class="min-w-0">
+        <h1 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight break-words">User & Access Management</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 break-words">
             Role-Based Access Control (RBAC) &bull; Account Provisioning &bull; RA 10173 Identity Governance
         </p>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
         <button type="button" onclick="openCreateUserModal()"
                 class="px-3.5 py-1.5 bg-[#1da055] hover:bg-[#188c49] text-white rounded-lg font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-user-plus text-xs"></i>
@@ -30,47 +30,47 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
 <!-- Telemetry Summary Cards -->
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm transition-colors">
-        <div class="flex items-center justify-between text-slate-400 dark:text-slate-500">
-            <span class="text-[10px] font-bold uppercase tracking-wider">Total Accounts</span>
-            <i class="fa-solid fa-users text-blue-600 dark:text-blue-400"></i>
+    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm transition-colors min-w-0">
+        <div class="flex items-center justify-between gap-1 text-slate-400 dark:text-slate-500">
+            <span class="text-[10px] font-bold uppercase tracking-wider break-words">Total Accounts</span>
+            <i class="fa-solid fa-users text-blue-600 dark:text-blue-400 flex-shrink-0"></i>
         </div>
         <p class="text-xl font-black text-slate-900 dark:text-slate-100 mt-1"><?= $totalUsers ?></p>
-        <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 block">Managed in CICI Registry</span>
+        <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 block break-words">Managed in CICI Registry</span>
     </div>
 
-    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm transition-colors">
-        <div class="flex items-center justify-between text-slate-400 dark:text-slate-500">
-            <span class="text-[10px] font-bold uppercase tracking-wider">Active Faculty</span>
-            <i class="fa-solid fa-user-check text-emerald-600 dark:text-emerald-400"></i>
+    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm transition-colors min-w-0">
+        <div class="flex items-center justify-between gap-1 text-slate-400 dark:text-slate-500">
+            <span class="text-[10px] font-bold uppercase tracking-wider break-words">Active Faculty</span>
+            <i class="fa-solid fa-user-check text-emerald-600 dark:text-emerald-400 flex-shrink-0"></i>
         </div>
         <p class="text-xl font-black text-emerald-700 dark:text-emerald-400 mt-1"><?= $activeUsers ?></p>
-        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 block">Authorized for Ingestion</span>
+        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 block break-words">Authorized for Ingestion</span>
     </div>
 
-    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm transition-colors">
-        <div class="flex items-center justify-between text-slate-400 dark:text-slate-500">
-            <span class="text-[10px] font-bold uppercase tracking-wider">Administrators</span>
-            <i class="fa-solid fa-user-shield text-indigo-600 dark:text-indigo-400"></i>
+    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm transition-colors min-w-0">
+        <div class="flex items-center justify-between gap-1 text-slate-400 dark:text-slate-500">
+            <span class="text-[10px] font-bold uppercase tracking-wider break-words">Administrators</span>
+            <i class="fa-solid fa-user-shield text-indigo-600 dark:text-indigo-400 flex-shrink-0"></i>
         </div>
         <p class="text-xl font-black text-indigo-700 dark:text-indigo-400 mt-1"><?= $deanCount ?></p>
-        <span class="text-[10px] text-indigo-600 dark:text-indigo-400 mt-0.5 block">Dean Clearance Officers</span>
+        <span class="text-[10px] text-indigo-600 dark:text-indigo-400 mt-0.5 block break-words">Dean Clearance Officers</span>
     </div>
 
-    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm transition-colors">
-        <div class="flex items-center justify-between text-slate-400 dark:text-slate-500">
-            <span class="text-[10px] font-bold uppercase tracking-wider">Suspended</span>
-            <i class="fa-solid fa-user-slash text-rose-500 dark:text-rose-400"></i>
+    <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm transition-colors min-w-0">
+        <div class="flex items-center justify-between gap-1 text-slate-400 dark:text-slate-500">
+            <span class="text-[10px] font-bold uppercase tracking-wider break-words">Suspended</span>
+            <i class="fa-solid fa-user-slash text-rose-500 dark:text-rose-400 flex-shrink-0"></i>
         </div>
         <p class="text-xl font-black text-rose-600 dark:text-rose-400 mt-1"><?= $inactiveUsers ?></p>
-        <span class="text-[10px] text-rose-500 dark:text-rose-400 mt-0.5 block">Access Blocked Server-Side</span>
+        <span class="text-[10px] text-rose-500 dark:text-rose-400 mt-0.5 block break-words">Access Blocked Server-Side</span>
     </div>
 </div>
 
 <!-- Search & Filtering Toolbar -->
 <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs transition-colors">
-    <form method="GET" action="users.php" class="flex-1 flex flex-wrap items-center gap-2">
-        <div class="relative flex-1 min-w-[200px]">
+    <form method="GET" action="users.php" class="flex-1 flex flex-wrap items-center gap-2 min-w-0">
+        <div class="relative w-full sm:w-auto sm:flex-1 sm:min-w-[200px] min-w-0">
             <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-2.5"></i>
             <input type="text" id="usersSearchInput" name="search" value="<?= htmlspecialchars($search) ?>"
                    oninput="filterUsersLive(this.value)"
@@ -79,7 +79,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         </div>
 
         <select name="status" onchange="this.form.submit()"
-                class="px-3 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-500">
+                class="flex-1 sm:flex-none px-3 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-blue-500">
             <option value="all" <?= $statusFilter === 'all' ? 'selected' : '' ?>>All Statuses</option>
             <option value="active" <?= $statusFilter === 'active' ? 'selected' : '' ?>>Active Only</option>
             <option value="inactive" <?= $statusFilter === 'inactive' ? 'selected' : '' ?>>Suspended Only</option>
@@ -104,16 +104,16 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 <!-- Users Table -->
 <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
     <div class="w-full">
-        <table class="w-full text-left text-xs border-collapse">
+        <table class="w-full table-fixed sm:table-auto text-left text-xs border-collapse">
             <thead>
                 <tr class="bg-slate-50 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider">
-                    <th class="py-2.5 px-2.5 whitespace-normal break-words">User & Profile</th>
+                    <th class="py-2.5 px-2 sm:px-2.5 whitespace-normal break-words">User & Profile</th>
                     <th class="py-2.5 px-2.5 hidden sm:table-cell whitespace-normal break-words">Role</th>
                     <th class="py-2.5 px-2.5 hidden lg:table-cell whitespace-normal break-words">Rank & Department</th>
                     <th class="py-2.5 px-2.5 hidden xl:table-cell whitespace-normal break-words">Employee ID</th>
                     <th class="py-2.5 px-2.5 hidden md:table-cell text-center whitespace-normal break-words">Archived Assets</th>
                     <th class="py-2.5 px-2.5 hidden sm:table-cell text-center whitespace-normal break-words">Status</th>
-                    <th class="py-2.5 px-2.5 text-right whitespace-normal">Actions</th>
+                    <th class="w-[100px] sm:w-auto py-2.5 px-2 sm:px-2.5 text-right whitespace-normal">Actions</th>
                 </tr>
             </thead>
             <tbody id="users-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
@@ -130,7 +130,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                         $isSelf = (int)$u['id'] === (int)$currentUser['id'];
                     ?>
                         <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors <?= !$isActive ? 'bg-rose-50/30 dark:bg-rose-950/20' : '' ?>">
-                            <td class="py-2.5 px-2.5 whitespace-normal break-words">
+                            <td class="py-2.5 px-2 sm:px-2.5 whitespace-normal break-words [overflow-wrap:anywhere]">
                                 <div class="flex items-start sm:items-center gap-2.5 min-w-0">
                                     <?php $rowAvatar = (!empty($u['avatar_path']) && is_file(BASE_DIR . '/public/' . $u['avatar_path'])) ? $u['avatar_path'] : ''; ?>
                                     <div class="w-8 h-8 rounded-full overflow-hidden <?= $u['role'] === 'dean' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300' ?> flex items-center justify-center font-bold text-xs flex-shrink-0 shadow-inner">
@@ -198,8 +198,8 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                 <?php endif; ?>
                             </td>
 
-                            <td class="py-2.5 px-2.5 text-right">
-                                <div class="inline-flex items-center justify-end gap-1">
+                            <td class="py-2.5 px-2 sm:px-2.5 text-right">
+                                <div class="inline-flex flex-wrap items-center justify-end gap-1">
                                     <button type="button" onclick="openEditUserModal(<?= htmlspecialchars(json_encode($u), ENT_QUOTES, 'UTF-8') ?>)"
                                             class="touch-target p-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs transition-all cursor-pointer"
                                             title="Edit Profile">
@@ -231,28 +231,32 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
 <!-- Modal 1: Provision New User -->
 <div id="modal-create-user" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden">
-    <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col p-5 sm:p-6 space-y-4 overflow-hidden">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 flex-shrink-0">
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-user-plus text-emerald-600 dark:text-emerald-400 text-sm"></i>
-                <h3 class="modal-title text-sm font-bold text-slate-900 dark:text-slate-100">Provision New Academic Account</h3>
+    <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-lg w-full max-h-[90dvh] flex flex-col p-4 sm:p-6 space-y-4 overflow-hidden">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 flex-shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+                <i class="fa-solid fa-user-plus text-emerald-600 dark:text-emerald-400 text-sm flex-shrink-0"></i>
+                <h3 class="modal-title text-sm font-bold text-slate-900 dark:text-slate-100 break-words">Provision New Academic Account</h3>
             </div>
-            <button type="button" onclick="closeCreateUserModal()" aria-label="Close modal" class="touch-target p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+            <button type="button" onclick="closeCreateUserModal()" aria-label="Close modal" class="touch-target p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex-shrink-0">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
-        <form id="createUserForm" onsubmit="submitCreateUser(event)" class="space-y-3 text-xs overflow-y-auto pr-1">
+        <form id="createUserForm" onsubmit="submitCreateUser(event)" class="flex-1 min-h-0 space-y-3 text-xs overflow-y-auto pr-1">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
+                <div class="min-w-0">
                     <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Username (CICI ID): *</label>
                     <input type="text" id="new_username" required placeholder="e.g., juan.delacruz"
                            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
                 </div>
-                <div>
+                <div class="min-w-0">
                     <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Temporary Password: *</label>
-                    <input type="password" id="new_password" required minlength="6" placeholder="Min. 6 characters"
+                    <input type="password" id="new_password" required minlength="8"
+                           pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}"
+                           title="Minimum 8 characters with uppercase, lowercase, number, and special character"
+                           placeholder="Min. 8 chars (Aa1!)"
                            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
+                    <p class="mt-1 text-[10px] text-slate-500 dark:text-slate-400">Must include uppercase, lowercase, number, and special character.</p>
                 </div>
             </div>
 
@@ -285,8 +289,27 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </div>
                 <div>
                     <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Academic Rank:</label>
-                    <input type="text" id="new_rank" placeholder="e.g., Assistant Professor I"
-                           class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
+                    <select id="new_rank" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 font-medium transition-colors">
+                        <option value="Instructor I">Instructor I</option>
+                        <option value="Instructor II">Instructor II</option>
+                        <option value="Instructor III">Instructor III</option>
+                        <option value="Assistant Professor I">Assistant Professor I</option>
+                        <option value="Assistant Professor II">Assistant Professor II</option>
+                        <option value="Assistant Professor III">Assistant Professor III</option>
+                        <option value="Assistant Professor IV">Assistant Professor IV</option>
+                        <option value="Associate Professor I">Associate Professor I</option>
+                        <option value="Associate Professor II">Associate Professor II</option>
+                        <option value="Associate Professor III">Associate Professor III</option>
+                        <option value="Associate Professor IV">Associate Professor IV</option>
+                        <option value="Associate Professor V">Associate Professor V</option>
+                        <option value="Professor I">Professor I</option>
+                        <option value="Professor II">Professor II</option>
+                        <option value="Professor III">Professor III</option>
+                        <option value="Professor IV">Professor IV</option>
+                        <option value="Professor V">Professor V</option>
+                        <option value="Professor VI">Professor VI</option>
+                        <option value="College Dean">College Dean</option>
+                    </select>
                 </div>
             </div>
 
@@ -296,7 +319,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                        class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
             </div>
 
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-end gap-2">
                 <button type="button" onclick="closeCreateUserModal()" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold transition-colors">
                     Cancel
                 </button>
@@ -310,18 +333,18 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
 <!-- Modal 2: Edit Profile -->
 <div id="modal-edit-user" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden">
-    <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col p-5 sm:p-6 space-y-4 overflow-hidden">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 flex-shrink-0">
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-user-pen text-blue-600 dark:text-blue-400 text-sm"></i>
-                <h3 class="modal-title text-sm font-bold text-slate-900 dark:text-slate-100">Update User Record</h3>
+    <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-lg w-full max-h-[90dvh] flex flex-col p-4 sm:p-6 space-y-4 overflow-hidden">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 flex-shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+                <i class="fa-solid fa-user-pen text-blue-600 dark:text-blue-400 text-sm flex-shrink-0"></i>
+                <h3 class="modal-title text-sm font-bold text-slate-900 dark:text-slate-100 break-words">Update User Record</h3>
             </div>
-            <button type="button" onclick="closeEditUserModal()" aria-label="Close modal" class="touch-target p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+            <button type="button" onclick="closeEditUserModal()" aria-label="Close modal" class="touch-target p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex-shrink-0">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
-        <form id="editUserForm" onsubmit="submitEditUser(event)" class="space-y-3 text-xs overflow-y-auto pr-1">
+        <form id="editUserForm" onsubmit="submitEditUser(event)" class="flex-1 min-h-0 space-y-3 text-xs overflow-y-auto pr-1">
             <input type="hidden" id="edit_user_id">
 
             <div>
@@ -331,12 +354,12 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
+                <div class="min-w-0">
                     <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Official Email:</label>
                     <input type="email" id="edit_email"
                            class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
                 </div>
-                <div>
+                <div class="min-w-0">
                     <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Role Clearance: *</label>
                     <select id="edit_role" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 font-medium transition-colors">
                         <option value="faculty" class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">Faculty</option>
@@ -353,8 +376,27 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </div>
                 <div>
                     <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Academic Rank:</label>
-                    <input type="text" id="edit_rank"
-                           class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
+                    <select id="edit_rank" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 font-medium transition-colors">
+                        <option value="Instructor I">Instructor I</option>
+                        <option value="Instructor II">Instructor II</option>
+                        <option value="Instructor III">Instructor III</option>
+                        <option value="Assistant Professor I">Assistant Professor I</option>
+                        <option value="Assistant Professor II">Assistant Professor II</option>
+                        <option value="Assistant Professor III">Assistant Professor III</option>
+                        <option value="Assistant Professor IV">Assistant Professor IV</option>
+                        <option value="Associate Professor I">Associate Professor I</option>
+                        <option value="Associate Professor II">Associate Professor II</option>
+                        <option value="Associate Professor III">Associate Professor III</option>
+                        <option value="Associate Professor IV">Associate Professor IV</option>
+                        <option value="Associate Professor V">Associate Professor V</option>
+                        <option value="Professor I">Professor I</option>
+                        <option value="Professor II">Professor II</option>
+                        <option value="Professor III">Professor III</option>
+                        <option value="Professor IV">Professor IV</option>
+                        <option value="Professor V">Professor V</option>
+                        <option value="Professor VI">Professor VI</option>
+                        <option value="College Dean">College Dean</option>
+                    </select>
                 </div>
             </div>
 
@@ -364,7 +406,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                        class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
             </div>
 
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-end gap-2">
                 <button type="button" onclick="closeEditUserModal()" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold transition-colors">
                     Cancel
                 </button>
@@ -377,22 +419,22 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 </div>
 
 <!-- Modal 3: Reset Password -->
-<div id="modal-reset-pass" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-sm w-full p-6 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-key text-amber-600 dark:text-amber-400 text-sm"></i>
-                <h3 class="modal-title text-sm font-bold text-slate-900 dark:text-slate-100">Reset User Password</h3>
+<div id="modal-reset-pass" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="modal-card-anim bg-white dark:bg-[#111c36] rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-sm w-full max-h-[90dvh] flex flex-col overflow-hidden p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 flex-shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+                <i class="fa-solid fa-key text-amber-600 dark:text-amber-400 text-sm flex-shrink-0"></i>
+                <h3 class="modal-title text-sm font-bold text-slate-900 dark:text-slate-100 break-words">Reset User Password</h3>
             </div>
-            <button type="button" onclick="closeResetPasswordModal()" aria-label="Close modal" class="touch-target text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+            <button type="button" onclick="closeResetPasswordModal()" aria-label="Close modal" class="touch-target p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex-shrink-0">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
-        <form id="resetPassForm" onsubmit="submitResetPassword(event)" class="space-y-3 text-xs">
+        <form id="resetPassForm" onsubmit="submitResetPassword(event)" class="flex-1 min-h-0 overflow-y-auto space-y-3 text-xs pr-1">
             <input type="hidden" id="reset_user_id">
-            <p class="text-slate-600 dark:text-slate-400 text-xs">
-                Resetting credentials for: <strong id="reset_user_name" class="text-slate-900 dark:text-slate-100"></strong>
+            <p class="text-slate-600 dark:text-slate-400 text-xs break-words">
+                Resetting credentials for: <strong id="reset_user_name" class="text-slate-900 dark:text-slate-100 break-words"></strong>
             </p>
 
             <div>
@@ -401,7 +443,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                        class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
             </div>
 
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-end gap-2">
                 <button type="button" onclick="closeResetPasswordModal()" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold transition-colors">
                     Cancel
                 </button>
@@ -438,7 +480,15 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             roleSelect.title = '';
         }
         document.getElementById('edit_empid').value = user.employee_id || '';
-        document.getElementById('edit_rank').value = user.academic_rank || '';
+        const rankSelect = document.getElementById('edit_rank');
+        const rankVal = (user.academic_rank || '').trim();
+        if (rankVal && !Array.from(rankSelect.options).some(o => o.value === rankVal)) {
+            const opt = document.createElement('option');
+            opt.value = rankVal;
+            opt.textContent = rankVal;
+            rankSelect.appendChild(opt);
+        }
+        rankSelect.value = rankVal || 'Instructor I';
         document.getElementById('edit_spec').value = user.specialization || '';
         if (typeof setBodyModalLock === 'function') setBodyModalLock(true);
         document.getElementById('modal-edit-user').classList.remove('hidden');
