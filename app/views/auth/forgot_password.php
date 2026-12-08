@@ -68,9 +68,9 @@ $csrfToken = AuthService::getCsrfToken();
         <form id="fpStep1Form" onsubmit="handleRequestOtp(event)" class="space-y-4 text-xs">
             <div>
                 <label for="fp_identifier" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Registered Email Address
+                    Username (CICI ID)
                 </label>
-                <input type="email" id="fp_identifier" required autofocus placeholder="e.g. mikhail.aguilar@isufst.edu.ph"
+                <input type="text" id="fp_identifier" required autofocus placeholder="e.g. mikhail"
                        class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
             <button type="submit" id="fp-btn-step1"

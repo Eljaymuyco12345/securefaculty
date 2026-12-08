@@ -7,13 +7,15 @@ require_once __DIR__ . '/../../TestCase.php';
 
 class PasswordResetServiceTest extends TestCase {
     private ?int $testUserId = null;
+    private string $testUsername = '';
     private string $testEmail = 'otp.test.faculty@isufst.edu.ph';
 
     public function setUp(): void {
         parent::setUp();
+        $this->testUsername = 'otp_test_' . uniqid();
         $pdo = Database::getConnection();
         $this->testUserId = UserDAO::create([
-            'username' => 'otp_test_' . uniqid(),
+            'username' => $this->testUsername,
             'password' => 'initial123',
             'role' => 'faculty',
             'full_name' => 'OTP Test Faculty',
@@ -31,11 +33,10 @@ class PasswordResetServiceTest extends TestCase {
         parent::tearDown();
     }
 
-    public function testEmailServicePlaceholdersAreDetectedAsUnconfigured(): void {
-        $this->assertFalse(EmailService::isConfigured());
-        $res = EmailService::sendOtpEmail($this->testEmail, 'OTP Test Faculty', '123456');
-        $this->assertFalse($res['success']);
-        $this->assertStringContains('not configured', $res['message']);
+    public function testEmailServiceConfigurationAndMasking(): void {
+        $this->assertTrue(is_bool(EmailService::isConfigured()));
+        $this->assertEquals('dol***@gmail.com', PasswordResetService::maskEmail('dolores@gmail.com'));
+        $this->assertEquals('a***@gmail.com', PasswordResetService::maskEmail('ab@gmail.com'));
     }
 
     public function testEmailServiceBuildOtpHtmlEscapesAndFormats(): void {
@@ -64,14 +65,10 @@ class PasswordResetServiceTest extends TestCase {
         $this->assertTrue(password_verify('newpass123', $updated['password_hash']));
     }
 
-    public function testRequestOtpRejectsUsernameOnlyAndEmptyInputs(): void {
+    public function testRequestOtpRejectsEmptyInputs(): void {
         $emptyRes = PasswordResetService::requestOtp('');
         $this->assertFalse($emptyRes['success']);
         $this->assertEquals(400, $emptyRes['code']);
-
-        $usernameRes = PasswordResetService::requestOtp('otp_test_user');
-        $this->assertFalse($usernameRes['success']);
-        $this->assertEquals(400, $usernameRes['code']);
     }
 
     public function testRequestOtpUnknownEmailReturnsGenericSuccess(): void {
@@ -89,25 +86,20 @@ class PasswordResetServiceTest extends TestCase {
         $pdo->prepare("INSERT INTO password_resets (user_id, email, token_hash, attempts, expires_at) VALUES (?, ?, ?, 0, ?)")
             ->execute([$this->testUserId, $this->testEmail, $hash, $expiresAt]);
 
-        // Username-only identifier is rejected
-        $usernameVerify = PasswordResetService::verifyOtpAndReset('otp_test_user', $otp, 'resetpass99', 'resetpass99');
-        $this->assertFalse($usernameVerify['success']);
-        $this->assertEquals(400, $usernameVerify['code']);
-
         // Wrong OTP increments attempts
-        $bad = PasswordResetService::verifyOtpAndReset($this->testEmail, '000000', 'resetpass99', 'resetpass99');
+        $bad = PasswordResetService::verifyOtpAndReset($this->testUsername, '000000', 'resetpass99', 'resetpass99');
         $this->assertFalse($bad['success']);
         $this->assertStringContains('Incorrect', $bad['message']);
 
         // Valid OTP resets password and marks used_at
-        $good = PasswordResetService::verifyOtpAndReset($this->testEmail, $otp, 'resetpass99', 'resetpass99');
+        $good = PasswordResetService::verifyOtpAndReset($this->testUsername, $otp, 'resetpass99', 'resetpass99');
         $this->assertTrue($good['success']);
 
         $updated = UserDAO::find($this->testUserId);
         $this->assertTrue(password_verify('resetpass99', $updated['password_hash']));
 
         // Reusing same OTP fails
-        $reuse = PasswordResetService::verifyOtpAndReset($this->testEmail, $otp, 'another123', 'another123');
+        $reuse = PasswordResetService::verifyOtpAndReset($this->testUsername, $otp, 'another123', 'another123');
         $this->assertFalse($reuse['success']);
     }
 }

@@ -31,11 +31,6 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             <i class="fa-solid fa-cloud-arrow-up text-sky-600 dark:text-sky-400"></i>
             <span>Cloud Backup Now</span>
         </button>
-        <a href="users.php"
-           class="px-3.5 py-2 rounded-lg border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-sm font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-users-gear"></i>
-            <span>User Management</span>
-        </a>
         <a href="export.php"
            class="px-4 py-2 rounded-lg bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-sm font-bold transition-all shadow-md shadow-rose-600/25 ring-2 ring-rose-400/30 hover:ring-rose-300 flex items-center justify-center gap-2 cursor-pointer transform hover:-translate-y-0.5 active:translate-y-0">
             <i class="fa-solid fa-file-pdf text-sm"></i>
