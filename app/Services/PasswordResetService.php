@@ -46,10 +46,20 @@ class PasswordResetService {
      *
      * @return array{success: bool, code?: int, message: string}
      */
+    public static function maskEmail(string $email): string {
+        $parts = explode('@', trim($email), 2);
+        if (count($parts) !== 2) {
+            return '***';
+        }
+        [$local, $domain] = $parts;
+        $visible = strlen($local) >= 4 ? substr($local, 0, 3) : substr($local, 0, 1);
+        return $visible . '***@' . $domain;
+    }
+
     public static function requestOtp(string $identifier): array {
         $identifier = trim($identifier);
-        if ($identifier === '' || !filter_var($identifier, FILTER_VALIDATE_EMAIL)) {
-            return ['success' => false, 'code' => 400, 'message' => 'Please enter a valid registered email address.'];
+        if ($identifier === '') {
+            return ['success' => false, 'code' => 400, 'message' => 'Please enter your username.'];
         }
 
         $genericSuccess = [
@@ -89,7 +99,12 @@ class PasswordResetService {
         }
 
         AuditLogger::log('PASSWORD_RESET_OTP_SENT', "Password reset OTP sent to {$user['email']} for user #{$user['id']}.", (int)$user['id']);
-        return $genericSuccess;
+        $masked = self::maskEmail($user['email']);
+        return [
+            'success'      => true,
+            'masked_email' => $masked,
+            'message'      => "A 6-digit OTP has been sent to {$masked}."
+        ];
     }
 
     /**
@@ -106,8 +121,8 @@ class PasswordResetService {
         $identifier = trim($identifier);
         $otp = trim($otp);
 
-        if ($identifier === '' || !filter_var($identifier, FILTER_VALIDATE_EMAIL) || !preg_match('/^\d{6}$/', $otp)) {
-            return ['success' => false, 'code' => 400, 'message' => 'Please enter your registered email address and a valid 6-digit OTP code.'];
+        if ($identifier === '' || !preg_match('/^\d{6}$/', $otp)) {
+            return ['success' => false, 'code' => 400, 'message' => 'Please enter your username and a valid 6-digit OTP code.'];
         }
 
         if ($newPassword === '' || $newPassword !== $confirmPassword) {
@@ -162,14 +177,11 @@ class PasswordResetService {
     }
 
     private static function findActiveUserByIdentifier(string $identifier): ?array {
-        if (!filter_var($identifier, FILTER_VALIDATE_EMAIL)) {
-            return null;
-        }
         $pdo = Database::getConnection();
         $stmt = $pdo->prepare("
             SELECT id, username, full_name, email, is_active
             FROM users
-            WHERE LOWER(email) = LOWER(?)
+            WHERE LOWER(username) = LOWER(?)
               AND is_active = 1
             LIMIT 1
         ");
