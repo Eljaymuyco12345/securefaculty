@@ -77,10 +77,18 @@ class DocumentController extends BaseController {
             ];
         }
 
-        $serveOriginalDocx = ($requestedFormat === 'docx' && $ext === 'docx');
+        if (in_array($requestedFormat, ['xlsx', 'xls'], true) && $ext !== $requestedFormat) {
+            return [
+                'success' => false,
+                'code'    => 400,
+                'message' => strtoupper($requestedFormat) . ' download is only available for records originally uploaded as .' . $requestedFormat . ' spreadsheets.'
+            ];
+        }
+
+        $serveOriginal = ($requestedFormat !== '' && $requestedFormat === $ext && in_array($ext, ['docx', 'xlsx', 'xls'], true));
         $bytes = $decryptedBytes;
 
-        if (!$serveOriginalDocx && $ext !== 'pdf') {
+        if (!$serveOriginal && $ext !== 'pdf') {
             $pythonBin = $this->getPythonBinary();
             $tempIn = TEMP_DIR . DIRECTORY_SEPARATOR . 'jit_in_' . bin2hex(random_bytes(8)) . '.' . ($ext ?: 'tmp');
             $tempOut = TEMP_DIR . DIRECTORY_SEPARATOR . 'jit_out_' . bin2hex(random_bytes(8)) . '.pdf';
@@ -105,11 +113,15 @@ class DocumentController extends BaseController {
             }
         }
 
-        $targetExt = $serveOriginalDocx ? 'docx' : 'pdf';
-        $mimeType = $serveOriginalDocx
-            ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-            : 'application/pdf';
-        $disposition = ($isDownload || $serveOriginalDocx) ? 'attachment' : 'inline';
+        $targetExt = $serveOriginal ? $ext : 'pdf';
+        $mimeMap = [
+            'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'xls'  => 'application/vnd.ms-excel',
+            'pdf'  => 'application/pdf',
+        ];
+        $mimeType = $mimeMap[$targetExt] ?? 'application/pdf';
+        $disposition = ($isDownload || $serveOriginal) ? 'attachment' : 'inline';
 
         $rawFilename = basename(str_replace(['\\', '/'], DIRECTORY_SEPARATOR, $cert['original_filename'] ?? 'document'));
         $safeBase = pathinfo($rawFilename, PATHINFO_FILENAME);
@@ -130,7 +142,7 @@ class DocumentController extends BaseController {
             'filename'       => $safeFilename,
             'ascii_filename' => $asciiFilename,
             'disposition'    => $disposition,
-            'format_label'   => $serveOriginalDocx ? 'DOCX' : 'PDF',
+            'format_label'   => $serveOriginal ? strtoupper($ext) : 'PDF',
         ];
     }
 }

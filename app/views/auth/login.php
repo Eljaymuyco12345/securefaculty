@@ -111,6 +111,10 @@ $msg = $msg ?? null;
             border-color: #24334d !important;
             transition: background-color 5000s ease-in-out 0s;
         }
+        input[type="password"]::-ms-reveal,
+        input[type="password"]::-ms-clear {
+            display: none;
+        }
     </style>
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-[#081225] text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-200">

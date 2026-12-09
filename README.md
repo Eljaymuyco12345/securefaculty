@@ -32,6 +32,16 @@ Follow this step-by-step checklist to set up and run the system on any new Windo
    * ⚠️ **IMPORTANT**: During installation, check the box **"Add python.exe to PATH"** before clicking Install.
 3. **Git**:
    * Download and install from [git-scm.com](https://git-scm.com/).
+4. **LibreOffice** *(for accurate DOCX & Excel PDF previews)*:
+   * Download and install from [libreoffice.org](https://www.libreoffice.org/download/download-libreoffice/) using default settings (`C:\Program Files\LibreOffice\program\soffice.exe`).
+   * Free and open-source; no extra configuration required.
+
+#### Optional (Recommended): Store `SECUREFACULTY_MASTER_KEY` in Windows System Environment Variables
+Instead of keeping the encryption key in plain text inside `.env`:
+1. Press the **Windows Key**, type `Environment Variables`, and open **Edit the system environment variables**.
+2. Click **Environment Variables...** -> under **System variables** (bottom section), click **New...**.
+3. Set **Variable name** to `SECUREFACULTY_MASTER_KEY` and **Variable value** to your master key, then click **OK** -> **OK** -> **OK**.
+4. Comment out or remove `SECUREFACULTY_MASTER_KEY` from `.env`, then **restart Apache** in XAMPP so PHP picks up the System variable.
 
 ---
 
