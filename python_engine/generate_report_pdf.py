@@ -51,21 +51,10 @@ class NumberedCanvas:
 
             def draw_page_decorations(self, page_count):
                 self.saveState()
-                self.setFont("Helvetica", 8)
-                self.setFillColor(colors.HexColor("#475569"))
-                # Running Footer
-                footer_text = f"SecureFaculty Institutional Records System  |  Page {self._pageNumber} of {page_count}"
-                confidential_text = "OFFICIAL TRANSMITTAL  |  RA 10173 COMPLIANT  |  ISUFST CICI"
-                
                 # Portrait A4 width is 595.27 pt, height is 841.89 pt
-                self.drawString(24, 20, confidential_text)
-                self.drawRightString(595.27 - 24, 20, footer_text)
-                
-                # Thin divider rule above footer
-                self.setStrokeColor(colors.HexColor("#cbd5e1"))
-                self.setLineWidth(0.5)
-                self.line(24, 28, 595.27 - 24, 28)
-                
+                footer_img_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'public', 'assets', 'images', 'template_footer.jpeg'))
+                if os.path.exists(footer_img_path):
+                    self.drawImage(footer_img_path, 24, 14, width=547.27, height=58, preserveAspectRatio=True, anchor='c', mask='auto')
                 self.restoreState()
 
         return CustomCanvas
@@ -89,7 +78,7 @@ def generate_pdf(data_json_path, output_pdf_path):
         leftMargin=54,
         rightMargin=54,
         topMargin=36,
-        bottomMargin=40
+        bottomMargin=88
     )
 
     styles = getSampleStyleSheet()

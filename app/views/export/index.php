@@ -553,8 +553,11 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
     <!-- Official Document Control Footer (Screen & Print) -->
     <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
-        <span>ISUFST &bull; College of Informatics and Computing Innovations (CICI)</span>
+        <span>ISUFST &bull; College of Information and Communications Technology (CICT)</span>
         <span>SecureFaculty Accreditation Ledger &bull; RA 10173 Compliant &bull; Generated <?= date('Y-m-d H:i') ?></span>
+    </div>
+    <div class="pt-3 flex justify-center">
+        <img src="assets/images/template_footer.jpeg" alt="Official Institutional Footer" class="max-h-20 w-auto object-contain">
     </div>
 
     <!-- Bottom Standout Download Actions (Screen Only) -->
