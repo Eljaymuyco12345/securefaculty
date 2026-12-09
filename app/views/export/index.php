@@ -146,12 +146,6 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 <i class="fa-solid fa-arrow-left"></i>
                 <span>Back to Vault</span>
             </a>
-            <a href="export.php?format=csv<?= $category !== 'All' ? '&category=' . urlencode($category) : '' ?><?= $search ? '&search=' . urlencode($search) : '' ?><?= $dateFrom ? '&date_from=' . urlencode($dateFrom) : '' ?><?= $dateTo ? '&date_to=' . urlencode($dateTo) : '' ?><?= $issuedYear ? '&issued_year=' . urlencode($issuedYear) : '' ?><?= ($scope && $scope !== 'All') ? '&scope=' . urlencode($scope) : '' ?><?= ($indexing && $indexing !== 'All') ? '&indexing=' . urlencode($indexing) : '' ?><?= ($isDean && $targetFacultyId) ? '&faculty_id=' . $targetFacultyId : '' ?><?= !empty($rawIds) ? '&ids=' . urlencode($rawIds) : '' ?>"
-               class="px-4 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center gap-2 shadow-sm transition-all cursor-pointer"
-               title="Export Official Raw Accreditation Ledger in CSV Format">
-                <i class="fa-solid fa-file-csv text-base text-emerald-600 dark:text-emerald-400"></i>
-                <span>Export CSV</span>
-            </a>
             <a href="export.php?format=pdf<?= $category !== 'All' ? '&category=' . urlencode($category) : '' ?><?= $search ? '&search=' . urlencode($search) : '' ?><?= $dateFrom ? '&date_from=' . urlencode($dateFrom) : '' ?><?= $dateTo ? '&date_to=' . urlencode($dateTo) : '' ?><?= $issuedYear ? '&issued_year=' . urlencode($issuedYear) : '' ?><?= ($scope && $scope !== 'All') ? '&scope=' . urlencode($scope) : '' ?><?= ($indexing && $indexing !== 'All') ? '&indexing=' . urlencode($indexing) : '' ?><?= ($isDean && $targetFacultyId) ? '&faculty_id=' . $targetFacultyId : '' ?><?= !empty($rawIds) ? '&ids=' . urlencode($rawIds) : '' ?>"
                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 via-rose-500 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-extrabold text-sm flex items-center gap-2.5 shadow-lg shadow-rose-600/30 ring-2 ring-rose-400/40 hover:ring-rose-300 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
                 <i class="fa-solid fa-file-pdf text-base animate-pulse"></i>
@@ -382,19 +376,24 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 <!-- Report Sheet Container (Dark Themed on Screen, Clean Paper on Print) -->
 <div class="report-sheet bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 md:p-9 space-y-6 mt-3 transition-colors">
 
-    <!-- Official Institutional Letterhead -->
-    <div class="text-center border-b-2 border-slate-900 dark:border-slate-700 pb-4 flex flex-col items-center">
-        <div class="w-20 h-14 mb-2 flex items-center justify-center">
-            <img src="assets/images/isufst_logo.png" alt="ISUFST Official Seal" class="max-w-full max-h-full object-contain filter drop-shadow-sm">
+    <!-- Official Institutional Letterhead (Matches template.docx) -->
+    <div class="border-b-2 border-slate-900 dark:border-slate-700 pb-4 flex items-center justify-center gap-4 sm:gap-8">
+        <div class="shrink-0">
+            <img src="assets/images/template_image1.jpeg" alt="ISUFST Seal" class="h-14 sm:h-16 w-auto object-contain">
         </div>
-        <p class="text-[10px] font-serif uppercase tracking-widest text-slate-500 dark:text-slate-400">Republic of the Philippines</p>
-        <h2 class="text-base font-bold uppercase font-serif text-slate-900 dark:text-white tracking-wide mt-0.5 break-words">
-            Iloilo State University of Fisheries Science and Technology
-        </h2>
-        <h3 class="text-xs font-semibold uppercase text-slate-800 dark:text-slate-200 break-words">
-            College of Informatics and Computing Innovations
-        </h3>
-        <p class="text-[10px] text-slate-400 dark:text-slate-500 break-words">Main Campus – Poblacion Site, Barotac Nuevo, Iloilo | cici@isufst.edu.ph</p>
+        <div class="text-center min-w-0">
+            <p class="text-[10pt] leading-tight text-slate-700 dark:text-slate-300" style="font-family: Calibri, sans-serif;">Republic of the Philippines</p>
+            <h2 class="text-[10.5pt] leading-tight font-bold uppercase text-[#0070C0] dark:text-sky-400 tracking-tight mt-0.5 break-words" style="font-family: 'Arial Narrow', Arial, sans-serif;">
+                ILOILO STATE UNIVERSITY OF FISHERIES SCIENCE AND TECHNOLOGY
+            </h2>
+            <h3 class="text-[8.5pt] leading-tight font-bold uppercase text-slate-900 dark:text-white break-words" style="font-family: Arial, sans-serif;">
+                COLLEGE OF INFORMATION AND COMMUNICATIONS TECHNOLOGY
+            </h3>
+            <p class="text-[8pt] leading-tight text-slate-600 dark:text-slate-400 break-words" style="font-family: Calibri, sans-serif;">Main Campus-Poblacion Site, Barotac Nuevo, Iloilo|email: cict@isufst.edu.ph</p>
+        </div>
+        <div class="shrink-0">
+            <img src="assets/images/template_image2.png" alt="Bagong Pilipinas Seal" class="h-14 sm:h-16 w-auto object-contain">
+        </div>
     </div>
 
     <!-- Audit Metadata Header -->
@@ -562,12 +561,6 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     <div class="pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between flex-wrap gap-3 print:hidden">
         <span class="text-xs text-slate-500 dark:text-slate-400">Ready to export official ledger with cryptographic verification?</span>
         <div class="flex flex-wrap items-center gap-2">
-            <a href="export.php?format=csv<?= $category !== 'All' ? '&category=' . urlencode($category) : '' ?><?= $search ? '&search=' . urlencode($search) : '' ?><?= $dateFrom ? '&date_from=' . urlencode($dateFrom) : '' ?><?= $dateTo ? '&date_to=' . urlencode($dateTo) : '' ?><?= $issuedYear ? '&issued_year=' . urlencode($issuedYear) : '' ?><?= ($scope && $scope !== 'All') ? '&scope=' . urlencode($scope) : '' ?><?= ($indexing && $indexing !== 'All') ? '&indexing=' . urlencode($indexing) : '' ?><?= ($isDean && $targetFacultyId) ? '&faculty_id=' . $targetFacultyId : '' ?><?= !empty($rawIds) ? '&ids=' . urlencode($rawIds) : '' ?>"
-               class="px-4 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center gap-2 shadow-sm transition-all cursor-pointer"
-               title="Export Official Raw Accreditation Ledger in CSV Format">
-                <i class="fa-solid fa-file-csv text-base text-emerald-600 dark:text-emerald-400"></i>
-                <span>Export CSV</span>
-            </a>
             <a href="export.php?format=pdf<?= $category !== 'All' ? '&category=' . urlencode($category) : '' ?><?= $search ? '&search=' . urlencode($search) : '' ?><?= $dateFrom ? '&date_from=' . urlencode($dateFrom) : '' ?><?= $dateTo ? '&date_to=' . urlencode($dateTo) : '' ?><?= $issuedYear ? '&issued_year=' . urlencode($issuedYear) : '' ?><?= ($scope && $scope !== 'All') ? '&scope=' . urlencode($scope) : '' ?><?= ($indexing && $indexing !== 'All') ? '&indexing=' . urlencode($indexing) : '' ?><?= ($isDean && $targetFacultyId) ? '&faculty_id=' . $targetFacultyId : '' ?><?= !empty($rawIds) ? '&ids=' . urlencode($rawIds) : '' ?>"
                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 via-rose-500 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-extrabold text-sm flex items-center gap-2.5 shadow-lg shadow-rose-600/30 ring-2 ring-rose-400/40 hover:ring-rose-300 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
                 <i class="fa-solid fa-file-pdf text-base"></i>

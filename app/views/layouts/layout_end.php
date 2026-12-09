@@ -242,7 +242,7 @@
                 <button type="button" onclick="switchTutorialTab('security')" data-tab="security"
                         class="tut-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-2 transition-all">
                     <i class="fa-solid fa-shield-halved text-emerald-500"></i>
-                    <span>Security &amp; Plan B</span>
+                    <span>Security &amp; Cloud Backup</span>
                 </button>
             </div>
 
@@ -276,7 +276,7 @@
                                 <li>Access to centralized <strong>Dean's Dashboard</strong> &amp; Quota Monitor</li>
                                 <li>Manages all department faculty accounts in <strong>User Management</strong></li>
                                 <li>Oversees the complete <strong>Compliance Audit Ledger</strong></li>
-                                <li>Downloads <strong>Plan B DB Backup</strong> snapshots</li>
+                                <li>Triggers <strong>Cloud Backup</strong> snapshots</li>
                             </ul>
                         </div>
                         <div class="p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/60 dark:bg-emerald-950/30 space-y-1.5">
@@ -405,7 +405,7 @@
                     </div>
                 </div>
 
-                <!-- Tab 5: Security & Plan B -->
+                <!-- Tab 5: Security & Cloud Backup -->
                 <div id="tut-pane-security" class="tut-content-pane hidden space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-1">
@@ -428,10 +428,10 @@
                     <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 space-y-1.5">
                         <strong class="text-emerald-900 dark:text-emerald-200 text-xs font-bold block flex items-center gap-1.5">
                             <i class="fa-solid fa-database text-emerald-600 dark:text-emerald-400"></i>
-                            <span>Plan B Database Backup</span>
+                            <span>Cloud Backup</span>
                         </strong>
                         <p class="text-xs text-slate-600 dark:text-slate-300">
-                            The Dean can generate and stream an instant database snapshot at any time by clicking <strong>"Plan B DB Backup"</strong>. This ensures full disaster recovery with zero data loss.
+                            The Dean can generate and upload an encrypted cloud backup snapshot at any time by clicking <strong>"Cloud Backup Now"</strong>. This ensures full disaster recovery with zero data loss.
                         </p>
                     </div>
                 </div>
