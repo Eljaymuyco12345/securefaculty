@@ -72,10 +72,10 @@ class UploadController extends BaseController {
             for ($i = 0; $i < $count; $i++) {
                 $name = basename($_FILES['files']['name'][$i]);
                 $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
-                if (in_array($ext, ['pdf', 'docx', 'doc', 'zip'])) {
+                if (in_array($ext, ['pdf', 'docx', 'doc', 'xlsx', 'xls', 'zip'])) {
                     $this->jsonResponse([
                         'status' => 'error',
-                        'message' => 'PDF and Word documents must be uploaded one certificate at a time. Multi-file uploads are only allowed for multi-page photo scans (JPG/PNG).'
+                        'message' => 'PDF, Word, and Excel documents must be uploaded one certificate at a time. Multi-file uploads are only allowed for multi-page photo scans (JPG/PNG).'
                     ], 400);
                 }
             }
@@ -181,10 +181,10 @@ class UploadController extends BaseController {
 
         $originalName = basename($file['name']);
         $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-        $allowed = ['jpg', 'jpeg', 'png', 'pdf', 'docx', 'zip'];
+        $allowed = ['jpg', 'jpeg', 'png', 'pdf', 'docx', 'xlsx', 'xls', 'zip'];
 
         if (!in_array($extension, $allowed)) {
-            $this->jsonResponse(['status' => 'error', 'message' => 'Unsupported format. Allowed: JPG, PNG, PDF, DOCX, ZIP'], 400);
+            $this->jsonResponse(['status' => 'error', 'message' => 'Unsupported format. Allowed: JPG, PNG, PDF, DOCX, XLSX, XLS, ZIP'], 400);
         }
 
         // Server-side MIME inspection (OWASP A04/A08)
@@ -194,6 +194,8 @@ class UploadController extends BaseController {
             'png'  => ['image/png', 'image/x-png'],
             'pdf'  => ['application/pdf', 'application/x-pdf'],
             'docx' => ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/zip', 'application/octet-stream', 'application/msword'],
+            'xlsx' => ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/zip', 'application/octet-stream'],
+            'xls'  => ['application/vnd.ms-excel', 'application/octet-stream', 'application/vnd.ms-office'],
             'zip'  => ['application/zip', 'application/x-zip-compressed', 'multipart/x-zip', 'application/x-compressed', 'application/octet-stream']
         ];
 
@@ -312,7 +314,7 @@ class UploadController extends BaseController {
 
         if (!empty($result['converted_pdf'])) {
             $convertedCandidate = TEMP_DIR . DIRECTORY_SEPARATOR . basename($result['converted_pdf']);
-            if ($extension === 'docx') {
+            if (in_array($extension, ['docx', 'xlsx', 'xls'])) {
                 if ($convertedCandidate !== $tempFilePath && file_exists($convertedCandidate)) {
                     @unlink($convertedCandidate);
                 }

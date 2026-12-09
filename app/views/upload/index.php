@@ -26,7 +26,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 </div>
 
 <!-- Hidden file input -->
-<input type="file" id="file-input" multiple accept=".jpg,.jpeg,.png,.pdf,.docx,.zip" class="hidden">
+<input type="file" id="file-input" multiple accept=".jpg,.jpeg,.png,.pdf,.docx,.xlsx,.xls,.zip" class="hidden">
 
 <!-- Main Container matching Figure 4.4: SMART PIPELINE - METADATA EXTRACTION LOOP (H-I-T-L Validation) -->
 <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-5 min-w-0">
@@ -155,7 +155,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             </button>
             <div>
                 <p class="text-sm font-bold text-slate-900 dark:text-white">Click the Upload Icon or Drag &amp; Drop Documents Here</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Supports PDF &amp; DOCX (1 at a time), PNG &amp; JPG (single or multi-page), &amp; <strong>ZIP Archives</strong></p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Supports PDF, DOCX &amp; Excel (.xlsx/.xls) (1 at a time), PNG &amp; JPG (single or multi-page), &amp; <strong>ZIP Archives</strong></p>
             </div>
         </div>
     </div>
@@ -294,6 +294,8 @@ Upload a file above to extract metadata.</div>
                         <option value="Workshop">Workshop</option>
                         <option value="Award">Award / Recognition</option>
                         <option value="Academic Milestone">Academic Milestone / Appointment</option>
+                        <option value="Grade Sheets">Grade Sheets</option>
+                        <option value="Syllabus">Syllabus</option>
                         <option value="Other">Other</option>
                     </select>
                 </div>
@@ -1175,7 +1177,7 @@ Upload a file above to extract metadata.</div>
                 </div>
                 <div>
                     <p class="text-sm font-bold text-slate-900 dark:text-white">Select or Drag & Drop Documents Here</p>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Supports PDF &amp; DOCX (1 at a time), PNG &amp; JPG (single or multi-page), &amp; <strong>ZIP Archives</strong></p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Supports PDF, DOCX &amp; Excel (.xlsx/.xls) (1 at a time), PNG &amp; JPG (single or multi-page), &amp; <strong>ZIP Archives</strong></p>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
                     <button type="button" onclick="document.getElementById('file-input').click()"

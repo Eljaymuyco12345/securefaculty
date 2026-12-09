@@ -324,6 +324,8 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             'Workshop' => 'Workshop',
             'Award' => 'Award / Recognition',
             'Academic Milestone' => 'Academic Milestone / Appointment',
+            'Grade Sheets' => 'Grade Sheets',
+            'Syllabus' => 'Syllabus',
             'Other' => 'Other / Custom'
         ];
         foreach ($tabs as $key => $label):
@@ -1171,9 +1173,18 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         if (newTabLink) newTabLink.href = docUrl;
         if (downloadLink) downloadLink.href = downloadPdfUrl;
         if (downloadDocxLink) {
-            const isDocx = String(fileType || '').toLowerCase() === 'docx';
-            downloadDocxLink.href = downloadDocxUrl;
-            downloadDocxLink.classList.toggle('hidden', !isDocx);
+            const ext = String(fileType || '').toLowerCase().replace(/^\./, '');
+            const isOffice = ext === 'docx' || ext === 'xlsx' || ext === 'xls';
+            downloadDocxLink.href = 'view_document.php?id=' + encodeURIComponent(id) + '&download=1&format=' + encodeURIComponent(ext || 'docx');
+            downloadDocxLink.classList.toggle('hidden', !isOffice);
+            if (isOffice) {
+                const isExcel = ext === 'xlsx' || ext === 'xls';
+                downloadDocxLink.title = isExcel ? `Download Original Excel (.${ext})` : 'Download Original Editable Word (.docx)';
+                const icon = downloadDocxLink.querySelector('i');
+                const label = downloadDocxLink.querySelector('span');
+                if (icon) icon.className = isExcel ? 'fa-solid fa-file-excel text-[11px]' : 'fa-solid fa-file-word text-[11px]';
+                if (label) label.textContent = ext.toUpperCase();
+            }
         }
 
         if (spinner) spinner.style.display = 'flex';

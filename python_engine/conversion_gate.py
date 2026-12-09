@@ -202,7 +202,11 @@ def extract_issuer(text, lines):
 def infer_category(text, title):
     """Categorize document into standard academic classifications"""
     combined = (text + " " + title).lower()
-    if any(kw in combined for kw in ['module', 'instructional material', 'syllabus', 'courseware', 'learning material', 'manual', 'curriculum', 'lecture note']):
+    if any(kw in combined for kw in ['grade sheet', 'gradesheet', 'grading sheet', 'class record', 'final grades', 'grade report', 'report of grades', 'student grades']):
+        return "Grade Sheets"
+    elif any(kw in combined for kw in ['syllabus', 'syllabi', 'course syllabus', 'course outline']):
+        return "Syllabus"
+    elif any(kw in combined for kw in ['module', 'instructional material', 'courseware', 'learning material', 'manual', 'curriculum', 'lecture note']):
         return "Instructional Material"
     elif any(kw in combined for kw in ['research', 'journal', 'ieee', 'publication', 'paper', 'conference proceedings', 'author']):
         return "Research Publication"
@@ -309,14 +313,128 @@ def parse_docx_xml_fallback(file_path):
         return ""
 
 
+def _convert_via_libreoffice(input_path, output_pdf_path, timeout=30):
+    """Use LibreOffice headless mode for exact DOCX/XLSX/XLS->PDF fidelity."""
+    import shutil
+    import subprocess
+    import tempfile
+
+    soffice = shutil.which("soffice")
+    if not soffice and sys.platform.startswith("win"):
+        for candidate in (
+            r"C:\Program Files\LibreOffice\program\soffice.exe",
+            r"C:\Program Files (x86)\LibreOffice\program\soffice.exe",
+        ):
+            if os.path.exists(candidate):
+                soffice = candidate
+                break
+    if not soffice:
+        return False
+
+    abs_in = os.path.abspath(input_path)
+    abs_out = os.path.abspath(output_pdf_path)
+    out_dir = os.path.dirname(abs_out)
+    base_name = os.path.splitext(os.path.basename(abs_in))[0] + ".pdf"
+    expected_pdf = os.path.join(out_dir, base_name)
+
+    try:
+        with tempfile.TemporaryDirectory() as profile_dir:
+            res = subprocess.run(
+                [
+                    soffice,
+                    f"-env:UserInstallation=file:///{profile_dir.replace(os.sep, '/')}",
+                    "--headless",
+                    "--norestore",
+                    "--convert-to",
+                    "pdf",
+                    "--outdir",
+                    out_dir,
+                    abs_in,
+                ],
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+            )
+        if res.returncode == 0 and os.path.exists(expected_pdf) and os.path.getsize(expected_pdf) > 0:
+            if os.path.abspath(expected_pdf) != abs_out:
+                os.replace(expected_pdf, abs_out)
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def _convert_docx_via_libreoffice(docx_path, output_pdf_path, timeout=30):
+    """Backwards-compatible wrapper for DOCX->PDF conversion via LibreOffice."""
+    return _convert_via_libreoffice(docx_path, output_pdf_path, timeout=timeout)
+
+
+def convert_excel_to_pdf(excel_path, output_pdf_path):
+    """Convert .xlsx/.xls spreadsheet to PDF via LibreOffice headless mode."""
+    if not os.path.exists(excel_path):
+        return False
+    return _convert_via_libreoffice(excel_path, output_pdf_path, timeout=45)
+
+
+def parse_xlsx_xml_fallback(xlsx_path):
+    """Pure Python XLSX cell text extractor using zipfile + xml.etree.ElementTree."""
+    import xml.etree.ElementTree as ET
+    try:
+        with zipfile.ZipFile(xlsx_path, 'r') as zf:
+            shared_strings = []
+            if 'xl/sharedStrings.xml' in zf.namelist():
+                ss_root = ET.fromstring(zf.read('xl/sharedStrings.xml'))
+                for si in ss_root.iter():
+                    if si.tag.endswith('}si') or si.tag == 'si':
+                        parts = [t.text for t in si.iter() if (t.tag.endswith('}t') or t.tag == 't') and t.text]
+                        shared_strings.append("".join(parts))
+
+            sheet_names = sorted(
+                n for n in zf.namelist()
+                if n.startswith('xl/worksheets/sheet') and n.endswith('.xml')
+            )
+            lines = []
+            for sname in sheet_names:
+                root = ET.fromstring(zf.read(sname))
+                for row in root.iter():
+                    if not (row.tag.endswith('}row') or row.tag == 'row'):
+                        continue
+                    row_vals = []
+                    for cell in row:
+                        if not (cell.tag.endswith('}c') or cell.tag == 'c'):
+                            continue
+                        ctype = cell.attrib.get('t', '')
+                        val_text = ''
+                        for child in cell:
+                            if child.tag.endswith('}v') or child.tag == 'v':
+                                raw_v = child.text or ''
+                                if ctype == 's' and raw_v.isdigit():
+                                    idx = int(raw_v)
+                                    val_text = shared_strings[idx] if idx < len(shared_strings) else raw_v
+                                else:
+                                    val_text = raw_v
+                            elif child.tag.endswith('}is') or child.tag == 'is':
+                                parts = [t.text for t in child.iter() if (t.tag.endswith('}t') or t.tag == 't') and t.text]
+                                val_text = "".join(parts)
+                        if val_text.strip():
+                            row_vals.append(val_text.strip())
+                    if row_vals:
+                        lines.append(" | ".join(row_vals))
+            return "\n".join(lines)
+    except Exception:
+        return ""
+
+
 def convert_docx_to_pdf(docx_path, output_pdf_path):
     """
     Render DOCX document into a clean, immutable A4 PDF.
-    Extracts paragraphs, inline text runs (bold, italic, underline), tables, and embedded images.
-    Falls back gracefully to XML parsing if python-docx encounter non-standard constructs.
+    Uses LibreOffice headless when available for exact header/logo/layout fidelity,
+    falling back gracefully to ReportLab + XML parsing.
     """
     if not os.path.exists(docx_path):
         return False
+    if _convert_docx_via_libreoffice(docx_path, output_pdf_path):
+        return True
     try:
         from reportlab.lib.pagesizes import A4
         from reportlab.platypus import (
@@ -557,6 +675,8 @@ def convert_file_to_pdf(input_path, output_pdf_path):
         return True
     elif ext == '.docx':
         return convert_docx_to_pdf(input_path, output_pdf_path)
+    elif ext in ('.xlsx', '.xls'):
+        return convert_excel_to_pdf(input_path, output_pdf_path)
     elif ext in ('.jpg', '.jpeg', '.png', '.webp'):
         return convert_image_to_pdf(input_path, output_pdf_path)
     return False
@@ -754,6 +874,28 @@ def process_document(file_path, api_key="helloworld"):
         # Pure Python fallback using zipfile + xml.etree (Zero third-party dependency)
         if not raw_text.strip():
             raw_text = parse_docx_xml_fallback(file_path)
+
+        if not raw_text.strip():
+            raw_text = os.path.basename(file_path).replace("_", " ").replace("-", " ")
+
+    # Branch 1b: Excel Spreadsheet (.xlsx, .xls)
+    elif ext in ('.xlsx', '.xls'):
+        try:
+            import openpyxl
+            wb = openpyxl.load_workbook(file_path, data_only=True, read_only=True)
+            sheet_lines = []
+            for sheet in wb.worksheets:
+                for row in sheet.iter_rows(values_only=True):
+                    vals = [str(v).strip() for v in row if v is not None and str(v).strip()]
+                    if vals:
+                        sheet_lines.append(" | ".join(vals))
+            wb.close()
+            raw_text = "\n".join(sheet_lines)
+        except Exception:
+            raw_text = ""
+
+        if not raw_text.strip() and ext == '.xlsx':
+            raw_text = parse_xlsx_xml_fallback(file_path)
 
         if not raw_text.strip():
             raw_text = os.path.basename(file_path).replace("_", " ").replace("-", " ")

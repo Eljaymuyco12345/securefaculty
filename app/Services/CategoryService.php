@@ -59,6 +59,20 @@ class CategoryService {
             'icon' => 'fa-solid fa-award',
             'badge_bg' => 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800'
         ],
+        'Grade Sheets' => [
+            'key' => 'Grade Sheets',
+            'label' => 'Grade Sheets',
+            'short_label' => 'Grade Sheets',
+            'icon' => 'fa-solid fa-table-list',
+            'badge_bg' => 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800'
+        ],
+        'Syllabus' => [
+            'key' => 'Syllabus',
+            'label' => 'Syllabus',
+            'short_label' => 'Syllabus',
+            'icon' => 'fa-solid fa-file-lines',
+            'badge_bg' => 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800'
+        ],
         'Other' => [
             'key' => 'Other',
             'label' => 'Other Academic Documents',
@@ -121,7 +135,17 @@ class CategoryService {
             'milestone' => 'Academic Milestone',
             'milestones' => 'Academic Milestone',
             'appointment' => 'Academic Milestone',
-            'academic milestone / appointment' => 'Academic Milestone'
+            'academic milestone / appointment' => 'Academic Milestone',
+
+            'grade sheet' => 'Grade Sheets',
+            'grade sheets' => 'Grade Sheets',
+            'gradesheet' => 'Grade Sheets',
+            'gradesheets' => 'Grade Sheets',
+            'grading sheet' => 'Grade Sheets',
+
+            'syllabus' => 'Syllabus',
+            'syllabi' => 'Syllabus',
+            'course syllabus' => 'Syllabus'
         ];
 
         return $aliasMap[$c] ?? $category;
