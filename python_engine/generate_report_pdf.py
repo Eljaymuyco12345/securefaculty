@@ -86,10 +86,10 @@ def generate_pdf(data_json_path, output_pdf_path):
     doc = SimpleDocTemplate(
         output_pdf_path,
         pagesize=A4,
-        leftMargin=24,
-        rightMargin=24,
-        topMargin=24,
-        bottomMargin=36
+        leftMargin=54,
+        rightMargin=54,
+        topMargin=36,
+        bottomMargin=40
     )
 
     styles = getSampleStyleSheet()
@@ -113,24 +113,40 @@ def generate_pdf(data_json_path, output_pdf_path):
 
     story = []
 
-    # 1. Official Letterhead
-    logo_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'public', 'assets', 'images', 'isufst_logo.png'))
-    if os.path.exists(logo_path):
-        from reportlab.platypus import Image as RLImage
-        logo_img = RLImage(logo_path, width=58, height=40)
-        logo_img.hAlign = 'CENTER'
-        story.append(logo_img)
-        story.append(Spacer(1, 2))
+    # 1. Official Letterhead (3-column horizontal layout matching template.docx)
+    from reportlab.platypus import Image as RLImage
+    img_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'public', 'assets', 'images'))
+    left_logo_path = os.path.join(img_dir, 'template_image1.jpeg')
+    right_logo_path = os.path.join(img_dir, 'template_image2.png')
 
-    story.append(Paragraph("REPUBLIC OF THE PHILIPPINES", title_sub))
-    story.append(Spacer(1, 1.5))
-    story.append(Paragraph("ILOILO STATE UNIVERSITY OF FISHERIES SCIENCE AND TECHNOLOGY", title_main))
-    story.append(Paragraph("COLLEGE OF INFORMATICS AND COMPUTING INNOVATIONS", title_dept))
-    story.append(Paragraph("Main Campus – Poblacion Site, Barotac Nuevo, Iloilo  |  cici@isufst.edu.ph", title_addr))
+    left_cell = RLImage(left_logo_path, width=100, height=70, kind='proportional') if os.path.exists(left_logo_path) else ''
+    right_cell = RLImage(right_logo_path, width=280, height=280, kind='proportional') if os.path.exists(right_logo_path) else ''
+
+    hdr_rep = ParagraphStyle('HdrRep', parent=styles['Normal'], fontName='Helvetica', fontSize=10, leading=12, alignment=TA_CENTER, textColor=colors.HexColor("#1e293b"))
+    hdr_uni = ParagraphStyle('HdrUni', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=10.5, leading=12.5, alignment=TA_CENTER, textColor=colors.HexColor("#0070C0"))
+    hdr_col = ParagraphStyle('HdrCol', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.5, leading=10.5, alignment=TA_CENTER, textColor=colors.HexColor("#0f172a"))
+    hdr_addr = ParagraphStyle('HdrAddr', parent=styles['Normal'], fontName='Helvetica', fontSize=8, leading=10, alignment=TA_CENTER, textColor=colors.HexColor("#475569"))
+    center_block = [
+        Paragraph("Republic of the Philippines", hdr_rep),
+        Paragraph("ILOILO STATE UNIVERSITY OF FISHERIES SCIENCE AND TECHNOLOGY", hdr_uni),
+        Paragraph("COLLEGE OF INFORMATION AND COMMUNICATIONS TECHNOLOGY", hdr_col),
+        Paragraph("Main Campus-Poblacion Site, Barotac Nuevo, Iloilo|email: cict@isufst.edu.ph", hdr_addr),
+    ]
+
+    header_tbl = Table([[left_cell, center_block, right_cell]], colWidths=[80, 327.27, 80])
+    header_tbl.setStyle(TableStyle([
+        ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('LEFTPADDING', (0, 0), (-1, -1), 2),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 2),
+        ('TOPPADDING', (0, 0), (-1, -1), 0),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 2),
+    ]))
+    story.append(header_tbl)
     story.append(Spacer(1, 5))
 
-    # Divider bar (547.27 pt)
-    divider = Table([['']], colWidths=[547.27], rowHeights=[1.5])
+    # Divider bar (487.27 pt)
+    divider = Table([['']], colWidths=[487.27], rowHeights=[1.5])
     divider.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,-1), colors.HexColor("#0d2342")),
         ('TOPPADDING', (0,0), (-1,-1), 0),
@@ -155,7 +171,7 @@ def generate_pdf(data_json_path, output_pdf_path):
             Paragraph(f"<b>Audited By:</b> {auditor}<br/><b>Generated:</b> {generated_at}<br/><b>Total Records:</b> {total_count}", ledger_meta_r)
         ]
     ]
-    meta_table = Table(header_data, colWidths=[310, 237.27])
+    meta_table = Table(header_data, colWidths=[270, 217.27])
     meta_table.setStyle(TableStyle([
         ('VALIGN', (0,0), (-1,-1), 'TOP'),
         ('TOPPADDING', (0,0), (-1,-1), 0),
@@ -166,8 +182,8 @@ def generate_pdf(data_json_path, output_pdf_path):
     story.append(meta_table)
     story.append(Spacer(1, 4))
 
-    # 3. Main Data Table (Portrait Width = 547.27 pt)
-    col_widths = [16, 102, 86, 40, 40, 56, 48, 36, 42, 48, 33.27]
+    # 3. Main Data Table (Portrait Width = 487.27 pt)
+    col_widths = [16, 98, 82, 38, 38, 54, 46, 33, 38, 44.27]
 
     table_data = [[
         Paragraph("<b>#</b>", th_style),
@@ -180,11 +196,10 @@ def generate_pdf(data_json_path, output_pdf_path):
         Paragraph("<b>SCOPE</b>", th_style),
         Paragraph("<b>INDEXING</b>", th_style),
         Paragraph("<b>VENUE / PLACE</b>", th_style),
-        Paragraph("<b>STATUS</b>", th_style),
     ]]
 
     if not records:
-        empty_row = [Paragraph("<i>No records match the selected scope.</i>", td_center)] + [''] * 10
+        empty_row = [Paragraph("<i>No records match the selected scope.</i>", td_center)] + [''] * 9
         table_data.append(empty_row)
     else:
         for idx, r in enumerate(records, start=1):
@@ -192,7 +207,7 @@ def generate_pdf(data_json_path, output_pdf_path):
                 continue
             title = html.escape(str(r.get('title', 'Untitled')))
             ftype = html.escape(str(r.get('file_type', 'PDF')).upper())
-            title_p = Paragraph(f"<b>{title}</b><br/><font size=5.5 color='#64748b'>FORMAT: {ftype}</font>", td_style)
+            title_p = Paragraph(f"<b>{title}</b>", td_style)
 
             holder = html.escape(str(r.get('faculty_name', 'Faculty Member')))
             rank = html.escape(str(r.get('academic_rank', 'CICI Faculty')))
@@ -247,8 +262,6 @@ def generate_pdf(data_json_path, output_pdf_path):
             venue_markup = html.escape(venue_raw) if venue_raw else "<font color='#94a3b8'>N/A</font>"
             venue_p = Paragraph(venue_markup, td_center)
 
-            crypto_p = Paragraph("AES-256<br/><font size=5 color='#047857'>VERIFIED</font>", td_crypto)
-
             table_data.append([
                 Paragraph(str(idx), td_center),
                 title_p,
@@ -259,8 +272,7 @@ def generate_pdf(data_json_path, output_pdf_path):
                 cat_p,
                 scope_p,
                 indexing_p,
-                venue_p,
-                crypto_p
+                venue_p
             ])
 
     main_table = Table(table_data, colWidths=col_widths, repeatRows=1)
@@ -303,7 +315,7 @@ def generate_pdf(data_json_path, output_pdf_path):
             Paragraph("<b>REPUBLIC ACT NO. 10173</b><br/><font size=7 color='#64748b'>Philippine Data Privacy Act &amp; AACCUP Standard</font>", ledger_meta_r)
         ]
     ]
-    sig_table = Table(sig_data, colWidths=[273.63, 273.64])
+    sig_table = Table(sig_data, colWidths=[243.63, 243.64])
     sig_table.setStyle(TableStyle([
         ('VALIGN', (0,0), (-1,-1), 'TOP'),
         ('LEFTPADDING', (0,0), (-1,-1), 0),
