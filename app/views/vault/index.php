@@ -138,15 +138,15 @@ if (!$isDean && !empty($_SESSION['user_id'])) {
     $pendingDownloadReqs = array_values(array_filter($allReqs, fn($r) => ($r['status'] ?? '') === 'pending'));
 }
 ?>
-<?php if (!empty($pendingDownloadReqs)): ?>
-<div class="mb-4 p-4 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 space-y-2.5">
+<?php if (!$isDean): ?>
+<div id="dl-req-banner" class="<?= empty($pendingDownloadReqs) ? 'hidden ' : '' ?>mb-4 p-4 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 space-y-2.5">
     <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-amber-800 dark:text-amber-200 font-bold text-sm">
             <i class="fa-solid fa-key"></i>
-            <span>Dean Download Permission Requests (<?= count($pendingDownloadReqs) ?>)</span>
+            <span>Dean Download Permission Requests (<span id="dl-req-count"><?= count($pendingDownloadReqs) ?></span>)</span>
         </div>
     </div>
-    <div class="space-y-2">
+    <div id="dl-req-list" class="space-y-2">
         <?php foreach ($pendingDownloadReqs as $dr): ?>
         <div id="dl-req-row-<?= (int)$dr['id'] ?>" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/70 text-xs">
             <div class="min-w-0">
@@ -173,13 +173,12 @@ async function respondDownloadRequest(requestId, decision) {
     try {
         const res = await fetch('api/download_requests.php', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode($csrfToken) ?> },
-            body: JSON.stringify({ action: 'respond', request_id: requestId, decision, csrf_token: <?= json_encode($csrfToken) ?> })
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode(AuthService::getCsrfToken()) ?> },
+            body: JSON.stringify({ action: 'respond', request_id: requestId, decision, csrf_token: <?= json_encode(AuthService::getCsrfToken()) ?> })
         });
         const data = await res.json();
         if (data.status === 'success') {
-            const row = document.getElementById('dl-req-row-' + requestId);
-            if (row) row.remove();
+            pollDownloadRequests();
         } else {
             alert(data.message || 'Unable to update request.');
         }
@@ -187,6 +186,33 @@ async function respondDownloadRequest(requestId, decision) {
         alert('Network error.');
     }
 }
+
+async function pollDownloadRequests() {
+    try {
+        const res = await fetch('api/download_requests.php?action=list');
+        const data = await res.json();
+        if (data.status !== 'success') return;
+        const pending = (data.requests || []).filter(r => r.status === 'pending');
+        const banner = document.getElementById('dl-req-banner');
+        const countEl = document.getElementById('dl-req-count');
+        const listEl = document.getElementById('dl-req-list');
+        if (!banner || !countEl || !listEl) return;
+        countEl.textContent = pending.length;
+        banner.classList.toggle('hidden', pending.length === 0);
+        const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        listEl.innerHTML = pending.map(dr =>
+            `<div id="dl-req-row-${dr.id}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/70 text-xs">` +
+            `<div class="min-w-0"><span class="font-bold text-slate-900 dark:text-white">${esc(dr.dean_name || 'Dean')}</span> ` +
+            `<span class="text-slate-600 dark:text-slate-300">requested permission to download</span> ` +
+            `<span class="font-semibold text-blue-700 dark:text-blue-300">${esc(dr.certificate_title || 'Document')}</span></div>` +
+            `<div class="flex items-center gap-1.5 shrink-0">` +
+            `<button type="button" onclick="respondDownloadRequest(${dr.id}, 'approved')" class="px-3 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-colors cursor-pointer">Approve</button>` +
+            `<button type="button" onclick="respondDownloadRequest(${dr.id}, 'denied')" class="px-3 py-1 rounded-md bg-rose-600 hover:bg-rose-500 text-white font-bold transition-colors cursor-pointer">Deny</button>` +
+            `</div></div>`
+        ).join('');
+    } catch (e) {}
+}
+setInterval(pollDownloadRequests, 10000);
 </script>
 <?php endif; ?>
 <?php
@@ -1344,11 +1370,11 @@ async function respondDownloadRequest(requestId, decision) {
         try {
             const res = await fetch('api/download_requests.php', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode($csrfToken) ?> },
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode(AuthService::getCsrfToken()) ?> },
                 body: JSON.stringify({
                     action: 'request',
                     certificate_id: currentPreviewCertId,
-                    csrf_token: <?= json_encode($csrfToken) ?>
+                    csrf_token: <?= json_encode(AuthService::getCsrfToken()) ?>
                 })
             });
             const data = await res.json();
@@ -1509,11 +1535,11 @@ async function respondDownloadRequest(requestId, decision) {
         try {
             const res = await fetch('api/download_requests.php', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode($csrfToken) ?> },
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode(AuthService::getCsrfToken()) ?> },
                 body: JSON.stringify({
                     action: 'request',
                     certificate_id: currentPreviewCertId,
-                    csrf_token: <?= json_encode($csrfToken) ?>
+                    csrf_token: <?= json_encode(AuthService::getCsrfToken()) ?>
                 })
             });
             const data = await res.json();
@@ -1851,11 +1877,11 @@ async function respondDownloadRequest(requestId, decision) {
         try {
             const res = await fetch('api/download_requests.php', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode($csrfToken) ?> },
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode(AuthService::getCsrfToken()) ?> },
                 body: JSON.stringify({
                     action: 'request',
                     certificate_id: currentPreviewCertId,
-                    csrf_token: <?= json_encode($csrfToken) ?>
+                    csrf_token: <?= json_encode(AuthService::getCsrfToken()) ?>
                 })
             });
             const data = await res.json();
