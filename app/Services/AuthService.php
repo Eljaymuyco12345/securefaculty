@@ -200,6 +200,21 @@ class AuthService implements AuthServiceInterface {
             }
         }
 
+        // Update online presence (throttled to once every 30 seconds)
+        if (empty($_SESSION['last_seen_ping']) || (time() - (int)$_SESSION['last_seen_ping']) >= 30) {
+            $_SESSION['last_seen_ping'] = time();
+            try {
+                $pdo = Database::getConnection();
+                $pdo->prepare("UPDATE users SET last_seen_at = CURRENT_TIMESTAMP WHERE id = ?")->execute([$userId]);
+            } catch (Exception $e) {
+                try {
+                    $pdo = Database::getConnection();
+                    $pdo->exec("ALTER TABLE users ADD COLUMN last_seen_at DATETIME NULL");
+                    $pdo->prepare("UPDATE users SET last_seen_at = CURRENT_TIMESTAMP WHERE id = ?")->execute([$userId]);
+                } catch (Exception $ignored) {}
+            }
+        }
+
         self::$cachedCheckResult = true;
         self::$cachedUserId = $userId;
         return true;

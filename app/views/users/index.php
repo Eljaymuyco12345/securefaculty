@@ -159,6 +159,11 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                             <span class="md:hidden font-mono text-slate-500 dark:text-slate-400">
                                                 &bull; <?= (int)($u['cert_count'] ?? $u['certificate_count'] ?? 0) ?> records
                                             </span>
+                                            <?php $isOnline = !empty($u['last_seen_at']) && strtotime($u['last_seen_at']) >= (time() - 120); ?>
+                                            <span class="inline-flex items-center gap-1 ml-1 text-[10px] font-semibold <?= $isOnline ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400' ?>">
+                                                <span class="w-1.5 h-1.5 rounded-full <?= $isOnline ? 'bg-emerald-500' : 'bg-slate-400' ?>"></span>
+                                                <?= $isOnline ? 'Online' : 'Offline' ?>
+                                            </span>
                                         </div>
                                     </div>
                                 </div>
