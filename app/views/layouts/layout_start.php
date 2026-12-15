@@ -421,73 +421,80 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                 <nav class="py-1 px-2.5 space-y-1 text-sm font-medium">
 
                     <?php if ($isDean): ?>
-                        <div class="px-2.5 pt-2 pb-0.5 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">
-                            Dean Administration
+                        <div class="px-2.5 pt-2 pb-0.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                            Administration
                         </div>
 
                         <!-- Dashboard -->
                         <a href="dashboard.php"
                            class="<?= $activeNav === 'dashboard' ? 'sidebar-active' : 'sidebar-hover' ?> flex items-center gap-3 px-3 py-2 rounded-lg text-slate-200 transition-all font-semibold text-sm">
                             <i class="fa-solid fa-chart-pie w-5 text-center text-sm"></i>
-                            <span>Dean's Dashboard</span>
+                            <span>Dashboard</span>
                         </a>
 
                         <!-- User Management -->
                         <a href="users.php"
                            class="<?= $activeNav === 'users' ? 'sidebar-active' : 'sidebar-hover' ?> flex items-center gap-3 px-3 py-2 rounded-lg text-slate-200 transition-all font-semibold text-sm">
                             <i class="fa-solid fa-users-gear w-5 text-center text-sm"></i>
-                            <span>User Management</span>
+                            <span>Users</span>
                         </a>
 
                         <!-- Audit Ledger -->
                         <a href="audit_logs.php"
                            class="<?= $activeNav === 'audit' ? 'sidebar-active' : 'sidebar-hover' ?> flex items-center gap-3 px-3 py-2 rounded-lg text-slate-200 transition-all font-semibold text-sm">
                             <i class="fa-solid fa-clipboard-check w-5 text-center text-sm"></i>
-                            <span>Compliance Audit</span>
+                            <span>Audit Logs</span>
                         </a>
                     <?php endif; ?>
 
-                    <div class="px-2.5 pt-2 pb-0.5 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">
-                        Document Repository
+                    <div class="px-2.5 pt-2 pb-0.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                        Repository
                     </div>
 
                     <!-- Personal Digital Vault -->
                     <a href="vault.php"
                        class="<?= $activeNav === 'certificates' ? 'sidebar-active' : 'sidebar-hover' ?> flex items-center gap-3 px-3 py-2 rounded-lg text-slate-200 transition-all font-semibold text-sm">
                         <i class="fa-solid fa-certificate w-5 text-center text-sm"></i>
-                        <span><?= $isDean ? 'Department Vault' : 'Personal Vault' ?></span>
+                        <span><?= $isDean ? 'Department Vault' : 'My Vault' ?></span>
                     </a>
 
                     <!-- Upload & Scan -->
                     <a href="upload.php"
                        class="<?= $activeNav === 'pipeline' ? 'sidebar-active' : 'sidebar-hover' ?> flex items-center gap-3 px-3 py-2 rounded-lg text-slate-200 transition-all font-semibold text-sm">
                         <i class="fa-solid fa-cloud-arrow-up w-5 text-center text-sm"></i>
-                        <span>Upload &amp; Scan</span>
+                        <span>Upload</span>
                     </a>
 
                     <!-- Records / Accreditation -->
                     <a href="export.php"
                        class="<?= $activeNav === 'records' ? 'sidebar-active' : 'sidebar-hover' ?> flex items-center gap-3 px-3 py-2 rounded-lg text-slate-200 transition-all font-semibold text-sm">
                         <i class="fa-solid fa-folder-open w-5 text-center text-sm"></i>
-                        <span>Accreditation Records</span>
+                        <span>Accreditation</span>
                     </a>
 
-                    <div class="px-2.5 pt-2 pb-0.5 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">
-                        System Configuration
+                    <div class="px-2.5 pt-2 pb-0.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                        System
                     </div>
+
+                    <!-- My Personal History -->
+                    <a href="javascript:void(0)" onclick="openMyPersonalHistory()"
+                       class="sidebar-hover flex items-center gap-3 px-3 py-2 rounded-lg text-slate-200 transition-all font-semibold text-sm">
+                        <i class="fa-solid fa-clock-rotate-left w-5 text-center text-sm text-sky-300"></i>
+                        <span>My History</span>
+                    </a>
 
                     <!-- Settings -->
                     <a href="javascript:void(0)" onclick="openSettingsModal()"
                        class="<?= $activeNav === 'settings' ? 'sidebar-active' : 'sidebar-hover' ?> flex items-center gap-3 px-3 py-2 rounded-lg text-slate-200 transition-all font-semibold text-sm">
                         <i class="fa-solid fa-gear w-5 text-center text-sm"></i>
-                        <span>System Settings</span>
+                        <span>Settings</span>
                     </a>
 
                     <!-- System Guide (How-To Tutorial) -->
                     <a href="javascript:void(0)" onclick="openSystemTutorial()"
                        class="sidebar-hover flex items-center gap-3 px-3 py-2 rounded-lg text-slate-200 transition-all font-semibold text-sm">
                         <i class="fa-solid fa-graduation-cap w-5 text-center text-sm text-amber-300"></i>
-                        <span>System Guide</span>
+                        <span>Guide</span>
                     </a>
                 </nav>
             </div>
@@ -505,6 +512,7 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                         <i class="fa-solid fa-bars"></i>
                     </button>
 
+                    <?php if (($activeNav ?? '') !== 'pipeline'): ?>
                     <!-- Global Functional Search Bar -->
                     <form method="GET" action="<?= htmlspecialchars($searchAction) ?>" class="relative flex-1 min-w-0 max-w-[210px] sm:max-w-xs md:w-80">
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -519,6 +527,7 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                             </a>
                         <?php endif; ?>
                     </form>
+                    <?php endif; ?>
                 </div>
 
                 <!-- Right Header Actions matching Figure 4.3 -->

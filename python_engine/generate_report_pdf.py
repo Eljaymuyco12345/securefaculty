@@ -118,7 +118,7 @@ def generate_pdf(data_json_path, output_pdf_path):
     center_block = [
         Paragraph("Republic of the Philippines", hdr_rep),
         Paragraph("ILOILO STATE UNIVERSITY OF FISHERIES SCIENCE AND TECHNOLOGY", hdr_uni),
-        Paragraph("COLLEGE OF INFORMATION AND COMMUNICATIONS TECHNOLOGY", hdr_col),
+        Paragraph("COLLEGE OF INFORMATICS AND COMPUTING INNOVATIONS", hdr_col),
         Paragraph("Main Campus-Poblacion Site, Barotac Nuevo, Iloilo|email: cict@isufst.edu.ph", hdr_addr),
     ]
 

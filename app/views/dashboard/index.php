@@ -63,11 +63,11 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     <div class="bg-gradient-to-r from-[#0d2342] to-[#1e447b] dark:from-[#09152a] dark:to-[#132c54] text-white rounded-xl p-4 sm:p-5 shadow-sm border border-transparent dark:border-slate-800">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
             <div class="min-w-0">
-                <h3 class="text-sm sm:text-base font-extrabold tracking-tight break-words">ISUFST CICI Institutional Repository Telemetry</h3>
+                <h3 class="text-sm sm:text-base font-extrabold tracking-tight break-words">Repository Overview</h3>
                 <p class="text-xs text-blue-200 mt-0.5 break-words">Accreditation Readiness Overview & Storage Allocation</p>
             </div>
             <span class="inline-flex items-center gap-2 text-xs bg-white/10 text-blue-200 px-3 py-1 rounded-full font-mono border border-white/10 flex-shrink-0">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 "></span>
                 <span class="font-semibold">Live Repository Status</span>
             </span>
         </div>
@@ -85,7 +85,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             <div class="stagger-item bg-white/10 rounded-xl p-3 min-w-0 break-words" style="--stagger-i: 2">
                 <span class="text-blue-200 text-[11px] uppercase font-bold tracking-wider block">Encrypted Storage</span>
                 <strong class="text-lg sm:text-xl font-black tabular-nums block mt-0.5"><?= $metrics['vault_size_mb'] ?> MB</strong>
-                <span class="text-xs text-blue-300 mt-1 block font-medium">Volatile RAM Decryption</span>
+                <span class="text-xs text-blue-300 mt-1 block font-medium">AES-256 Encrypted</span>
             </div>
             <div class="stagger-item bg-white/10 rounded-xl p-3 min-w-0 break-words" style="--stagger-i: 3">
                 <span class="text-blue-200 text-[11px] uppercase font-bold tracking-wider block">OCR Cloud Quota</span>
@@ -105,12 +105,12 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         <!-- Sub-header matching Figure 4.3 -->
         <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex flex-wrap items-center gap-2 min-w-0">
-                <span>REAL-TIME SYSTEM QUOTA MONITOR</span>
+                <span>Activity &amp; Quota Monitor</span>
                 <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 uppercase">Live Sync</span>
             </h2>
             <span class="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
-                <span>Data Sovereignty: Original Records Remain On-Premise</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500  flex-shrink-0"></span>
+                <span>Recent system activity and audit trail</span>
             </span>
         </div>
 
@@ -244,7 +244,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
             <div class="flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span>Data Sovereignty: Original Records Remain On-Premise</span>
+                <span>Recent system activity and audit trail</span>
             </div>
         </div>
 

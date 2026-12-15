@@ -273,9 +273,10 @@
                                 <span>Dean / Administrator</span>
                             </div>
                             <ul class="text-xs space-y-1 text-slate-600 dark:text-slate-400 list-disc list-inside">
-                                <li>Access to centralized <strong>Dean's Dashboard</strong> &amp; Quota Monitor</li>
-                                <li>Manages all department faculty accounts in <strong>User Management</strong></li>
-                                <li>Oversees the complete <strong>Compliance Audit Ledger</strong></li>
+                                <li>Access to centralized <strong>Dashboard</strong> &amp; Quota Monitor</li>
+                                <li>Manages faculty accounts &amp; <strong>Personal History</strong> in <strong>Users</strong></li>
+                                <li>Oversees the complete <strong>Audit Logs</strong></li>
+                                <li>Requests faculty approval before downloading their files</li>
                                 <li>Triggers <strong>Cloud Backup</strong> snapshots</li>
                             </ul>
                         </div>
@@ -425,7 +426,17 @@
                         </div>
                     </div>
 
-                    <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 space-y-1.5">
+                        <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 space-y-1.5">
+                            <strong class="text-emerald-900 dark:text-emerald-200 text-xs font-bold block flex items-center gap-1.5">
+                                <i class="fa-solid fa-key text-emerald-600 dark:text-emerald-400"></i>
+                                <span>Dean Download Permission &amp; My History</span>
+                            </strong>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">
+                                Faculty members can approve or deny Dean download requests directly in <strong>My Vault</strong>, and view their own uploaded records and activity timeline in <strong>My History</strong>. Uploads support PDF, Word (<code>.docx</code>), Excel (<code>.xlsx</code>/<code>.xls</code>), and images across all categories including <strong>Grade Sheets</strong>, <strong>Syllabus</strong>, <strong>Educational Attainment</strong>, and <strong>Eligibility</strong>.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 space-y-1.5">
                         <strong class="text-emerald-900 dark:text-emerald-200 text-xs font-bold block flex items-center gap-1.5">
                             <i class="fa-solid fa-database text-emerald-600 dark:text-emerald-400"></i>
                             <span>Cloud Backup</span>
@@ -1614,5 +1625,66 @@
     </script>
     <?php endif; ?>
 
+    <dialog id="myHistoryModal" class="m-auto w-[calc(100%-1.5rem)] max-w-3xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111c36] text-slate-900 dark:text-slate-100 shadow-2xl p-0 backdrop:bg-slate-950/70">
+        <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div>
+                <h3 class="text-base font-bold">My Personal History</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400" id="myHistSub">Loading your records &amp; activity...</p>
+            </div>
+            <button type="button" onclick="document.getElementById('myHistoryModal').close()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="myHistBody" class="p-4 sm:p-5 max-h-[70vh] overflow-y-auto space-y-4 text-xs"></div>
+    </dialog>
+    <script>
+    async function openMyPersonalHistory() {
+        const dlg = document.getElementById('myHistoryModal');
+        const sub = document.getElementById('myHistSub');
+        const body = document.getElementById('myHistBody');
+        if (!dlg || !body) return;
+        sub.textContent = 'Loading your records and activity...';
+        body.innerHTML = '<div class="py-8 text-center text-slate-400">Loading...</div>';
+        dlg.showModal();
+        try {
+            const res = await fetch('api/faculty_history.php');
+            const data = await res.json();
+            if (data.status !== 'success') {
+                body.innerHTML = '<div class="p-4 text-rose-500">' + (data.message || 'Failed to load history.') + '</div>';
+                return;
+            }
+            const u = data.user || {};
+            sub.textContent = (u.full_name || '') + ' • ' + (u.academic_rank || u.role || 'Faculty') + ' • ' + (u.department || 'CICT');
+            const certs = data.certificates || [];
+            const acts = data.activities || [];
+            const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+            let html = '<div><h4 class="font-bold text-slate-800 dark:text-slate-200 mb-2">My Uploaded Records (' + certs.length + ')</h4>';
+            if (!certs.length) {
+                html += '<p class="text-slate-400 italic">No records uploaded yet.</p>';
+            } else {
+                html += '<div class="space-y-1.5">' + certs.map(c =>
+                    '<div class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between gap-2">' +
+                    '<div class="min-w-0"><div class="font-semibold truncate">' + esc(c.title) + '</div><div class="text-[11px] text-slate-500">' + esc(c.category) + ' • ' + esc(c.issuer) + '</div></div>' +
+                    '<div class="text-[11px] text-slate-500 shrink-0">' + esc(c.date_issued || c.created_at) + '</div></div>'
+                ).join('') + '</div>';
+            }
+            html += '</div><div><h4 class="font-bold text-slate-800 dark:text-slate-200 mb-2">My Activity Timeline (' + acts.length + ')</h4>';
+            if (!acts.length) {
+                html += '<p class="text-slate-400 italic">No recorded activity yet.</p>';
+            } else {
+                html += '<div class="space-y-1.5">' + acts.map(a =>
+                    '<div class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2">' +
+                    '<div class="min-w-0"><span class="font-bold text-blue-600 dark:text-blue-400">' + esc(a.action) + '</span> <span class="text-slate-600 dark:text-slate-300">' + esc(a.details) + '</span></div>' +
+                    '<div class="text-[11px] text-slate-400 shrink-0">' + esc(a.created_at) + '</div></div>'
+                ).join('') + '</div>';
+            }
+            html += '</div>';
+            body.innerHTML = html;
+        } catch (e) {
+            body.innerHTML = '<div class="p-4 text-rose-500">Network error loading history.</div>';
+        }
+    }
+    </script>
 </body>
 </html>

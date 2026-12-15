@@ -295,6 +295,8 @@ Upload a file above to extract metadata.</div>
                         <option value="Award">Award / Recognition</option>
                         <option value="Academic Milestone">Academic Milestone / Appointment</option>
                         <option value="Grade Sheets">Grade Sheets</option>
+                        <option value="Educational Attainment">Educational Attainment</option>
+                        <option value="Eligibility">Eligibility</option>
                         <option value="Syllabus">Syllabus</option>
                         <option value="Other">Other</option>
                     </select>

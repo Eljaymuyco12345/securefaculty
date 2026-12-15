@@ -66,6 +66,20 @@ class CategoryService {
             'icon' => 'fa-solid fa-table-list',
             'badge_bg' => 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800'
         ],
+        'Educational Attainment' => [
+            'key' => 'Educational Attainment',
+            'label' => 'Educational Attainment',
+            'short_label' => 'Education',
+            'icon' => 'fa-solid fa-graduation-cap',
+            'badge_bg' => 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'
+        ],
+        'Eligibility' => [
+            'key' => 'Eligibility',
+            'label' => 'Eligibility',
+            'short_label' => 'Eligibility',
+            'icon' => 'fa-solid fa-id-card-clip',
+            'badge_bg' => 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800'
+        ],
         'Syllabus' => [
             'key' => 'Syllabus',
             'label' => 'Syllabus',
@@ -142,6 +156,14 @@ class CategoryService {
             'gradesheet' => 'Grade Sheets',
             'gradesheets' => 'Grade Sheets',
             'grading sheet' => 'Grade Sheets',
+            'educational attainment' => 'Educational Attainment',
+            'education attainment' => 'Educational Attainment',
+            'diploma' => 'Educational Attainment',
+            'transcript of records' => 'Educational Attainment',
+            'eligibility' => 'Eligibility',
+            'civil service' => 'Eligibility',
+            'csc eligibility' => 'Eligibility',
+            'prc license' => 'Eligibility',
 
             'syllabus' => 'Syllabus',
             'syllabi' => 'Syllabus',

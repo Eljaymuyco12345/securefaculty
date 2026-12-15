@@ -131,6 +131,65 @@ if (!function_exists('getFolderColorClasses')) {
 }
 
 require_once __DIR__ . '/../layouts/layout_start.php';
+
+$pendingDownloadReqs = [];
+if (!$isDean && !empty($_SESSION['user_id'])) {
+    $allReqs = DownloadRequestDAO::getForFaculty((int)$_SESSION['user_id']);
+    $pendingDownloadReqs = array_values(array_filter($allReqs, fn($r) => ($r['status'] ?? '') === 'pending'));
+}
+?>
+<?php if (!empty($pendingDownloadReqs)): ?>
+<div class="mb-4 p-4 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 space-y-2.5">
+    <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-amber-800 dark:text-amber-200 font-bold text-sm">
+            <i class="fa-solid fa-key"></i>
+            <span>Dean Download Permission Requests (<?= count($pendingDownloadReqs) ?>)</span>
+        </div>
+    </div>
+    <div class="space-y-2">
+        <?php foreach ($pendingDownloadReqs as $dr): ?>
+        <div id="dl-req-row-<?= (int)$dr['id'] ?>" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/70 text-xs">
+            <div class="min-w-0">
+                <span class="font-bold text-slate-900 dark:text-white"><?= htmlspecialchars($dr['dean_name'] ?? 'Dean') ?></span>
+                <span class="text-slate-600 dark:text-slate-300">requested permission to download</span>
+                <span class="font-semibold text-blue-700 dark:text-blue-300"><?= htmlspecialchars($dr['certificate_title'] ?? 'Document') ?></span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="respondDownloadRequest(<?= (int)$dr['id'] ?>, 'approved')"
+                        class="px-3 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-colors cursor-pointer">
+                    Approve
+                </button>
+                <button type="button" onclick="respondDownloadRequest(<?= (int)$dr['id'] ?>, 'denied')"
+                        class="px-3 py-1 rounded-md bg-rose-600 hover:bg-rose-500 text-white font-bold transition-colors cursor-pointer">
+                    Deny
+                </button>
+            </div>
+        </div>
+        <?php endforeach; ?>
+    </div>
+</div>
+<script>
+async function respondDownloadRequest(requestId, decision) {
+    try {
+        const res = await fetch('api/download_requests.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode($csrfToken) ?> },
+            body: JSON.stringify({ action: 'respond', request_id: requestId, decision, csrf_token: <?= json_encode($csrfToken) ?> })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+            const row = document.getElementById('dl-req-row-' + requestId);
+            if (row) row.remove();
+        } else {
+            alert(data.message || 'Unable to update request.');
+        }
+    } catch (e) {
+        alert('Network error.');
+    }
+}
+</script>
+<?php endif; ?>
+<?php
 ?>
 
 <!-- Title Banner -->
@@ -325,6 +384,8 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             'Award' => 'Award / Recognition',
             'Academic Milestone' => 'Academic Milestone / Appointment',
             'Grade Sheets' => 'Grade Sheets',
+            'Educational Attainment' => 'Educational Attainment',
+            'Eligibility' => 'Eligibility',
             'Syllabus' => 'Syllabus',
             'Other' => 'Other / Custom'
         ];
@@ -1190,6 +1251,10 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         if (spinner) spinner.style.display = 'flex';
         iframe.src = docUrl;
 
+        if (typeof checkDeanDownloadPermission === 'function') {
+            checkDeanDownloadPermission(id);
+        }
+
         if (typeof dialog.showModal === 'function') {
             dialog.showModal();
         } else {
@@ -1240,6 +1305,65 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             });
         }
     });
+    let currentPreviewCertId = 0;
+
+    async function checkDeanDownloadPermission(certId) {
+        currentPreviewCertId = certId;
+        const pdfBtn = document.getElementById('docPreviewDownload');
+        const docxBtn = document.getElementById('docPreviewDownloadDocx');
+        const reqBtn = document.getElementById('docPreviewReqBtn');
+        const pendingBadge = document.getElementById('docPreviewPendingBadge');
+        if (!reqBtn || !pendingBadge) return;
+
+        reqBtn.classList.add('hidden');
+        pendingBadge.classList.add('hidden');
+
+        try {
+            const res = await fetch('api/download_requests.php?action=status&certificate_id=' + encodeURIComponent(certId));
+            const data = await res.json();
+            if (data.status !== 'success') return;
+            if (data.permission === 'approved') {
+                if (pdfBtn) pdfBtn.classList.remove('hidden');
+            } else if (data.permission === 'pending') {
+                if (pdfBtn) pdfBtn.classList.add('hidden');
+                if (docxBtn) docxBtn.classList.add('hidden');
+                pendingBadge.classList.remove('hidden');
+            } else {
+                if (pdfBtn) pdfBtn.classList.add('hidden');
+                if (docxBtn) docxBtn.classList.add('hidden');
+                reqBtn.classList.remove('hidden');
+            }
+        } catch (e) {}
+    }
+
+    async function requestDeanDownload() {
+        if (!currentPreviewCertId) return;
+        const reqBtn = document.getElementById('docPreviewReqBtn');
+        const pendingBadge = document.getElementById('docPreviewPendingBadge');
+        if (reqBtn) reqBtn.disabled = true;
+        try {
+            const res = await fetch('api/download_requests.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode($csrfToken) ?> },
+                body: JSON.stringify({
+                    action: 'request',
+                    certificate_id: currentPreviewCertId,
+                    csrf_token: <?= json_encode($csrfToken) ?>
+                })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+                if (reqBtn) reqBtn.classList.add('hidden');
+                if (pendingBadge) pendingBadge.classList.remove('hidden');
+            } else {
+                alert(data.message || 'Unable to send request.');
+            }
+        } catch (e) {
+            alert('Network error while sending download request.');
+        } finally {
+            if (reqBtn) reqBtn.disabled = false;
+        }
+    }
 </script>
 
 <!-- Native Modern Web Document Preview Modal -->
@@ -1294,6 +1418,16 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                     <i class="fa-solid fa-download text-xs"></i>
                     <span>PDF</span>
                 </a>
+                <button type="button" id="docPreviewReqBtn" onclick="requestDeanDownload()"
+                        class="hidden px-2.5 sm:px-3.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] sm:text-xs flex items-center gap-1.5 transition-all shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-key text-xs"></i>
+                    <span>Request Download</span>
+                </button>
+                <span id="docPreviewPendingBadge"
+                      class="hidden px-2.5 sm:px-3.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300 font-bold text-[11px] sm:text-xs flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock text-xs"></i>
+                    <span>Pending Approval</span>
+                </span>
                 <button type="button" onclick="closeDocPreview()"
                         class="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-base cursor-pointer"
                         title="Close Preview (Esc)">
@@ -1334,6 +1468,65 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 const text = (card.textContent || '').toLowerCase();
                 card.style.display = (!query || text.includes(query)) ? '' : 'none';
             });
+        }
+    }
+    let currentPreviewCertId = 0;
+
+    async function checkDeanDownloadPermission(certId) {
+        currentPreviewCertId = certId;
+        const pdfBtn = document.getElementById('docPreviewDownload');
+        const docxBtn = document.getElementById('docPreviewDownloadDocx');
+        const reqBtn = document.getElementById('docPreviewReqBtn');
+        const pendingBadge = document.getElementById('docPreviewPendingBadge');
+        if (!reqBtn || !pendingBadge) return;
+
+        reqBtn.classList.add('hidden');
+        pendingBadge.classList.add('hidden');
+
+        try {
+            const res = await fetch('api/download_requests.php?action=status&certificate_id=' + encodeURIComponent(certId));
+            const data = await res.json();
+            if (data.status !== 'success') return;
+            if (data.permission === 'approved') {
+                if (pdfBtn) pdfBtn.classList.remove('hidden');
+            } else if (data.permission === 'pending') {
+                if (pdfBtn) pdfBtn.classList.add('hidden');
+                if (docxBtn) docxBtn.classList.add('hidden');
+                pendingBadge.classList.remove('hidden');
+            } else {
+                if (pdfBtn) pdfBtn.classList.add('hidden');
+                if (docxBtn) docxBtn.classList.add('hidden');
+                reqBtn.classList.remove('hidden');
+            }
+        } catch (e) {}
+    }
+
+    async function requestDeanDownload() {
+        if (!currentPreviewCertId) return;
+        const reqBtn = document.getElementById('docPreviewReqBtn');
+        const pendingBadge = document.getElementById('docPreviewPendingBadge');
+        if (reqBtn) reqBtn.disabled = true;
+        try {
+            const res = await fetch('api/download_requests.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode($csrfToken) ?> },
+                body: JSON.stringify({
+                    action: 'request',
+                    certificate_id: currentPreviewCertId,
+                    csrf_token: <?= json_encode($csrfToken) ?>
+                })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+                if (reqBtn) reqBtn.classList.add('hidden');
+                if (pendingBadge) pendingBadge.classList.remove('hidden');
+            } else {
+                alert(data.message || 'Unable to send request.');
+            }
+        } catch (e) {
+            alert('Network error while sending download request.');
+        } finally {
+            if (reqBtn) reqBtn.disabled = false;
         }
     }
 </script>
@@ -1619,6 +1812,65 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeAllRowActionMenus();
     });
+    let currentPreviewCertId = 0;
+
+    async function checkDeanDownloadPermission(certId) {
+        currentPreviewCertId = certId;
+        const pdfBtn = document.getElementById('docPreviewDownload');
+        const docxBtn = document.getElementById('docPreviewDownloadDocx');
+        const reqBtn = document.getElementById('docPreviewReqBtn');
+        const pendingBadge = document.getElementById('docPreviewPendingBadge');
+        if (!reqBtn || !pendingBadge) return;
+
+        reqBtn.classList.add('hidden');
+        pendingBadge.classList.add('hidden');
+
+        try {
+            const res = await fetch('api/download_requests.php?action=status&certificate_id=' + encodeURIComponent(certId));
+            const data = await res.json();
+            if (data.status !== 'success') return;
+            if (data.permission === 'approved') {
+                if (pdfBtn) pdfBtn.classList.remove('hidden');
+            } else if (data.permission === 'pending') {
+                if (pdfBtn) pdfBtn.classList.add('hidden');
+                if (docxBtn) docxBtn.classList.add('hidden');
+                pendingBadge.classList.remove('hidden');
+            } else {
+                if (pdfBtn) pdfBtn.classList.add('hidden');
+                if (docxBtn) docxBtn.classList.add('hidden');
+                reqBtn.classList.remove('hidden');
+            }
+        } catch (e) {}
+    }
+
+    async function requestDeanDownload() {
+        if (!currentPreviewCertId) return;
+        const reqBtn = document.getElementById('docPreviewReqBtn');
+        const pendingBadge = document.getElementById('docPreviewPendingBadge');
+        if (reqBtn) reqBtn.disabled = true;
+        try {
+            const res = await fetch('api/download_requests.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode($csrfToken) ?> },
+                body: JSON.stringify({
+                    action: 'request',
+                    certificate_id: currentPreviewCertId,
+                    csrf_token: <?= json_encode($csrfToken) ?>
+                })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+                if (reqBtn) reqBtn.classList.add('hidden');
+                if (pendingBadge) pendingBadge.classList.remove('hidden');
+            } else {
+                alert(data.message || 'Unable to send request.');
+            }
+        } catch (e) {
+            alert('Network error while sending download request.');
+        } finally {
+            if (reqBtn) reqBtn.disabled = false;
+        }
+    }
 </script>
 
 <?php require_once __DIR__ . '/../layouts/layout_end.php'; ?>
