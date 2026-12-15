@@ -206,6 +206,10 @@ def infer_category(text, title):
         return "Grade Sheets"
     elif any(kw in combined for kw in ['syllabus', 'syllabi', 'course syllabus', 'course outline']):
         return "Syllabus"
+    elif any(kw in combined for kw in ['educational attainment', 'education attainment', 'diploma', 'transcript of records', 'bachelor of', 'master of', 'doctor of']):
+        return "Educational Attainment"
+    elif any(kw in combined for kw in ['eligibility', 'civil service', 'csc eligibility', 'prc', 'board passer', 'licensure']):
+        return "Eligibility"
     elif any(kw in combined for kw in ['module', 'instructional material', 'courseware', 'learning material', 'manual', 'curriculum', 'lecture note']):
         return "Instructional Material"
     elif any(kw in combined for kw in ['research', 'journal', 'ieee', 'publication', 'paper', 'conference proceedings', 'author']):

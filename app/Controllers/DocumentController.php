@@ -31,6 +31,18 @@ class DocumentController extends BaseController {
         $isDownload = isset($_GET['download']) && $_GET['download'] == '1';
         $requestedFormat = strtolower(trim((string)($_GET['format'] ?? '')));
 
+        if ($isDownload && $isDean && (int)($cert['user_id'] ?? 0) !== (int)$currentUser['id']) {
+            if (!DownloadRequestDAO::isApproved($id, (int)$currentUser['id'])) {
+                if (!headers_sent()) {
+                    http_response_code(403);
+                    header('Content-Type: text/html; charset=UTF-8');
+                }
+                AuditLogger::log('DOWNLOAD_PERMISSION_REQUIRED', "Blocked unapproved Dean download for certificate #{$id}: '{$cert['title']}'");
+                echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Permission Required | SecureFaculty</title></head><body style="font-family:sans-serif;padding:2rem;background:#081225;color:#e2e8f0;"><div style="max-width:32rem;margin:auto;background:#111c36;padding:2rem;border-radius:0.75rem;border:1px solid #1e293b;"><h2 style="color:#f59e0b;">Faculty Permission Required</h2><p>You need approval from the faculty owner before downloading this file. Please open the record in Vault and click <strong>Request Download</strong>.</p><p><a href="vault.php" style="color:#38bdf8;">Return to Vault</a></p></div></body></html>';
+                exit;
+            }
+        }
+
         $delivery = $this->resolveDeliveryPayload($cert, $decryptedBytes, $isDownload, $requestedFormat);
         if (!$delivery['success']) {
             if (!headers_sent()) {

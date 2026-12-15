@@ -148,7 +148,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             </a>
             <a href="export.php?format=pdf<?= $category !== 'All' ? '&category=' . urlencode($category) : '' ?><?= $search ? '&search=' . urlencode($search) : '' ?><?= $dateFrom ? '&date_from=' . urlencode($dateFrom) : '' ?><?= $dateTo ? '&date_to=' . urlencode($dateTo) : '' ?><?= $issuedYear ? '&issued_year=' . urlencode($issuedYear) : '' ?><?= ($scope && $scope !== 'All') ? '&scope=' . urlencode($scope) : '' ?><?= ($indexing && $indexing !== 'All') ? '&indexing=' . urlencode($indexing) : '' ?><?= ($isDean && $targetFacultyId) ? '&faculty_id=' . $targetFacultyId : '' ?><?= !empty($rawIds) ? '&ids=' . urlencode($rawIds) : '' ?>"
                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 via-rose-500 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-extrabold text-sm flex items-center gap-2.5 shadow-lg shadow-rose-600/30 ring-2 ring-rose-400/40 hover:ring-rose-300 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
-                <i class="fa-solid fa-file-pdf text-base animate-pulse"></i>
+                <i class="fa-solid fa-file-pdf text-base "></i>
                 <span>Download PDF Report</span>
             </a>
         </div>
@@ -387,7 +387,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 ILOILO STATE UNIVERSITY OF FISHERIES SCIENCE AND TECHNOLOGY
             </h2>
             <h3 class="text-[8.5pt] leading-tight font-bold uppercase text-slate-900 dark:text-white break-words" style="font-family: Arial, sans-serif;">
-                COLLEGE OF INFORMATION AND COMMUNICATIONS TECHNOLOGY
+                COLLEGE OF INFORMATICS AND COMPUTING INNOVATIONS
             </h3>
             <p class="text-[8pt] leading-tight text-slate-600 dark:text-slate-400 break-words" style="font-family: Calibri, sans-serif;">Main Campus-Poblacion Site, Barotac Nuevo, Iloilo|email: cict@isufst.edu.ph</p>
         </div>

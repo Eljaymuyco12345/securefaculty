@@ -200,6 +200,12 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
                             <td class="py-2.5 px-2 sm:px-2.5 text-right">
                                 <div class="inline-flex flex-wrap items-center justify-end gap-1">
+                                    <button type="button" onclick="openFacultyHistoryModal(<?= (int)$u['id'] ?>, <?= htmlspecialchars(json_encode($u['full_name']), ENT_QUOTES, 'UTF-8') ?>)"
+                                            class="touch-target p-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-blue-700 dark:text-blue-400 text-xs transition-all cursor-pointer"
+                                            title="Faculty Personal History">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                    </button>
+
                                     <button type="button" onclick="openEditUserModal(<?= htmlspecialchars(json_encode($u), ENT_QUOTES, 'UTF-8') ?>)"
                                             class="touch-target p-1.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs transition-all cursor-pointer"
                                             title="Edit Profile">
@@ -726,4 +732,67 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     }
 </script>
 
+<dialog id="facultyHistoryModal" class="m-auto w-[calc(100%-1.5rem)] max-w-3xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111c36] text-slate-900 dark:text-slate-100 shadow-2xl p-0 backdrop:bg-slate-950/70">
+    <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+            <h3 class="text-base font-bold" id="fhModalTitle">Faculty Personal History</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400" id="fhModalSub">Loading profile &amp; activity...</p>
+        </div>
+        <button type="button" onclick="document.getElementById('facultyHistoryModal').close()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div id="fhModalBody" class="p-4 sm:p-5 max-h-[70vh] overflow-y-auto space-y-4 text-xs"></div>
+</dialog>
+<script>
+async function openFacultyHistoryModal(userId, fullName) {
+    const dlg = document.getElementById('facultyHistoryModal');
+    const title = document.getElementById('fhModalTitle');
+    const sub = document.getElementById('fhModalSub');
+    const body = document.getElementById('fhModalBody');
+    if (!dlg || !body) return;
+    title.textContent = fullName + ' — Personal History';
+    sub.textContent = 'Loading records and activity...';
+    body.innerHTML = '<div class="py-8 text-center text-slate-400">Loading...</div>';
+    dlg.showModal();
+    try {
+        const res = await fetch('api/faculty_history.php?user_id=' + encodeURIComponent(userId));
+        const data = await res.json();
+        if (data.status !== 'success') {
+            body.innerHTML = '<div class="p-4 text-rose-500">' + (data.message || 'Failed to load history.') + '</div>';
+            return;
+        }
+        const u = data.user || {};
+        sub.textContent = (u.academic_rank || u.role || 'Faculty') + ' • ' + (u.department || 'CICT') + (u.email ? ' • ' + u.email : '');
+        const certs = data.certificates || [];
+        const acts = data.activities || [];
+        const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+        let html = '<div><h4 class="font-bold text-slate-800 dark:text-slate-200 mb-2">Uploaded Records (' + certs.length + ')</h4>';
+        if (!certs.length) {
+            html += '<p class="text-slate-400 italic">No records uploaded yet.</p>';
+        } else {
+            html += '<div class="space-y-1.5">' + certs.map(c =>
+                '<div class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between gap-2">' +
+                '<div class="min-w-0"><div class="font-semibold truncate">' + esc(c.title) + '</div><div class="text-[11px] text-slate-500">' + esc(c.category) + ' • ' + esc(c.issuer) + '</div></div>' +
+                '<div class="text-[11px] text-slate-500 shrink-0">' + esc(c.date_issued || c.created_at) + '</div></div>'
+            ).join('') + '</div>';
+        }
+        html += '</div><div><h4 class="font-bold text-slate-800 dark:text-slate-200 mb-2">Activity Timeline (' + acts.length + ')</h4>';
+        if (!acts.length) {
+            html += '<p class="text-slate-400 italic">No recorded activity yet.</p>';
+        } else {
+            html += '<div class="space-y-1.5">' + acts.map(a =>
+                '<div class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2">' +
+                '<div class="min-w-0"><span class="font-bold text-blue-600 dark:text-blue-400">' + esc(a.action) + '</span> <span class="text-slate-600 dark:text-slate-300">' + esc(a.details) + '</span></div>' +
+                '<div class="text-[11px] text-slate-400 shrink-0">' + esc(a.created_at) + '</div></div>'
+            ).join('') + '</div>';
+        }
+        html += '</div>';
+        body.innerHTML = html;
+    } catch (e) {
+        body.innerHTML = '<div class="p-4 text-rose-500">Network error loading history.</div>';
+    }
+}
+</script>
 <?php require_once __DIR__ . '/../layouts/layout_end.php'; ?>
