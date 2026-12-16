@@ -1331,65 +1331,6 @@ setInterval(pollDownloadRequests, 10000);
             });
         }
     });
-    let currentPreviewCertId = 0;
-
-    async function checkDeanDownloadPermission(certId) {
-        currentPreviewCertId = certId;
-        const pdfBtn = document.getElementById('docPreviewDownload');
-        const docxBtn = document.getElementById('docPreviewDownloadDocx');
-        const reqBtn = document.getElementById('docPreviewReqBtn');
-        const pendingBadge = document.getElementById('docPreviewPendingBadge');
-        if (!reqBtn || !pendingBadge) return;
-
-        reqBtn.classList.add('hidden');
-        pendingBadge.classList.add('hidden');
-
-        try {
-            const res = await fetch('api/download_requests.php?action=status&certificate_id=' + encodeURIComponent(certId));
-            const data = await res.json();
-            if (data.status !== 'success') return;
-            if (data.permission === 'approved') {
-                if (pdfBtn) pdfBtn.classList.remove('hidden');
-            } else if (data.permission === 'pending') {
-                if (pdfBtn) pdfBtn.classList.add('hidden');
-                if (docxBtn) docxBtn.classList.add('hidden');
-                pendingBadge.classList.remove('hidden');
-            } else {
-                if (pdfBtn) pdfBtn.classList.add('hidden');
-                if (docxBtn) docxBtn.classList.add('hidden');
-                reqBtn.classList.remove('hidden');
-            }
-        } catch (e) {}
-    }
-
-    async function requestDeanDownload() {
-        if (!currentPreviewCertId) return;
-        const reqBtn = document.getElementById('docPreviewReqBtn');
-        const pendingBadge = document.getElementById('docPreviewPendingBadge');
-        if (reqBtn) reqBtn.disabled = true;
-        try {
-            const res = await fetch('api/download_requests.php', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode(AuthService::getCsrfToken()) ?> },
-                body: JSON.stringify({
-                    action: 'request',
-                    certificate_id: currentPreviewCertId,
-                    csrf_token: <?= json_encode(AuthService::getCsrfToken()) ?>
-                })
-            });
-            const data = await res.json();
-            if (data.status === 'success') {
-                if (reqBtn) reqBtn.classList.add('hidden');
-                if (pendingBadge) pendingBadge.classList.remove('hidden');
-            } else {
-                alert(data.message || 'Unable to send request.');
-            }
-        } catch (e) {
-            alert('Network error while sending download request.');
-        } finally {
-            if (reqBtn) reqBtn.disabled = false;
-        }
-    }
 </script>
 
 <!-- Native Modern Web Document Preview Modal -->
@@ -1494,65 +1435,6 @@ setInterval(pollDownloadRequests, 10000);
                 const text = (card.textContent || '').toLowerCase();
                 card.style.display = (!query || text.includes(query)) ? '' : 'none';
             });
-        }
-    }
-    let currentPreviewCertId = 0;
-
-    async function checkDeanDownloadPermission(certId) {
-        currentPreviewCertId = certId;
-        const pdfBtn = document.getElementById('docPreviewDownload');
-        const docxBtn = document.getElementById('docPreviewDownloadDocx');
-        const reqBtn = document.getElementById('docPreviewReqBtn');
-        const pendingBadge = document.getElementById('docPreviewPendingBadge');
-        if (!reqBtn || !pendingBadge) return;
-
-        reqBtn.classList.add('hidden');
-        pendingBadge.classList.add('hidden');
-
-        try {
-            const res = await fetch('api/download_requests.php?action=status&certificate_id=' + encodeURIComponent(certId));
-            const data = await res.json();
-            if (data.status !== 'success') return;
-            if (data.permission === 'approved') {
-                if (pdfBtn) pdfBtn.classList.remove('hidden');
-            } else if (data.permission === 'pending') {
-                if (pdfBtn) pdfBtn.classList.add('hidden');
-                if (docxBtn) docxBtn.classList.add('hidden');
-                pendingBadge.classList.remove('hidden');
-            } else {
-                if (pdfBtn) pdfBtn.classList.add('hidden');
-                if (docxBtn) docxBtn.classList.add('hidden');
-                reqBtn.classList.remove('hidden');
-            }
-        } catch (e) {}
-    }
-
-    async function requestDeanDownload() {
-        if (!currentPreviewCertId) return;
-        const reqBtn = document.getElementById('docPreviewReqBtn');
-        const pendingBadge = document.getElementById('docPreviewPendingBadge');
-        if (reqBtn) reqBtn.disabled = true;
-        try {
-            const res = await fetch('api/download_requests.php', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': <?= json_encode(AuthService::getCsrfToken()) ?> },
-                body: JSON.stringify({
-                    action: 'request',
-                    certificate_id: currentPreviewCertId,
-                    csrf_token: <?= json_encode(AuthService::getCsrfToken()) ?>
-                })
-            });
-            const data = await res.json();
-            if (data.status === 'success') {
-                if (reqBtn) reqBtn.classList.add('hidden');
-                if (pendingBadge) pendingBadge.classList.remove('hidden');
-            } else {
-                alert(data.message || 'Unable to send request.');
-            }
-        } catch (e) {
-            alert('Network error while sending download request.');
-        } finally {
-            if (reqBtn) reqBtn.disabled = false;
         }
     }
 </script>
