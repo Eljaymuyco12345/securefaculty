@@ -262,11 +262,18 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </div>
                 <div class="min-w-0">
                     <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Temporary Password: *</label>
-                    <input type="password" id="new_password" required minlength="8"
-                           pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}"
-                           title="Minimum 8 characters with uppercase, lowercase, number, and special character"
-                           placeholder="Min. 8 chars (Aa1!)"
-                           class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
+                    <div class="relative">
+                        <input type="password" id="new_password" required minlength="8"
+                               pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}"
+                               title="Minimum 8 characters with uppercase, lowercase, number, and special character"
+                               placeholder="Min. 8 chars (Aa1!)"
+                               class="w-full pl-3 pr-9 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
+                        <button type="button" onclick="const i=document.getElementById('new_password');const ic=this.querySelector('i');if(i.type==='password'){i.type='text';ic.className='fa-regular fa-eye-slash';}else{i.type='password';ic.className='fa-regular fa-eye';}"
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                                title="Show / Hide Password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
                     <p class="mt-1 text-[10px] text-slate-500 dark:text-slate-400">Must include uppercase, lowercase, number, and special character.</p>
                 </div>
             </div>
