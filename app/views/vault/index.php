@@ -458,6 +458,31 @@ setInterval(pollDownloadRequests, 10000);
 <div id="vaultFilterDisclosure" class="disclosure-panel">
     <div>
         <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm space-y-3 transition-colors">
+            <?php
+            $vaultActiveFilters = 0;
+            if (!empty($dateFrom)) $vaultActiveFilters++;
+            if (!empty($dateTo)) $vaultActiveFilters++;
+            if (!empty($issuedYear)) $vaultActiveFilters++;
+            if (!empty($scope) && $scope !== 'All') $vaultActiveFilters++;
+            if (!empty($indexing) && $indexing !== 'All') $vaultActiveFilters++;
+            if ($isDean && !empty($targetFacultyId)) $vaultActiveFilters++;
+            if (!empty($search)) $vaultActiveFilters++;
+            ?>
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+                    <i class="fa-solid fa-sliders text-blue-600 dark:text-blue-400"></i>
+                    <span>Filters</span>
+                    <?php if ($vaultActiveFilters > 0): ?>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300"><?= $vaultActiveFilters ?> active</span>
+                    <?php endif; ?>
+                </div>
+                <button type="button" id="vaultFilterToggleBtn" onclick="toggleFilterPanel('vaultFilterBody', 'vaultFilterToggleIcon', 'sf_vault_filter_collapsed', 'vaultFilterToggleLabel')"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors cursor-pointer">
+                    <span id="vaultFilterToggleLabel">Hide</span>
+                    <i id="vaultFilterToggleIcon" class="fa-solid fa-chevron-up text-[10px]"></i>
+                </button>
+            </div>
+            <div id="vaultFilterBody">
             <form method="GET" action="vault.php" class="space-y-3">
         <input type="hidden" name="view" value="<?= htmlspecialchars($viewMode) ?>">
         <?php if ($category !== 'All'): ?>
@@ -575,6 +600,7 @@ setInterval(pollDownloadRequests, 10000);
             <span class="font-mono tabular-nums text-slate-600 dark:text-slate-300">Matching Records: <strong><?= count($records) ?></strong></span>
         </div>
             </form>
+            </div>
         </div>
     </div>
 </div>
