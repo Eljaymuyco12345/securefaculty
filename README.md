@@ -36,8 +36,13 @@ Follow this step-by-step checklist to set up and run the system on any new Windo
    * Download and install from [libreoffice.org](https://www.libreoffice.org/download/download-libreoffice/) using default settings (`C:\Program Files\LibreOffice\program\soffice.exe`).
    * Free and open-source; no extra configuration required.
 5. **Tesseract OCR** *(for 100% on-premise offline OCR on images & scanned PDFs)*:
-   * Install via `winget install UB-Mannheim.TesseractOCR` (default path: `C:\Program Files\Tesseract-OCR\tesseract.exe`).
-   * Install Python bindings: `pip install pytesseract pymupdf`.
+   * **Option A (Quick CLI via winget)**:
+     * Run `winget install UB-Mannheim.TesseractOCR`
+   * **Option B (Manual Download without winget)**:
+     * Download the 64-bit Windows installer from [github.com/UB-Mannheim/tesseract/wiki](https://github.com/UB-Mannheim/tesseract/wiki) (e.g., `tesseract-ocr-w64-setup-5.x.x.exe`).
+     * Run the installer using the default destination folder (`C:\Program Files\Tesseract-OCR\`).
+   * **Required Python Packages (for both options)**:
+     * Run `pip install pytesseract pymupdf` in your terminal.
 
 #### Optional (Recommended): Store `SECUREFACULTY_MASTER_KEY` in Windows System Environment Variables
 Instead of keeping the encryption key in plain text inside `.env`:
