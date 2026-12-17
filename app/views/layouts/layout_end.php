@@ -1826,5 +1826,33 @@
         }
     }
     </script>
+    <script>
+    function applyFilterPanelState(bodyId, iconId, labelId, collapsed) {
+        const body = document.getElementById(bodyId);
+        const icon = document.getElementById(iconId);
+        const label = document.getElementById(labelId);
+        if (!body) return;
+        body.classList.toggle('hidden', collapsed);
+        if (icon) icon.className = collapsed ? 'fa-solid fa-chevron-down text-[10px]' : 'fa-solid fa-chevron-up text-[10px]';
+        if (label) label.textContent = collapsed ? 'Show' : 'Hide';
+    }
+    function toggleFilterPanel(bodyId, iconId, storageKey, labelId) {
+        const body = document.getElementById(bodyId);
+        if (!body) return;
+        const nextCollapsed = !body.classList.contains('hidden');
+        applyFilterPanelState(bodyId, iconId, labelId, nextCollapsed);
+        try { localStorage.setItem(storageKey, nextCollapsed ? '1' : '0'); } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        try {
+            if (localStorage.getItem('sf_vault_filter_collapsed') === '1') {
+                applyFilterPanelState('vaultFilterBody', 'vaultFilterToggleIcon', 'vaultFilterToggleLabel', true);
+            }
+            if (localStorage.getItem('sf_export_filter_collapsed') === '1') {
+                applyFilterPanelState('exportFilterBody', 'exportFilterToggleIcon', 'exportFilterToggleLabel', true);
+            }
+        } catch (e) {}
+    });
+    </script>
 </body>
 </html>

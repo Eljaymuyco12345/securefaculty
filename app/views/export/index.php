@@ -156,6 +156,31 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
     <!-- Interactive Date & Category Filter Bar (Client Requirement: Filter Date From & To e.g. Nov-Dec) -->
     <div class="bg-white dark:bg-[#111c36] p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 transition-colors print:hidden">
+        <?php
+        $exportActiveFilters = 0;
+        if (!empty($dateFrom)) $exportActiveFilters++;
+        if (!empty($dateTo)) $exportActiveFilters++;
+        if (!empty($issuedYear)) $exportActiveFilters++;
+        if (!empty($scope) && $scope !== 'All') $exportActiveFilters++;
+        if (!empty($indexing) && $indexing !== 'All') $exportActiveFilters++;
+        if ($isDean && !empty($targetFacultyId)) $exportActiveFilters++;
+        if (!empty($search)) $exportActiveFilters++;
+        ?>
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+                <i class="fa-solid fa-sliders text-blue-600 dark:text-blue-400"></i>
+                <span>Filters</span>
+                <?php if ($exportActiveFilters > 0): ?>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300"><?= $exportActiveFilters ?> active</span>
+                <?php endif; ?>
+            </div>
+            <button type="button" id="exportFilterToggleBtn" onclick="toggleFilterPanel('exportFilterBody', 'exportFilterToggleIcon', 'sf_export_filter_collapsed', 'exportFilterToggleLabel')"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors cursor-pointer">
+                <span id="exportFilterToggleLabel">Hide</span>
+                <i id="exportFilterToggleIcon" class="fa-solid fa-chevron-up text-[10px]"></i>
+            </button>
+        </div>
+        <div id="exportFilterBody">
         <form method="GET" action="export.php" id="exportFilterForm" class="space-y-3">
             <?php if (!empty($rawIds)): ?>
                 <input type="hidden" name="ids" value="<?= htmlspecialchars($rawIds) ?>">
@@ -322,6 +347,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 </div>
             </div>
         </form>
+        </div>
     </div>
 
     <!-- Active Scope Summary Pill Bar -->
