@@ -31,7 +31,7 @@ if ($method === 'GET') {
             echo json_encode(['status' => 'error', 'message' => 'Certificate not found.']);
             exit;
         }
-        $isOwner = ((int)($cert['user_id'] ?? 0) === $userId);
+        $isOwner = ((int)($cert['faculty_id'] ?? $cert['user_id'] ?? 0) === $userId);
         if (!$isDean || $isOwner) {
             echo json_encode(['status' => 'success', 'permission' => 'approved', 'is_owner' => $isOwner]);
             exit;
@@ -65,7 +65,7 @@ if ($method === 'GET') {
 if ($method === 'POST') {
     $input = json_decode(file_get_contents('php://input'), true) ?: $_POST;
     $csrf = $input['csrf_token'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
-    if (!Security::verifyCsrfToken($csrf)) {
+    if (!AuthService::verifyCsrfToken($csrf)) {
         http_response_code(403);
         echo json_encode(['status' => 'error', 'message' => 'Invalid CSRF token.']);
         exit;
@@ -86,7 +86,7 @@ if ($method === 'POST') {
             echo json_encode(['status' => 'error', 'message' => 'Certificate not found.']);
             exit;
         }
-        $facultyId = (int)($cert['user_id'] ?? 0);
+        $facultyId = (int)($cert['faculty_id'] ?? $cert['user_id'] ?? 0);
         if ($facultyId === $userId) {
             echo json_encode(['status' => 'success', 'permission' => 'approved', 'message' => 'You own this record.']);
             exit;

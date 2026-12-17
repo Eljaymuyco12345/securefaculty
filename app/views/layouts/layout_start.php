@@ -39,6 +39,10 @@ $searchAction = basename($_SERVER['PHP_SELF']);
         html.dark .flatpickr-day.selected { background: #2563eb; border-color: #2563eb; color: #fff; }
         html.dark .flatpickr-day.today { border-color: #60a5fa; }
         html.dark .flatpickr-day.prevMonthDay, html.dark .flatpickr-day.nextMonthDay { color: #475569; }
+        input[type="password"]::-ms-reveal,
+        input[type="password"]::-ms-clear {
+            display: none;
+        }
     </style>
     <!-- Inline synchronous theme & zoom initializer to eliminate FOUC -->
     <script>
@@ -361,6 +365,10 @@ $searchAction = basename($_SERVER['PHP_SELF']);
         html.dark select option {
             background-color: #0f172a !important;
             color: #f1f5f9 !important;
+        }
+        input[type="password"]::-ms-reveal,
+        input[type="password"]::-ms-clear {
+            display: none;
         }
     </style>
 </head>

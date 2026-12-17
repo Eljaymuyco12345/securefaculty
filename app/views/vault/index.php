@@ -178,6 +178,14 @@ async function respondDownloadRequest(requestId, decision) {
         });
         const data = await res.json();
         if (data.status === 'success') {
+            const row = document.getElementById('dl-req-row-' + requestId);
+            if (row) row.remove();
+            const listEl = document.getElementById('dl-req-list');
+            const countEl = document.getElementById('dl-req-count');
+            const banner = document.getElementById('dl-req-banner');
+            const remaining = listEl ? listEl.children.length : 0;
+            if (countEl) countEl.textContent = remaining;
+            if (banner && remaining === 0) banner.classList.add('hidden');
             pollDownloadRequests();
         } else {
             alert(data.message || 'Unable to update request.');
@@ -1721,6 +1729,14 @@ setInterval(pollDownloadRequests, 10000);
         if (e.key === 'Escape') closeAllRowActionMenus();
     });
     let currentPreviewCertId = 0;
+    let deanPermPollTimer = null;
+
+    function stopDeanPermPoll() {
+        if (deanPermPollTimer) {
+            clearInterval(deanPermPollTimer);
+            deanPermPollTimer = null;
+        }
+    }
 
     async function checkDeanDownloadPermission(certId) {
         currentPreviewCertId = certId;
@@ -1728,6 +1744,7 @@ setInterval(pollDownloadRequests, 10000);
         const docxBtn = document.getElementById('docPreviewDownloadDocx');
         const reqBtn = document.getElementById('docPreviewReqBtn');
         const pendingBadge = document.getElementById('docPreviewPendingBadge');
+        const dialog = document.getElementById('docPreviewModal');
         if (!reqBtn || !pendingBadge) return;
 
         reqBtn.classList.add('hidden');
@@ -1738,14 +1755,31 @@ setInterval(pollDownloadRequests, 10000);
             const data = await res.json();
             if (data.status !== 'success') return;
             if (data.permission === 'approved') {
+                stopDeanPermPoll();
                 if (pdfBtn) pdfBtn.classList.remove('hidden');
+                if (docxBtn && docxBtn.getAttribute('data-is-office') === '1') {
+                    docxBtn.classList.remove('hidden');
+                }
             } else if (data.permission === 'pending') {
                 if (pdfBtn) pdfBtn.classList.add('hidden');
-                if (docxBtn) docxBtn.classList.add('hidden');
+                if (docxBtn) {
+                    if (!docxBtn.classList.contains('hidden')) docxBtn.setAttribute('data-is-office', '1');
+                    docxBtn.classList.add('hidden');
+                }
                 pendingBadge.classList.remove('hidden');
+                if (!deanPermPollTimer && dialog && dialog.open) {
+                    deanPermPollTimer = setInterval(() => {
+                        if (!dialog.open) { stopDeanPermPoll(); return; }
+                        checkDeanDownloadPermission(currentPreviewCertId);
+                    }, 3000);
+                }
             } else {
+                stopDeanPermPoll();
                 if (pdfBtn) pdfBtn.classList.add('hidden');
-                if (docxBtn) docxBtn.classList.add('hidden');
+                if (docxBtn) {
+                    if (!docxBtn.classList.contains('hidden')) docxBtn.setAttribute('data-is-office', '1');
+                    docxBtn.classList.add('hidden');
+                }
                 reqBtn.classList.remove('hidden');
             }
         } catch (e) {}
@@ -1770,6 +1804,7 @@ setInterval(pollDownloadRequests, 10000);
             if (data.status === 'success') {
                 if (reqBtn) reqBtn.classList.add('hidden');
                 if (pendingBadge) pendingBadge.classList.remove('hidden');
+                checkDeanDownloadPermission(currentPreviewCertId);
             } else {
                 alert(data.message || 'Unable to send request.');
             }
