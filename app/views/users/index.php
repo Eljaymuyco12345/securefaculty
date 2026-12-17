@@ -366,6 +366,15 @@ require_once __DIR__ . '/../layouts/layout_start.php';
             <input type="hidden" id="edit_user_id">
 
             <div>
+                <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Username: *</label>
+                <input type="text" id="edit_username" required minlength="3" maxlength="32"
+                       pattern="[a-zA-Z0-9._-]{3,32}"
+                       title="3-32 characters: letters, numbers, dots, underscores, or hyphens"
+                       placeholder="e.g., juan.delacruz"
+                       class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
+            </div>
+
+            <div>
                 <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Full Name: *</label>
                 <input type="text" id="edit_fullname" required
                        class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
@@ -457,8 +466,15 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
             <div>
                 <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">New Password (Bcrypt Hashed): *</label>
-                <input type="password" id="reset_new_password" required minlength="6" placeholder="Min. 6 characters"
-                       class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
+                <div class="relative">
+                    <input type="password" id="reset_new_password" required minlength="6" placeholder="Min. 6 characters"
+                           class="w-full pl-3 pr-9 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
+                    <button type="button" onclick="const i=document.getElementById('reset_new_password');const ic=this.querySelector('i');if(i.type==='password'){i.type='text';ic.className='fa-regular fa-eye-slash';}else{i.type='password';ic.className='fa-regular fa-eye';}"
+                            class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                            title="Show / Hide Password" aria-label="Show or hide password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
             </div>
 
             <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-end gap-2">
@@ -486,6 +502,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
     function openEditUserModal(user) {
         document.getElementById('edit_user_id').value = user.id;
+        document.getElementById('edit_username').value = user.username || '';
         document.getElementById('edit_fullname').value = user.full_name || '';
         document.getElementById('edit_email').value = user.email || '';
         const roleSelect = document.getElementById('edit_role');
@@ -519,7 +536,11 @@ require_once __DIR__ . '/../layouts/layout_start.php';
     function openResetPasswordModal(id, name) {
         document.getElementById('reset_user_id').value = id;
         document.getElementById('reset_user_name').textContent = name;
-        document.getElementById('reset_new_password').value = '';
+        const resetInput = document.getElementById('reset_new_password');
+        resetInput.value = '';
+        resetInput.type = 'password';
+        const resetIcon = resetInput.parentElement ? resetInput.parentElement.querySelector('button i') : null;
+        if (resetIcon) resetIcon.className = 'fa-regular fa-eye';
         if (typeof setBodyModalLock === 'function') setBodyModalLock(true);
         document.getElementById('modal-reset-pass').classList.remove('hidden');
     }
@@ -579,6 +600,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         const payload = {
             action: 'update_profile',
             user_id: document.getElementById('edit_user_id').value,
+            username: document.getElementById('edit_username').value,
             full_name: document.getElementById('edit_fullname').value,
             email: document.getElementById('edit_email').value,
             role: document.getElementById('edit_role').value,

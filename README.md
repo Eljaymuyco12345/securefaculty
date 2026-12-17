@@ -11,7 +11,7 @@ SecureFaculty is a web-based institutional records management portal engineered 
 ### Key Architectural Highlights
 * **One-Gate Authentication & Role-Based Access Control (RBAC)**: Centralized gateway with Bcrypt password hashing separating Dean/Admin oversight from Faculty vaults.
 * **Smart Ingestion Pipeline & Conversion Gate**: Multi-format ingestion supporting JPG, PNG, multi-page PDF, DOCX, and ZIP batch archives.
-* **Python-Powered Conversion Gate & OCR Engine**: High-fidelity metadata extraction (Document Title, Issuing Authority, Date of Issuance, and Category Classification) with real-time OCR API quota tracking.
+* **Python-Powered Conversion Gate & Local OCR Engine**: High-fidelity metadata extraction (Document Title, Issuing Authority, Date of Issuance, and Category Classification) using 100% on-premise local Tesseract OCR.
 * **Human-in-the-Loop Verification Path**: Side-by-side verification interface allowing faculty to validate and approve extracted strings prior to database committal.
 * **AES-256 Data-at-Rest Encryption & Just-in-Time Decryption**: All stored certificates are scrambled with AES-256 on disk and decrypted exclusively in memory during authorized user sessions.
 * **RA 10173 Compliance Audit Ledger**: Complete chronological audit trail (Who, What, When, IP, Action) satisfying Philippine Data Privacy Act standards with SHA-256 cryptographic seals.
@@ -35,6 +35,14 @@ Follow this step-by-step checklist to set up and run the system on any new Windo
 4. **LibreOffice** *(for accurate DOCX & Excel PDF previews)*:
    * Download and install from [libreoffice.org](https://www.libreoffice.org/download/download-libreoffice/) using default settings (`C:\Program Files\LibreOffice\program\soffice.exe`).
    * Free and open-source; no extra configuration required.
+5. **Tesseract OCR** *(for 100% on-premise offline OCR on images & scanned PDFs)*:
+   * **Option A (Quick CLI via winget)**:
+     * Run `winget install UB-Mannheim.TesseractOCR`
+   * **Option B (Manual Download without winget)**:
+     * Download the 64-bit Windows installer from [github.com/UB-Mannheim/tesseract/wiki](https://github.com/UB-Mannheim/tesseract/wiki) (e.g., `tesseract-ocr-w64-setup-5.x.x.exe`).
+     * Run the installer using the default destination folder (`C:\Program Files\Tesseract-OCR\`).
+   * **Required Python Packages (for both options)**:
+     * Run `pip install pytesseract pymupdf` in your terminal.
 
 #### Optional (Recommended): Store `SECUREFACULTY_MASTER_KEY` in Windows System Environment Variables
 Instead of keeping the encryption key in plain text inside `.env`:
@@ -196,7 +204,7 @@ testfork/
 │   ├── Interfaces/                 # Architectural contracts
 │   └── views/                      # Native PHP views & layouts (Dashboard, Vault, Upload, Users, Export, Audit)
 ├── python_engine/
-│   └── conversion_gate.py          # Conversion Gate: Image optimizer, PDF/DOCX parser, OCR.space API
+│   └── conversion_gate.py          # Conversion Gate: Image optimizer, PDF/DOCX/XLSX parser, local Tesseract OCR
 ├── public/
 │   ├── index.php                   # Modular Query Dispatcher & Front Controller
 │   ├── login.php / logout.php      # Authentication endpoints

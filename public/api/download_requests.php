@@ -57,6 +57,27 @@ if ($method === 'GET') {
         exit;
     }
 
+    if ($action === 'dean_notifications') {
+        if (!$isDean) {
+            http_response_code(403);
+            echo json_encode(['status' => 'error', 'message' => 'Only the Dean can view download request notifications.']);
+            exit;
+        }
+        $notifications = DownloadRequestDAO::getDeanNotifications($userId);
+        $unreadCount = 0;
+        foreach ($notifications as $n) {
+            if ((int)($n['dean_notified'] ?? 0) === 0) {
+                $unreadCount++;
+            }
+        }
+        echo json_encode([
+            'status' => 'success',
+            'unread_count' => $unreadCount,
+            'notifications' => $notifications
+        ]);
+        exit;
+    }
+
     http_response_code(400);
     echo json_encode(['status' => 'error', 'message' => 'Invalid action.']);
     exit;
@@ -120,6 +141,20 @@ if ($method === 'POST') {
         echo json_encode([
             'status' => 'success',
             'message' => $decision === 'approved' ? 'Download permission approved.' : 'Download permission denied.'
+        ]);
+        exit;
+    }
+
+    if ($action === 'mark_dean_notified') {
+        if (!$isDean) {
+            http_response_code(403);
+            echo json_encode(['status' => 'error', 'message' => 'Only the Dean can mark notifications as read.']);
+            exit;
+        }
+        DownloadRequestDAO::markDeanNotificationsRead($userId);
+        echo json_encode([
+            'status' => 'success',
+            'message' => 'Notifications marked as read.'
         ]);
         exit;
     }

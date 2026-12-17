@@ -45,24 +45,36 @@
             </div>
 
             <div class="space-y-3 text-xs">
-                <!-- Editable Profile Display Name (Dean / Faculty Self-Service) -->
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/80 space-y-1.5">
-                    <label for="self_display_name_input" class="font-semibold text-slate-700 dark:text-slate-200 block">
-                        My Profile Display Name (<?= ($isDean ?? false) ? 'Dean Signatory' : 'Faculty Holder' ?>):
-                    </label>
-                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <!-- Editable Profile Display Name & Username (Dean / Faculty Self-Service) -->
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/80 space-y-2">
+                    <div class="space-y-1">
+                        <label for="self_display_name_input" class="font-semibold text-slate-700 dark:text-slate-200 block">
+                            My Profile Display Name (<?= ($isDean ?? false) ? 'Dean Signatory' : 'Faculty Holder' ?>):
+                        </label>
                         <input type="text" id="self_display_name_input" maxlength="150"
                                value="<?= htmlspecialchars($currentUser['full_name'] ?? '') ?>"
                                placeholder="Enter your official name & honorifics..."
                                onkeydown="if(event.key==='Enter'){event.preventDefault();saveSelfDisplayName();}"
-                               class="flex-1 min-w-0 px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500">
-                        <button type="button" id="btn_save_self_name" onclick="saveSelfDisplayName()"
-                                class="px-3 py-1.5 rounded-lg bg-[#1da055] hover:bg-[#188c49] text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer flex-shrink-0">
-                            <i class="fa-solid fa-check text-[10px]"></i>
-                            <span>Save Name</span>
-                        </button>
+                               class="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500">
                     </div>
-                    <p class="text-[10px] text-slate-400 dark:text-slate-500">Updates your name across the header, vault, audit logs, and official PDF/Print signature blocks.</p>
+                    <div class="space-y-1">
+                        <label for="self_username_input" class="font-semibold text-slate-700 dark:text-slate-200 block">
+                            My Username:
+                        </label>
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                            <input type="text" id="self_username_input" maxlength="32"
+                                   value="<?= htmlspecialchars($currentUser['username'] ?? '') ?>"
+                                   placeholder="3-32 chars (letters, numbers, . _ -)"
+                                   onkeydown="if(event.key==='Enter'){event.preventDefault();saveSelfDisplayName();}"
+                                   class="flex-1 min-w-0 px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-mono text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-500">
+                            <button type="button" id="btn_save_self_name" onclick="saveSelfDisplayName()"
+                                    class="px-3 py-1.5 rounded-lg bg-[#1da055] hover:bg-[#188c49] text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 cursor-pointer flex-shrink-0">
+                                <i class="fa-solid fa-check text-[10px]"></i>
+                                <span>Save Profile</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 dark:text-slate-500">Updates your display name and username across the header, vault, audit logs, and official PDF/Print signature blocks.</p>
                 </div>
 
                 <?php
@@ -257,7 +269,7 @@
                             <span>What is SecureFaculty?</span>
                         </div>
                         <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                            SecureFaculty is ISUFST CICI's cryptographic faculty records and accreditation management system. It digitizes physical certificates, extracts academic metadata via cloud OCR, secures documents with AES-256 encryption, and produces audit-ready AACCUP/CHED PDF ledgers with cryptographic verification.
+                            SecureFaculty is ISUFST CICI's cryptographic faculty records and accreditation management system. It digitizes physical certificates, extracts academic metadata locally via on-premise Tesseract OCR, secures documents with AES-256 encryption, and produces audit-ready AACCUP/CHED PDF ledgers.
                         </p>
                     </div>
 
@@ -494,8 +506,118 @@
             const drop = document.getElementById('notifications-dropdown');
             const userDrop = document.getElementById('user-dropdown');
             if (userDrop) userDrop.classList.add('hidden');
-            if (drop) drop.classList.toggle('hidden');
+            if (!drop) return;
+            const willOpen = drop.classList.contains('hidden');
+            drop.classList.toggle('hidden');
+            if (willOpen && typeof markDeanNotificationsRead === 'function') {
+                markDeanNotificationsRead();
+            }
         }
+
+        <?php if ($isDean ?? false): ?>
+        (function() {
+            function escapeNotifHtml(str) {
+                return String(str ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function updateDeanNotifBadge(unreadCount) {
+                const count = Math.max(0, Number(unreadCount) || 0);
+                const badge = document.getElementById('dean-notif-badge');
+                const headerCount = document.getElementById('dean-notif-header-count');
+                if (badge) {
+                    if (count > 0) {
+                        badge.textContent = count > 99 ? '99+' : String(count);
+                        badge.classList.remove('hidden');
+                    } else {
+                        badge.textContent = '0';
+                        badge.classList.add('hidden');
+                    }
+                }
+                if (headerCount) {
+                    if (count > 0) {
+                        headerCount.textContent = `${count} new`;
+                        headerCount.classList.remove('hidden');
+                    } else {
+                        headerCount.textContent = '0 new';
+                        headerCount.classList.add('hidden');
+                    }
+                }
+            }
+
+            function renderDeanNotifications(notifications) {
+                const list = document.getElementById('dean-notif-list');
+                if (!list) return;
+                if (!Array.isArray(notifications) || notifications.length === 0) {
+                    list.innerHTML = '<div class="p-3 text-[11px] text-slate-400 dark:text-slate-500 text-center">No recent download request responses.</div>';
+                    return;
+                }
+                list.innerHTML = notifications.map(item => {
+                    const isApproved = item.status === 'approved';
+                    const isUnread = Number(item.dean_notified) === 0;
+                    const iconClass = isApproved
+                        ? 'fa-circle-check text-emerald-600 dark:text-emerald-400'
+                        : 'fa-circle-xmark text-rose-600 dark:text-rose-400';
+                    const statusLabel = isApproved ? 'approved' : 'denied';
+                    const facultyName = escapeNotifHtml(item.faculty_name || 'Faculty Member');
+                    const certTitle = escapeNotifHtml(item.certificate_title || 'Document');
+                    const respondedAt = escapeNotifHtml(item.responded_at || '');
+                    const unreadBg = isUnread ? 'bg-blue-50/60 dark:bg-blue-950/20' : '';
+                    return `
+                        <a href="vault.php" class="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-2.5 block ${unreadBg}">
+                            <i class="fa-solid ${iconClass} mt-0.5 flex-shrink-0"></i>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px] break-words">
+                                    ${facultyName} ${statusLabel} download
+                                </p>
+                                <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">${certTitle}</p>
+                                ${respondedAt ? `<p class="text-[9px] text-slate-400 dark:text-slate-500 mt-0.5">${respondedAt}</p>` : ''}
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+            }
+
+            window.fetchDeanNotifications = function() {
+                fetch('api/download_requests.php?action=dean_notifications', {
+                    method: 'GET',
+                    credentials: 'same-origin'
+                })
+                .then(r => r.ok ? r.json() : null)
+                .then(data => {
+                    if (!data || data.status !== 'success') return;
+                    updateDeanNotifBadge(data.unread_count ?? 0);
+                    renderDeanNotifications(data.notifications || []);
+                })
+                .catch(() => {});
+            };
+
+            window.markDeanNotificationsRead = function() {
+                updateDeanNotifBadge(0);
+                fetch('api/download_requests.php', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': window.CSRF_TOKEN || ''
+                    },
+                    body: JSON.stringify({
+                        action: 'mark_dean_notified',
+                        csrf_token: window.CSRF_TOKEN || ''
+                    })
+                }).catch(() => {});
+            };
+
+            document.addEventListener('DOMContentLoaded', function() {
+                window.fetchDeanNotifications();
+                setInterval(window.fetchDeanNotifications, 10000);
+            });
+        })();
+        <?php endif; ?>
 
         function toggleUserDropdown() {
             const userDrop = document.getElementById('user-dropdown');
@@ -570,9 +692,11 @@
 
         function saveSelfDisplayName() {
             const input = document.getElementById('self_display_name_input');
+            const usernameInput = document.getElementById('self_username_input');
             const btn = document.getElementById('btn_save_self_name');
             if (!input) return;
             const newName = input.value.trim();
+            const newUsername = usernameInput ? usernameInput.value.trim() : '';
             if (!newName) {
                 showSystemAlert({
                     title: 'Name Required',
@@ -581,7 +705,24 @@
                 });
                 return;
             }
+            if (usernameInput && !/^[a-zA-Z0-9._-]{3,32}$/.test(newUsername)) {
+                showSystemAlert({
+                    title: 'Invalid Username',
+                    message: 'Username must be 3–32 characters using only letters, numbers, dots, underscores, or hyphens.',
+                    type: 'warning'
+                });
+                return;
+            }
             if (btn) btn.disabled = true;
+
+            const payload = {
+                action: 'update_self_name',
+                full_name: newName,
+                csrf_token: window.CSRF_TOKEN || ''
+            };
+            if (usernameInput) {
+                payload.username = newUsername;
+            }
 
             fetch('api/user_handler.php', {
                 method: 'POST',
@@ -589,11 +730,7 @@
                     'Content-Type': 'application/json',
                     'X-CSRF-Token': window.CSRF_TOKEN || ''
                 },
-                body: JSON.stringify({
-                    action: 'update_self_name',
-                    full_name: newName,
-                    csrf_token: window.CSRF_TOKEN || ''
-                })
+                body: JSON.stringify(payload)
             })
             .then(async r => {
                 const data = await r.json().catch(() => ({}));
@@ -609,16 +746,19 @@
                 if (btn) btn.disabled = false;
                 if (data.status === 'success') {
                     closeSettingsModal();
+                    const updatedName = data.full_name || newName;
+                    const updatedUsername = data.username || newUsername;
+                    const userPart = updatedUsername ? ` (@${updatedUsername})` : '';
                     showSystemAlert({
-                        title: 'Display Name Updated',
-                        message: `Your profile name has been updated to "${data.full_name || newName}".`,
+                        title: 'Profile Updated',
+                        message: `Your profile has been updated to "${updatedName}"${userPart}.`,
                         type: 'success',
                         onOk: () => location.reload()
                     });
                 } else {
                     showSystemAlert({
                         title: 'Update Failed',
-                        message: data.message || 'Unable to update display name.',
+                        message: data.message || 'Unable to update profile.',
                         type: 'error'
                     });
                 }

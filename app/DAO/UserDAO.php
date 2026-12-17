@@ -189,6 +189,17 @@ class UserDAO implements UserDAOInterface {
             }
         }
 
+        $username = (isset($data['username']) && trim((string)$data['username']) !== '')
+            ? mb_substr(trim((string)$data['username']), 0, 32)
+            : $user['username'];
+
+        if ($username !== $user['username']) {
+            $existing = self::findByUsername($username);
+            if ($existing && (int)$existing['id'] !== $id) {
+                return false;
+            }
+        }
+
         $fullName = !empty($data['full_name']) ? mb_substr(trim($data['full_name']), 0, 150) : $user['full_name'];
         $email = array_key_exists('email', $data) ? (!empty($data['email']) ? mb_substr(trim($data['email']), 0, 150) : null) : $user['email'];
         $employeeId = mb_substr(trim($data['employee_id'] ?? $user['employee_id'] ?? ''), 0, 50);
@@ -197,10 +208,11 @@ class UserDAO implements UserDAOInterface {
 
         $stmt = $pdo->prepare("
             UPDATE users 
-            SET full_name = ?, email = ?, role = ? 
+            SET username = ?, full_name = ?, email = ?, role = ? 
             WHERE id = ?
         ");
         $stmt->execute([
+            $username,
             $fullName,
             $email,
             $newRole,
@@ -238,6 +250,7 @@ class UserDAO implements UserDAOInterface {
 
         // Synchronize active session if the logged-in user updated their own profile/name
         if (($currentUserId !== null && $id === $currentUserId) || (isset($_SESSION['user_id']) && (int)$_SESSION['user_id'] === $id)) {
+            $_SESSION['username'] = $username;
             $_SESSION['full_name'] = $fullName;
             $_SESSION['role'] = $newRole;
         }

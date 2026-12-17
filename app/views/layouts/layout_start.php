@@ -403,7 +403,7 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                         </div>
                         <div>
                             <span class="font-extrabold text-base tracking-tight text-white block leading-tight">SecureFaculty</span>
-                            <span class="text-[11px] text-blue-300 font-mono tracking-wider uppercase block font-semibold">ISUFST CICI</span>
+                            <span class="text-[10px] text-blue-300 font-mono tracking-wider uppercase block font-semibold leading-tight">ISUFST CICI &bull; MAIN POBLACION</span>
                         </div>
                     </div>
                     <!-- Close button on mobile -->
@@ -551,15 +551,28 @@ $searchAction = basename($_SERVER['PHP_SELF']);
 
                     <!-- Interactive Notification Bell -->
                     <div class="relative">
-                        <button type="button" onclick="toggleNotifications()" aria-label="View System Notifications"
+                        <button type="button" id="notif-bell-btn" onclick="toggleNotifications()" aria-label="View System Notifications"
                                 class="touch-target text-slate-400 hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-200 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-slate-800/80 relative transition-colors">
                             <i class="fa-regular fa-bell"></i>
-                            <span class="w-2 h-2 rounded-full bg-blue-600 absolute top-2 right-2 ring-2 ring-white dark:ring-[#0c1830]"></span>
+                            <?php if ($isDean): ?>
+                                <span id="dean-notif-badge" class="hidden absolute top-1.5 right-1.5 min-w-[16px] h-[16px] px-1 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#0c1830] tabular-nums">0</span>
+                            <?php else: ?>
+                                <span class="w-2 h-2 rounded-full bg-blue-600 absolute top-2 right-2 ring-2 ring-white dark:ring-[#0c1830]"></span>
+                            <?php endif; ?>
                         </button>
 
                         <!-- Notification Dropdown Menu -->
                         <div id="notifications-dropdown"
                              class="hidden origin-top-right-menu fixed inset-x-3 top-14 sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 w-auto sm:w-80 max-w-[calc(100vw-1.5rem)] sm:max-w-[340px] max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl py-2 z-50 text-xs">
+                            <?php if ($isDean): ?>
+                            <div class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                                <span class="font-bold text-slate-900 dark:text-slate-100 truncate min-w-0">Download Request Alerts</span>
+                                <span id="dean-notif-header-count" class="hidden text-[10px] text-rose-600 dark:text-rose-400 font-bold bg-rose-50 dark:bg-rose-950/60 px-1.5 py-0.5 rounded border border-rose-200 dark:border-rose-800 flex-shrink-0">0 new</span>
+                            </div>
+                            <div id="dean-notif-list" class="divide-y divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800">
+                                <div class="p-3 text-[11px] text-slate-400 dark:text-slate-500 text-center">No recent download request responses.</div>
+                            </div>
+                            <?php endif; ?>
                             <div class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                                 <span class="font-bold text-slate-900 dark:text-slate-100 truncate min-w-0">System Telemetry & Alerts</span>
                                 <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 flex-shrink-0">Online</span>

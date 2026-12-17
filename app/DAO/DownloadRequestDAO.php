@@ -17,9 +17,21 @@ class DownloadRequestDAO {
                     status TEXT NOT NULL DEFAULT 'pending',
                     reason TEXT NULL,
                     requested_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-                    responded_at DATETIME NULL
+                    responded_at DATETIME NULL,
+                    dean_notified INTEGER NOT NULL DEFAULT 0
                 )
             ");
+            $cols = $pdo->query("PRAGMA table_info(download_requests)")->fetchAll(PDO::FETCH_ASSOC);
+            $hasNotified = false;
+            foreach ($cols as $col) {
+                if (($col['name'] ?? '') === 'dean_notified') {
+                    $hasNotified = true;
+                    break;
+                }
+            }
+            if (!$hasNotified) {
+                $pdo->exec("ALTER TABLE download_requests ADD COLUMN dean_notified INTEGER NOT NULL DEFAULT 0");
+            }
         } else {
             $pdo->exec("
                 CREATE TABLE IF NOT EXISTS download_requests (
@@ -31,10 +43,15 @@ class DownloadRequestDAO {
                     reason TEXT NULL,
                     requested_at DATETIME DEFAULT CURRENT_TIMESTAMP,
                     responded_at DATETIME NULL,
+                    dean_notified TINYINT(1) NOT NULL DEFAULT 0,
                     INDEX idx_cert_dean (certificate_id, dean_id),
                     INDEX idx_faculty_status (faculty_id, status)
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
             ");
+            $colCheck = $pdo->query("SHOW COLUMNS FROM download_requests LIKE 'dean_notified'")->fetch(PDO::FETCH_ASSOC);
+            if (!$colCheck) {
+                $pdo->exec("ALTER TABLE download_requests ADD COLUMN dean_notified TINYINT(1) NOT NULL DEFAULT 0");
+            }
         }
     }
 
@@ -109,5 +126,35 @@ class DownloadRequestDAO {
         ");
         $stmt->execute([$decision, $requestId, $facultyId]);
         return $stmt->rowCount() > 0;
+    }
+
+    public static function getDeanNotifications(int $deanId): array {
+        self::ensureTable();
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("
+            SELECT dr.id, dr.certificate_id, dr.dean_id, dr.faculty_id, dr.status,
+                   dr.responded_at, dr.dean_notified,
+                   c.title AS certificate_title,
+                   u.full_name AS faculty_name
+            FROM download_requests dr
+            JOIN certificates c ON c.id = dr.certificate_id
+            JOIN users u ON u.id = dr.faculty_id
+            WHERE dr.dean_id = ? AND dr.status IN ('approved', 'denied')
+            ORDER BY dr.responded_at DESC, dr.id DESC
+            LIMIT 30
+        ");
+        $stmt->execute([$deanId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public static function markDeanNotificationsRead(int $deanId): void {
+        self::ensureTable();
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("
+            UPDATE download_requests
+            SET dean_notified = 1
+            WHERE dean_id = ? AND status IN ('approved', 'denied') AND dean_notified = 0
+        ");
+        $stmt->execute([$deanId]);
     }
 }

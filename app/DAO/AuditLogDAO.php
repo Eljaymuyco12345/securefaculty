@@ -85,6 +85,8 @@ class AuditLogDAO implements AuditLogDAOInterface {
                 $whereClauses .= " AND a.action LIKE '%EXPORT%'";
             } elseif ($act === 'DOC_OPERATIONS' || $act === 'DOC_OPS') {
                 $whereClauses .= " AND a.action IN ('ARCHIVE_DOCUMENT','DELETE_DOCUMENT','VIEW_DOCUMENT','DOWNLOAD_DOCUMENT','OCR_EXTRACT','COMMIT_VAULT_RECORD','BULK_DELETE_DOCUMENTS')";
+            } elseif ($act === 'REQUESTS') {
+                $whereClauses .= " AND a.action IN ('DOWNLOAD_PERMISSION_REQUESTED','DOWNLOAD_PERMISSION_APPROVED','DOWNLOAD_PERMISSION_DENIED','DOWNLOAD_PERMISSION_REQUIRED')";
             } elseif ($act === 'APPROVED') {
                 $whereClauses .= " AND a.action IN ('LOGIN_SUCCESS', 'COMMIT_VAULT_RECORD', 'VIEW_DOCUMENT', 'DOWNLOAD_DOCUMENT')";
             } elseif ($act === 'REJECTED') {
