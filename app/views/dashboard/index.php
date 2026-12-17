@@ -88,9 +88,9 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 <span class="text-xs text-blue-300 mt-1 block font-medium">AES-256 Encrypted</span>
             </div>
             <div class="stagger-item bg-white/10 rounded-xl p-3 min-w-0 break-words" style="--stagger-i: 3">
-                <span class="text-blue-200 text-[11px] uppercase font-bold tracking-wider block">OCR Cloud Quota</span>
-                <strong class="text-lg sm:text-xl font-black tabular-nums block mt-0.5"><?= number_format($quota['remaining']) ?></strong>
-                <span class="text-xs text-emerald-300 tabular-nums mt-1 block font-medium"><?= $quota['percentage'] ?>% Used / 25,000</span>
+                <span class="text-blue-200 text-[11px] uppercase font-bold tracking-wider block">OCR Engine</span>
+                <strong class="text-lg sm:text-xl font-black tabular-nums block mt-0.5">Tesseract 5</strong>
+                <span class="text-xs text-emerald-300 mt-1 block font-medium">100% On-Premise &bull; Unlimited</span>
             </div>
         </div>
     </div>
@@ -256,7 +256,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         <!-- QUOTA MONITOR WIDGET matching Figure 4.3 -->
         <div class="bg-white dark:bg-[#111c36] rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm relative overflow-hidden transition-colors">
             <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 uppercase tracking-wider mb-3">
-                QUOTA MONITOR
+                LOCAL OCR STATUS
             </h3>
 
             <!-- Gauge + Stats side by side matching Figure 4.3 -->

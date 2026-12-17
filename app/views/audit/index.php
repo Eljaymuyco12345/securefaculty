@@ -99,6 +99,9 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                title="Show all document events: Decryptions, Vault Commits, Scans, Ingestions, Deletions">Doc Ops</a>
             <a href="audit_logs.php?action=DELETE_DOCUMENT<?= $search ? '&search=' . urlencode($search) : '' ?>"
                class="px-2.5 py-1 rounded <?= $actionFilter === 'DELETE_DOCUMENT' ? 'bg-[#0d2342] text-white font-bold' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700' ?>">Deletions</a>
+            <a href="audit_logs.php?action=REQUESTS<?= $search ? '&search=' . urlencode($search) : '' ?>"
+               class="px-2.5 py-1 rounded <?= $actionFilter === 'REQUESTS' ? 'bg-[#0d2342] text-white font-bold' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700' ?>"
+               title="Show download permission requests, approvals, and denials">Requests</a>
         </div>
 
         <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto min-w-0">
@@ -160,12 +163,17 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                                 'OCR_EXTRACT' => 'Ocr extract',
                                 'EXPORT_REPORT' => 'Export report',
                                 'TAMPER_ALERT' => 'Tamper Alert',
+                                'DOWNLOAD_PERMISSION_REQUESTED' => 'Download Requested',
+                                'DOWNLOAD_PERMISSION_APPROVED' => 'Request Approved',
+                                'DOWNLOAD_PERMISSION_DENIED' => 'Request Denied',
+                                'DOWNLOAD_PERMISSION_REQUIRED' => 'Download Blocked',
                             ];
                             $actionLabel = $actionMap[$actionRaw] ?? ucwords(strtolower(str_replace('_', ' ', $actionRaw)));
 
                             $actionColor = match(true) {
-                                str_contains($actionRaw, 'LOGIN_SUCCESS') => 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60',
-                                str_contains($actionRaw, 'LOGIN_FAILED') || str_contains($actionRaw, 'TAMPER') => 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60',
+                                str_contains($actionRaw, 'LOGIN_SUCCESS') || str_contains($actionRaw, 'PERMISSION_APPROVED') => 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60',
+                                str_contains($actionRaw, 'LOGIN_FAILED') || str_contains($actionRaw, 'TAMPER') || str_contains($actionRaw, 'PERMISSION_DENIED') || str_contains($actionRaw, 'PERMISSION_REQUIRED') => 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60',
+                                str_contains($actionRaw, 'PERMISSION_REQUESTED') => 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60',
                                 str_contains($actionRaw, 'LOGOUT') => 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700',
                                 str_contains($actionRaw, 'ARCHIVE') => 'text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-800/60',
                                 str_contains($actionRaw, 'DELETE') => 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60',

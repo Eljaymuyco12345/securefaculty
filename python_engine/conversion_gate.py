@@ -686,77 +686,40 @@ def convert_file_to_pdf(input_path, output_pdf_path):
     return False
 
 
+def call_tesseract_ocr(image_path):
+    """100% On-Premise Local OCR using Tesseract (no external cloud API)."""
+    import shutil
+    try:
+        import pytesseract
+        from PIL import Image, ImageOps
+    except ImportError as e:
+        return None, f"pytesseract/Pillow not installed: {e}"
+
+    tess_cmd = shutil.which("tesseract")
+    if not tess_cmd and sys.platform.startswith("win"):
+        for candidate in (
+            r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+            r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
+        ):
+            if os.path.exists(candidate):
+                tess_cmd = candidate
+                break
+    if tess_cmd:
+        pytesseract.pytesseract.tesseract_cmd = tess_cmd
+
+    try:
+        with Image.open(image_path) as im:
+            gray = ImageOps.grayscale(im)
+            enhanced = ImageOps.autocontrast(gray)
+            text = pytesseract.image_to_string(enhanced, lang="eng")
+        return (text or "").strip(), None
+    except Exception as e:
+        return None, f"Tesseract OCR error: {e}"
+
+
 def call_ocr_space_api(image_path, api_key="helloworld"):
-    """HTTPS Outbound Handshake to OCR.space API with automatic multi-key failover"""
-    if requests is None:
-        return None, "requests library not installed"
-
-    # Support comma-separated failover keys (e.g. "Primary_Key,Backup_Key")
-    if isinstance(api_key, str):
-        keys = [k.strip() for k in api_key.split(',') if k.strip()]
-    elif isinstance(api_key, (list, tuple)):
-        keys = [str(k).strip() for k in api_key if str(k).strip()]
-    else:
-        keys = ["helloworld"]
-
-    if not keys:
-        keys = ["helloworld"]
-
-    url = 'https://api.ocr.space/parse/image'
-    last_error = None
-    failover_tokens = [
-        'limit', 'quota', 'e500', 'apikey', 'api key', 'rate', 'exceeded',
-        'max', 'wait', 'throttled', 'invalid', 'unauthorized', 'forbidden',
-        'denied', 'disabled', 'exhausted', 'not found', 'error'
-    ]
-
-    for key in keys:
-        try:
-            with open(image_path, 'rb') as f:
-                payload = {
-                    'apikey': key,
-                    'language': 'eng',
-                    'isOverlayRequired': False,
-                    'detectOrientation': True,
-                    'scale': True,
-                    'OCREngine': 2 # Modern high accuracy engine
-                }
-                filename = os.path.basename(image_path)
-                res = requests.post(url, files={'file': (filename, f)}, data=payload, timeout=20)
-
-                if res.status_code == 200:
-                    data = res.json()
-                    if data.get('IsErroredOnProcessing'):
-                        err = data.get('ErrorMessage', ['Processing error'])
-                        err_str = " ".join(err) if isinstance(err, list) else str(err)
-                        last_error = err_str
-                        # Check if error relates to rate limits, quotas, invalid keys, or busy servers
-                        err_lower = err_str.lower()
-                        if any(tok in err_lower for tok in failover_tokens):
-                            masked_key = (key[:5] + "...") if len(key) >= 5 else "***"
-                            sys.stderr.write(f"OCR key {masked_key} error ({err_str}). Failing over to backup key...\n")
-                            continue
-                        return None, err_str
-
-                    parsed_results = data.get('ParsedResults', [])
-                    if parsed_results:
-                        return parsed_results[0].get('ParsedText', ''), None
-                    return "", None
-
-                elif res.status_code in (401, 403, 429, 500, 502, 503):
-                    last_error = f"HTTP {res.status_code}: {res.text}"
-                    masked_key = (key[:5] + "...") if len(key) >= 5 else "***"
-                    sys.stderr.write(f"OCR key {masked_key} encountered {res.status_code}. Failing over to backup key...\n")
-                    continue
-                else:
-                    return None, f"HTTP Error {res.status_code}: {res.text}"
-        except Exception as e:
-            last_error = str(e)
-            masked_key = (key[:5] + "...") if len(key) >= 5 else "***"
-            sys.stderr.write(f"OCR key {masked_key} network exception: {e}. Failing over to backup key...\n")
-            continue
-
-    return None, f"All OCR keys exhausted. Last error: {last_error}"
+    """Deprecated alias kept for compatibility; routes strictly to local Tesseract OCR."""
+    return call_tesseract_ocr(image_path)
 
 
 def check_image_blur(image_path, threshold=160.0):
@@ -917,19 +880,45 @@ def process_document(file_path, api_key="helloworld"):
                 if pdf_text:
                     raw_text = "\n".join(pdf_text)
                 else:
-                    # Scanned PDF without text layer: extract largest first page image if possible
-                    if len(reader.pages) > 0 and len(reader.pages[0].images) > 0:
+                    # Scanned PDF without text layer: render via PyMuPDF and run local Tesseract OCR
+                    rendered_ocr = False
+                    try:
+                        import fitz
+                        doc = fitz.open(file_path)
+                        page_texts = []
+                        for pno in range(min(3, len(doc))):
+                            pix = doc[pno].get_pixmap(dpi=200)
+                            tmp_png = os.path.splitext(file_path)[0] + f"_p{pno+1}.png"
+                            try:
+                                pix.save(tmp_png)
+                                ocr_text, _ = call_tesseract_ocr(tmp_png)
+                                if ocr_text:
+                                    page_texts.append(ocr_text)
+                            finally:
+                                if os.path.exists(tmp_png):
+                                    try:
+                                        os.remove(tmp_png)
+                                    except Exception:
+                                        pass
+                        doc.close()
+                        if page_texts:
+                            raw_text = "\n".join(page_texts)
+                            ocr_used = True
+                            rendered_ocr = True
+                    except Exception:
+                        pass
+
+                    if not rendered_ocr and len(reader.pages) > 0 and len(reader.pages[0].images) > 0:
                         best_img = max(reader.pages[0].images, key=lambda im: len(im.data))
                         img_path = os.path.splitext(file_path)[0] + "_page1.png"
                         try:
                             with open(img_path, "wb") as fp:
                                 fp.write(best_img.data)
                             opt_path = optimize_image(img_path)
-                            ocr_text, err = call_ocr_space_api(opt_path, api_key)
+                            ocr_text, err = call_tesseract_ocr(opt_path)
                             if ocr_text:
                                 raw_text = ocr_text
                                 ocr_used = True
-                                quota_consumed = 1
                             if opt_path != img_path and os.path.exists(opt_path):
                                 try:
                                     os.remove(opt_path)
@@ -949,7 +938,7 @@ def process_document(file_path, api_key="helloworld"):
     # Branch 3: Image (.jpg, .jpeg, .png)
     elif ext in ('.jpg', '.jpeg', '.png'):
         optimized_path = optimize_image(file_path)
-        ocr_text, err = call_ocr_space_api(optimized_path, api_key)
+        ocr_text, err = call_tesseract_ocr(optimized_path)
         if optimized_path != file_path and os.path.exists(optimized_path):
             try:
                 os.remove(optimized_path)
@@ -958,9 +947,7 @@ def process_document(file_path, api_key="helloworld"):
         if ocr_text:
             raw_text = ocr_text
             ocr_used = True
-            quota_consumed = 1
         elif err:
-            # Fallback for offline mode or test certificates
             raw_text = f"Sample Extracted Certificate Content for {os.path.basename(file_path)}"
 
     # If raw_text is still empty

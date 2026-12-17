@@ -12,6 +12,19 @@ class UserService {
     public static function create(array $input): array {
         $username = trim($input['username'] ?? '');
         $password = trim($input['password'] ?? '');
+        $username = $user['username'] ?? '';
+        if (array_key_exists('username', $input)) {
+            $username = trim((string)($input['username'] ?? ''));
+            if (!preg_match('/^[a-zA-Z0-9._-]{3,32}$/', $username)) {
+                return ['success' => false, 'code' => 400, 'message' => 'Username must be between 3 and 32 characters and contain only letters, numbers, dots, underscores, or hyphens.'];
+            }
+            $existingUser = UserDAO::findByUsername($username);
+            if ($existingUser && (int)$existingUser['id'] !== $userId) {
+                return ['success' => false, 'code' => 409, 'message' => 'Username already registered.'];
+            }
+            $input['username'] = $username;
+        }
+
         $fullName = trim($input['full_name'] ?? '');
         $email = trim($input['email'] ?? '');
 
@@ -65,6 +78,19 @@ class UserService {
             return ['success' => false, 'code' => 404, 'message' => 'User not found.'];
         }
 
+        $username = $user['username'] ?? '';
+        if (array_key_exists('username', $input)) {
+            $username = trim((string)($input['username'] ?? ''));
+            if (!preg_match('/^[a-zA-Z0-9._-]{3,32}$/', $username)) {
+                return ['success' => false, 'code' => 400, 'message' => 'Username must be between 3 and 32 characters and contain only letters, numbers, dots, underscores, or hyphens.'];
+            }
+            $existingUser = UserDAO::findByUsername($username);
+            if ($existingUser && (int)$existingUser['id'] !== $userId) {
+                return ['success' => false, 'code' => 409, 'message' => 'Username already registered.'];
+            }
+            $input['username'] = $username;
+        }
+
         $fullName = trim($input['full_name'] ?? '');
         if (empty($fullName)) {
             return ['success' => false, 'code' => 400, 'message' => 'Full name cannot be empty.'];
@@ -85,7 +111,11 @@ class UserService {
             return ['success' => false, 'code' => 400, 'message' => 'Failed to update profile or cannot demote sole remaining administrator.'];
         }
 
-        AuditLogger::log('USER_PROFILE_UPDATED', "Updated profile for user ID #{$userId}", $userId);
+        $logDetails = "Updated profile for user ID #{$userId}";
+        if ($username !== ($user['username'] ?? '')) {
+            $logDetails .= " (username changed from {$user['username']} to {$username})";
+        }
+        AuditLogger::log('USER_PROFILE_UPDATED', $logDetails, $userId);
         return ['success' => true, 'message' => 'User profile updated successfully'];
     }
 

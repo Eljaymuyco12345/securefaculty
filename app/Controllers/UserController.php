@@ -137,11 +137,25 @@ class UserController extends BaseController {
             case 'update_self_name':
                 $selfId = (int)($currentUser['id'] ?? 0);
                 $newName = trim($input['full_name'] ?? '');
-                $res = UserService::updateProfile($selfId, ['full_name' => $newName], $selfId);
+                $profilePayload = ['full_name' => $newName];
+                $newUsername = null;
+                if (array_key_exists('username', $input)) {
+                    $newUsername = trim((string)$input['username']);
+                    $profilePayload['username'] = $newUsername;
+                }
+                $res = UserService::updateProfile($selfId, $profilePayload, $selfId);
                 if (!$res['success']) {
                     $this->jsonResponse(['status' => 'error', 'message' => $res['message']], $res['code'] ?? 400);
                 }
-                $this->jsonResponse(['status' => 'success', 'message' => 'Your display name has been updated.', 'full_name' => $newName]);
+                if ($newUsername !== null && $newUsername !== '') {
+                    $_SESSION['username'] = $newUsername;
+                }
+                $this->jsonResponse([
+                    'status' => 'success',
+                    'message' => 'Your profile has been updated.',
+                    'full_name' => $newName,
+                    'username' => ($newUsername !== null && $newUsername !== '') ? $newUsername : ($currentUser['username'] ?? '')
+                ]);
                 break;
 
             case 'create':
