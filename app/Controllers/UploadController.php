@@ -281,25 +281,13 @@ class UploadController extends BaseController {
 
         if (!$result || !isset($result['status']) || $result['status'] !== 'success') {
             $rawMessage = $result['message'] ?? ($output ? substr($output, 0, 300) : 'Python engine execution failed');
+            if (file_exists($tempFilePath)) {
+                @unlink($tempFilePath);
+            }
             $this->jsonResponse([
-                'status' => 'partial_success',
-                'temp_filename' => $tempFilename,
-                'original_name' => $originalName,
-                'file_type' => $extension,
-                'file_size' => filesize($tempFilePath),
-                'file_hash' => $fileHash,
-                'is_duplicate' => ($existingRecord !== null),
-                'duplicate_info' => $existingRecord ? "Exact copy exists: '{$existingRecord['title']}' for {$existingRecord['faculty_name']}" : null,
-                'metadata' => [
-                    'title' => pathinfo($originalName, PATHINFO_FILENAME),
-                    'issuer' => 'CICI Department / External Agency',
-                    'date_issued' => '', // Strict: never default to upload date
-                    'category' => 'Seminar',
-                    'confidence' => 0.50
-                ],
-                'raw_text' => 'Fallback parsed from filename: ' . $originalName,
-                'note' => 'Conversion Gate fallback used: ' . $rawMessage
-            ]);
+                'status' => 'error',
+                'message' => $rawMessage
+            ], 400);
         }
 
         if (!empty($result['quota_consumed']) && $result['quota_consumed'] > 0) {
