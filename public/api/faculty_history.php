@@ -40,7 +40,6 @@ try {
         SELECT action, details, ip_address, created_at
         FROM audit_logs
         WHERE user_id = ?
-          AND action NOT IN ('LOGIN_SUCCESS', 'LOGIN_FAILED', 'LOGOUT', 'SESSION_TIMEOUT')
         ORDER BY created_at DESC
         LIMIT 50
     ");

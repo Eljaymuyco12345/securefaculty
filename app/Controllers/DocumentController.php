@@ -31,7 +31,7 @@ class DocumentController extends BaseController {
         $isDownload = isset($_GET['download']) && $_GET['download'] == '1';
         $requestedFormat = strtolower(trim((string)($_GET['format'] ?? '')));
 
-        if ($isDownload && $isDean && (int)($cert['user_id'] ?? 0) !== (int)$currentUser['id']) {
+        if ($isDownload && $isDean && (int)($cert['faculty_id'] ?? $cert['user_id'] ?? 0) !== (int)$currentUser['id']) {
             if (!DownloadRequestDAO::isApproved($id, (int)$currentUser['id'])) {
                 if (!headers_sent()) {
                     http_response_code(403);
