@@ -930,6 +930,11 @@ def process_document(file_path, api_key="helloworld"):
                                     os.remove(img_path)
                                 except Exception:
                                     pass
+                    if not raw_text:
+                        return {
+                            "status": "error",
+                            "message": "Tesseract OCR is not installed on this server. Please install Tesseract OCR to process scanned PDFs."
+                        }
             except Exception as e:
                 return {"status": "error", "message": f"PDF parsing failed: {e}"}
         else:
@@ -948,7 +953,10 @@ def process_document(file_path, api_key="helloworld"):
             raw_text = ocr_text
             ocr_used = True
         elif err:
-            raw_text = f"Sample Extracted Certificate Content for {os.path.basename(file_path)}"
+            return {
+                "status": "error",
+                "message": "Tesseract OCR is required to scan images. Please install Tesseract OCR first."
+            }
 
     # If raw_text is still empty
     if not raw_text.strip():

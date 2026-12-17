@@ -78,7 +78,7 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/40 hover:bg-slate-100 dark:hover:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-medium transition-all text-left flex items-center justify-between group shadow-sm cursor-pointer">
                 <div>
                     <span class="text-[10px] text-slate-400 dark:text-slate-500 block font-mono">Stage 2</span>
-                    <strong class="text-xs group-hover:text-blue-600 dark:group-hover:text-blue-400">Cloud Handshake</strong>
+                    <strong class="text-xs group-hover:text-blue-600 dark:group-hover:text-blue-400">Local OCR</strong>
                 </div>
                 <i class="fa-solid fa-cloud-arrow-up text-slate-400 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-blue-400 text-sm"></i>
             </button>
@@ -1155,7 +1155,7 @@ Upload a file above to extract metadata.</div>
                 }
                 if (title) {
                     title.className = "text-xs group-hover:text-blue-600 dark:group-hover:text-blue-400";
-                    if (i === 2) title.textContent = "Cloud Handshake";
+                    if (i === 2) title.textContent = "Local OCR";
                     if (i === 3) title.textContent = "H-I-T-L Validation";
                     if (i === 4) title.textContent = "Cryptographic Encryption";
                 }
@@ -1321,7 +1321,7 @@ Upload a file above to extract metadata.</div>
                 <div class="flex flex-col items-center justify-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 py-3">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-cloud-arrow-up animate-pulse text-base"></i>
-                        <span>Stage 2: Outbound HTTPS Cloud Handshake with OCR Engine...</span>
+                        <span>Stage 2: Running Local Tesseract OCR Engine...</span>
                     </div>
                     <div class="flex items-center gap-2 mt-1">
                         <button type="button" onclick="openProgressModal()"
@@ -1579,7 +1579,7 @@ Upload a file above to extract metadata.</div>
                 <div class="flex flex-col items-center justify-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 py-3">
                     <div class="flex flex-wrap items-center justify-center gap-2 text-center">
                         <i class="fa-solid fa-cloud-arrow-up animate-pulse text-base"></i>
-                        <span>Stage 2: Outbound HTTPS Cloud Handshake with OCR Engine...</span>
+                        <span>Stage 2: Running Local Tesseract OCR Engine...</span>
                     </div>
                     <div class="flex flex-wrap items-center justify-center gap-2 mt-1">
                         <button type="button" onclick="openProgressModal()"
@@ -1739,6 +1739,8 @@ Upload a file above to extract metadata.</div>
                 </div>
             `;
             addTelemetryError(err.message);
+            telemetryState.processedItems = Math.max(1, telemetryState.totalItems || 1);
+            updateModalProgress(0, 'Failed: ' + (err.message || 'Pipeline error'));
         });
     }
 
@@ -2153,6 +2155,8 @@ Upload a file above to extract metadata.</div>
                 buttonText: 'Understood'
             });
             addTelemetryError(err.message);
+            telemetryState.processedItems = Math.max(1, telemetryState.totalItems || 1);
+            updateModalProgress(0, 'Failed: ' + (err.message || 'Pipeline error'));
             setActiveStep(3);
         });
     }
