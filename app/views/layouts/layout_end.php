@@ -244,7 +244,7 @@
                 <button type="button" onclick="switchTutorialTab('vault')" data-tab="vault"
                         class="tut-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-2 transition-all">
                     <i class="fa-solid fa-layer-group text-blue-500"></i>
-                    <span>Vault &amp; 7 Categories</span>
+                    <span>Vault / Categories</span>
                 </button>
                 <button type="button" onclick="switchTutorialTab('export')" data-tab="export"
                         class="tut-tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-2 transition-all">
@@ -268,14 +268,16 @@
                             <i class="fa-solid fa-circle-info text-blue-600 dark:text-blue-400"></i>
                             <span>What is SecureFaculty?</span>
                         </div>
-                        <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                            SecureFaculty is ISUFST CICI's cryptographic faculty records and accreditation management system. It digitizes physical certificates, extracts academic metadata locally via on-premise Tesseract OCR, secures documents with AES-256 encryption, and produces audit-ready AACCUP/CHED PDF ledgers.
-                        </p>
+                        <ul class="text-xs space-y-1 text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li><strong>On-Premise OCR:</strong> Extracts metadata locally using Tesseract 5 (images/scans) and direct parsing (PDF, Word, Excel).</li>
+                            <li><strong>Encrypted Vault:</strong> Secures all uploaded files with AES-256 encryption.</li>
+                            <li><strong>Accreditation Ready:</strong> Exports AACCUP/CHED-formatted PDF ledgers with official ISUFST CICI letterhead.</li>
+                        </ul>
                     </div>
 
                     <h4 class="font-bold text-slate-900 dark:text-slate-100 text-sm flex items-center gap-2">
                         <i class="fa-solid fa-users-gear text-indigo-500"></i>
-                        <span>Understanding System Roles</span>
+                        <span>System Roles</span>
                     </h4>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -285,11 +287,11 @@
                                 <span>Dean / Administrator</span>
                             </div>
                             <ul class="text-xs space-y-1 text-slate-600 dark:text-slate-400 list-disc list-inside">
-                                <li>Access to centralized <strong>Dashboard</strong> &amp; Quota Monitor</li>
-                                <li>Manages faculty accounts &amp; <strong>Personal History</strong> in <strong>Users</strong></li>
-                                <li>Oversees the complete <strong>Audit Logs</strong></li>
+                                <li>Monitors repository &amp; local OCR status in <strong>Dashboard</strong></li>
+                                <li>Manages accounts &amp; <strong>Personal History</strong> in <strong>Users</strong></li>
+                                <li>Tracks all actions &amp; download requests in <strong>Audit Logs</strong></li>
                                 <li>Requests faculty approval before downloading their files</li>
-                                <li>Triggers <strong>Cloud Backup</strong> snapshots</li>
+                                <li>Triggers encrypted <strong>Cloud Backup</strong> snapshots</li>
                             </ul>
                         </div>
                         <div class="p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/60 dark:bg-emerald-950/30 space-y-1.5">
@@ -298,10 +300,11 @@
                                 <span>Faculty Member</span>
                             </div>
                             <ul class="text-xs space-y-1 text-slate-600 dark:text-slate-400 list-disc list-inside">
-                                <li>Uploads &amp; extracts seminars, awards, &amp; publications</li>
-                                <li>Views and organizes their isolated <strong>Personal Vault</strong></li>
-                                <li>Selects co-authors for shared academic publications</li>
-                                <li>Generates personalized accreditation reports for evaluation</li>
+                                <li>Uploads PDF, Word, Excel, and image records in <strong>Upload</strong></li>
+                                <li>Organizes files with folders &amp; co-authors in <strong>My Vault</strong></li>
+                                <li>Approves or denies Dean download requests in real time</li>
+                                <li>Views personal records &amp; activity in <strong>My History</strong></li>
+                                <li>Exports accreditation PDF reports in <strong>Accreditation</strong></li>
                             </ul>
                         </div>
                     </div>
@@ -309,40 +312,51 @@
 
                 <!-- Tab 2: Upload & OCR -->
                 <div id="tut-pane-upload" class="tut-content-pane hidden space-y-4">
-                    <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-2.5">
-                        <i class="fa-solid fa-lightbulb text-amber-600 dark:text-amber-400 text-sm mt-0.5 flex-shrink-0"></i>
-                        <span><strong>Tip:</strong> Supported formats include PDF, Word documents (.docx), and high-resolution images (.png, .jpg). Word files are automatically converted to clean PDF certificates on ingestion.</span>
+                    <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-900 dark:text-amber-200 text-xs">
+                        <ul class="space-y-1 list-disc list-inside">
+                            <li><strong>Supported Files:</strong> PDF, Word (<code>.docx</code>), Excel (<code>.xlsx</code>, <code>.xls</code>), Images (<code>.png</code>, <code>.jpg</code>), and <code>.zip</code> batches.</li>
+                            <li><strong>Office Previews:</strong> Word &amp; Excel files convert to PDF via LibreOffice for preview while keeping the original file for download.</li>
+                        </ul>
                     </div>
 
                     <div class="space-y-3">
                         <div class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
                             <span class="w-6 h-6 rounded-full bg-[#0d2342] dark:bg-blue-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">1</span>
                             <div>
-                                <strong class="text-slate-900 dark:text-slate-100 block text-xs sm:text-sm">Stage Your Document</strong>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Click <strong>Upload &amp; Scan</strong> in the sidebar. Drag &amp; drop your academic asset or browse your local file system.</p>
+                                <strong class="text-slate-900 dark:text-slate-100 block text-xs sm:text-sm">Stage Document</strong>
+                                <ul class="text-xs text-slate-500 dark:text-slate-400 mt-1 list-disc list-inside space-y-0.5">
+                                    <li>Open <strong>Upload</strong> in the sidebar.</li>
+                                    <li>Drag &amp; drop or browse files from your device.</li>
+                                </ul>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
                             <span class="w-6 h-6 rounded-full bg-[#0d2342] dark:bg-blue-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">2</span>
                             <div>
-                                <strong class="text-slate-900 dark:text-slate-100 block text-xs sm:text-sm">Automated OCR Extraction</strong>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">The system analyzes the document in seconds, extracting the <em>Document Title, Issued Date, Issuing Authority</em>, and <em>Certificate Number</em> automatically.</p>
+                                <strong class="text-slate-900 dark:text-slate-100 block text-xs sm:text-sm">Local OCR &amp; Parsing</strong>
+                                <ul class="text-xs text-slate-500 dark:text-slate-400 mt-1 list-disc list-inside space-y-0.5">
+                                    <li>Runs 100% locally (Tesseract 5 for scans/images; direct parsing for PDF/DOCX/XLSX).</li>
+                                    <li>Auto-fills <em>Title, Issued Date, Issuing Authority,</em> and <em>Category</em>.</li>
+                                </ul>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
                             <span class="w-6 h-6 rounded-full bg-[#0d2342] dark:bg-blue-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">3</span>
                             <div>
-                                <strong class="text-slate-900 dark:text-slate-100 block text-xs sm:text-sm">Human-in-the-Loop (HITL) Verification</strong>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Review the extracted fields, choose from the <strong>7 Standard Academic Categories</strong>, assign any co-authors, and click <strong>Commit to Vault</strong>.</p>
+                                <strong class="text-slate-900 dark:text-slate-100 block text-xs sm:text-sm">Verify &amp; Commit</strong>
+                                <ul class="text-xs text-slate-500 dark:text-slate-400 mt-1 list-disc list-inside space-y-0.5">
+                                    <li>Review extracted fields and select a category.</li>
+                                    <li>Assign co-authors (optional) and click <strong>Commit to Vault</strong>.</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
 
                     <div class="pt-2">
                         <a href="upload.php" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0d2342] dark:bg-blue-600 hover:bg-[#14335e] dark:hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition-all">
-                            <span>Go to Upload &amp; Scan</span>
+                            <span>Go to Upload</span>
                             <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
                     </div>
@@ -350,9 +364,9 @@
 
                 <!-- Tab 3: Vault & Categories -->
                 <div id="tut-pane-vault" class="tut-content-pane hidden space-y-4">
-                    <p class="text-xs sm:text-sm leading-relaxed">
-                        Every document in the vault is standardized across <strong>7 official academic categories</strong> recognized by CHED &amp; AACCUP evaluators:
-                    </p>
+                    <ul class="text-xs sm:text-sm list-disc list-inside text-slate-600 dark:text-slate-300 space-y-1">
+                        <li>Records are organized into <strong><?= count(CategoryService::CATEGORIES) ?> official categories</strong> for AACCUP &amp; CHED evaluation:</li>
+                    </ul>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                         <?php foreach (CategoryService::CATEGORIES as $k => $c): ?>
@@ -371,16 +385,18 @@
                     <div class="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 space-y-1.5">
                         <strong class="text-blue-900 dark:text-blue-200 text-xs font-bold block flex items-center gap-1.5">
                             <i class="fa-solid fa-eye text-blue-600 dark:text-blue-400"></i>
-                            <span>In-App Document Viewer</span>
+                            <span>Vault Actions</span>
                         </strong>
-                        <p class="text-xs text-slate-600 dark:text-slate-300">
-                            You can inspect any uploaded certificate without opening new tabs. Click <strong>"View"</strong> on any record in the table or grid to load the full cryptographic certificate in a seamless overlay.
-                        </p>
+                        <ul class="text-xs text-slate-600 dark:text-slate-300 list-disc list-inside space-y-0.5">
+                            <li>Click <strong>Decrypt &amp; View</strong> to preview any record inline without leaving the page.</li>
+                            <li>Organize records into custom folders using <strong>+ New Folder</strong>.</li>
+                            <li>Use the collapsible <strong>Filters</strong> bar to filter by date, year, scope, or keyword.</li>
+                        </ul>
                     </div>
 
                     <div class="pt-2">
                         <a href="vault.php" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0d2342] dark:bg-blue-600 hover:bg-[#14335e] dark:hover:bg-blue-500 text-white font-bold text-xs shadow-sm transition-all">
-                            <span>Open Digital Vault</span>
+                            <span>Open Vault</span>
                             <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
                     </div>
@@ -388,31 +404,37 @@
 
                 <!-- Tab 4: Accreditation & PDF -->
                 <div id="tut-pane-export" class="tut-content-pane hidden space-y-4">
-                    <p class="text-xs sm:text-sm leading-relaxed">
-                        Accreditation Records enables one-click generation of official audit binders for AACCUP and CHED institutional visits.
-                    </p>
+                    <ul class="text-xs sm:text-sm list-disc list-inside text-slate-600 dark:text-slate-300">
+                        <li>Generate official AACCUP &amp; CHED accreditation PDF reports in one click.</li>
+                    </ul>
 
                     <div class="space-y-3">
                         <div class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
                             <span class="w-6 h-6 rounded-full bg-rose-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">1</span>
                             <div>
-                                <strong class="text-slate-900 dark:text-slate-100 block text-xs sm:text-sm">Filter by Accreditation Scope</strong>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Select a category (e.g. <em>Research Publications</em>) or use Quick Range Presets (e.g. <em>Nov - Dec Late Year</em>).</p>
+                                <strong class="text-slate-900 dark:text-slate-100 block text-xs sm:text-sm">Filter Scope</strong>
+                                <ul class="text-xs text-slate-500 dark:text-slate-400 mt-1 list-disc list-inside space-y-0.5">
+                                    <li>Filter by category, date range, year, scope, or faculty member.</li>
+                                    <li>Use the <strong>Hide / Show</strong> toggle on the Filters bar anytime.</li>
+                                </ul>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
                             <span class="w-6 h-6 rounded-full bg-rose-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">2</span>
                             <div>
-                                <strong class="text-slate-900 dark:text-slate-100 block text-xs sm:text-sm">Cryptographic Ledger Export</strong>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Click the large red <strong>"Export Official PDF Ledger"</strong> button. The system generates an A4 portrait PDF with page numbers, SHA-256 seal, and official ISUFST letterhead.</p>
+                                <strong class="text-slate-900 dark:text-slate-100 block text-xs sm:text-sm">Download PDF Report</strong>
+                                <ul class="text-xs text-slate-500 dark:text-slate-400 mt-1 list-disc list-inside space-y-0.5">
+                                    <li>Click <strong>Download PDF Report</strong> to export an A4 PDF ledger.</li>
+                                    <li>Includes the official ISUFST CICI header, footer, and signatory block.</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
 
                     <div class="pt-2">
-                        <a href="export.php" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 text-white font-bold text-xs shadow-md shadow-rose-600/30 transition-all">
-                            <span>Open Accreditation Records</span>
+                        <a href="export.php" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-sm transition-all">
+                            <span>Open Accreditation</span>
                             <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
                     </div>
@@ -426,27 +448,36 @@
                                 <i class="fa-solid fa-key text-blue-500"></i>
                                 <span>AES-256-CBC Encryption</span>
                             </strong>
-                            <p class="text-slate-500 dark:text-slate-400">All original documents stored in the vault are encrypted at rest with randomized IVs. No plaintext certificates reside on disk.</p>
+                            <ul class="text-slate-500 dark:text-slate-400 list-disc list-inside space-y-0.5">
+                                <li>All vault files are encrypted at rest with randomized IVs.</li>
+                                <li>No plaintext certificates are stored on disk.</li>
+                            </ul>
                         </div>
 
                         <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-1">
                             <strong class="text-slate-900 dark:text-slate-100 block font-bold flex items-center gap-1.5">
                                 <i class="fa-solid fa-clipboard-check text-emerald-500"></i>
-                                <span>Immutable Audit Logging</span>
+                                <span>RA 10173 Audit Logging</span>
                             </strong>
-                            <p class="text-slate-500 dark:text-slate-400">Compliant with RA 10173 (Data Privacy Act). Every single action (view, download, upload, export) is tracked with timestamp and source IP.</p>
+                            <ul class="text-slate-500 dark:text-slate-400 list-disc list-inside space-y-0.5">
+                                <li>Logs logins, uploads, views, downloads, deletions, and permission requests.</li>
+                                <li>Filterable by <strong>Requests</strong> in <strong>Audit Logs</strong>.</li>
+                            </ul>
                         </div>
                     </div>
 
-                        <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 space-y-1.5">
-                            <strong class="text-emerald-900 dark:text-emerald-200 text-xs font-bold block flex items-center gap-1.5">
-                                <i class="fa-solid fa-key text-emerald-600 dark:text-emerald-400"></i>
-                                <span>Dean Download Permission &amp; My History</span>
-                            </strong>
-                            <p class="text-xs text-slate-600 dark:text-slate-300">
-                                Faculty members can approve or deny Dean download requests directly in <strong>My Vault</strong>, and view their own uploaded records and activity timeline in <strong>My History</strong>. Uploads support PDF, Word (<code>.docx</code>), Excel (<code>.xlsx</code>/<code>.xls</code>), and images across all categories including <strong>Grade Sheets</strong>, <strong>Syllabus</strong>, <strong>Educational Attainment</strong>, and <strong>Eligibility</strong>.
-                            </p>
-                        </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 space-y-1.5">
+                        <strong class="text-emerald-900 dark:text-emerald-200 text-xs font-bold block flex items-center gap-1.5">
+                            <i class="fa-solid fa-key text-emerald-600 dark:text-emerald-400"></i>
+                            <span>Download Permission &amp; My History</span>
+                        </strong>
+                        <ul class="text-xs text-slate-600 dark:text-slate-300 list-disc list-inside space-y-0.5">
+                            <li>Dean must click <strong>Request Download</strong> on faculty-owned files.</li>
+                            <li>Faculty approve or deny requests in real time inside <strong>My Vault</strong>.</li>
+                            <li>Dean receives approval/denial alerts in the topbar <strong>Notification Bell</strong>.</li>
+                            <li>All users can view their records &amp; activity in <strong>My History</strong>.</li>
+                        </ul>
+                    </div>
 
                         <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 space-y-1.5">
                         <strong class="text-emerald-900 dark:text-emerald-200 text-xs font-bold block flex items-center gap-1.5">

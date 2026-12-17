@@ -588,8 +588,8 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                                 <div class="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-2.5">
                                     <i class="fa-solid fa-gauge-high text-indigo-600 dark:text-indigo-400 mt-0.5 flex-shrink-0"></i>
                                     <div class="min-w-0">
-                                        <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px] break-words">API Quota Monitored</p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums break-words">25,000 threshold synchronized with cloud OCR engine.</p>
+                                        <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px] break-words">Local Tesseract OCR Active</p>
+                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">100% on-premise text extraction with unlimited capacity.</p>
                                     </div>
                                 </div>
                                 <div class="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-2.5">

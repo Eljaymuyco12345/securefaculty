@@ -259,44 +259,47 @@ require_once __DIR__ . '/../layouts/layout_start.php';
                 LOCAL OCR STATUS
             </h3>
 
-            <!-- Gauge + Stats side by side matching Figure 4.3 -->
+            <?php
+            $tesseractReady = file_exists('C:\\Program Files\\Tesseract-OCR\\tesseract.exe')
+                || file_exists('C:\\Program Files (x86)\\Tesseract-OCR\\tesseract.exe')
+                || !empty(trim((string)@shell_exec(PHP_OS_FAMILY === 'Windows' ? 'where tesseract 2>NUL' : 'which tesseract 2>/dev/null')));
+            ?>
+            <!-- Gauge + Stats side by side -->
             <div class="flex flex-wrap sm:flex-nowrap items-center gap-4">
                 <!-- Circular Gauge -->
                 <div class="relative w-24 h-24 flex-shrink-0">
                     <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                         <path class="text-slate-100 dark:text-slate-800/80" stroke-width="3.5" stroke="currentColor" fill="none"
                             d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="text-[#1e58a8] dark:text-blue-500" stroke-dasharray="<?= min(100, max(5, $quota['percentage'])) ?>, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none"
+                        <path class="<?= $tesseractReady ? 'text-emerald-500' : 'text-amber-500' ?>" stroke-dasharray="<?= $tesseractReady ? '100' : '15' ?>, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none"
                             d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                     </svg>
                     <div class="absolute inset-0 flex flex-col items-center justify-center">
-                        <span class="text-lg font-black text-slate-900 dark:text-slate-100"><?= $quota['percentage'] ?>%</span>
-                        <span class="text-[9px] text-slate-400 dark:text-slate-500 font-bold uppercase">API Usage</span>
+                        <span class="text-base font-black text-slate-900 dark:text-slate-100"><?= $tesseractReady ? '100%' : '0%' ?></span>
+                        <span class="text-[9px] <?= $tesseractReady ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' ?> font-bold uppercase"><?= $tesseractReady ? 'Local' : 'Missing' ?></span>
                     </div>
                 </div>
 
-                <!-- Right-side stats text matching Figure 4.3 -->
+                <!-- Right-side stats text -->
                 <div class="text-left space-y-1 min-w-0 flex-1">
                     <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug font-medium">
-                        Real-Time Sync<br>with Cloud Engine<br>Quota Status
+                        On-Premise OCR Engine<br><?= $tesseractReady ? 'Tesseract 5 (Offline Ready)' : 'Tesseract Not Installed' ?>
                     </p>
                     <p class="text-xs font-bold text-slate-800 dark:text-slate-200">
-                        API Quota Remaining:
+                        OCR Capacity:
                     </p>
-                    <p class="text-sm font-black text-[#1e58a8] dark:text-blue-400">
-                        <?= number_format($quota['remaining']) ?> / <?= number_format($quota['monthly_limit']) ?>
-                        <i class="fa-solid fa-arrow-left text-[10px] text-slate-400 ml-1"></i>
+                    <p class="text-sm font-black <?= $tesseractReady ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' ?>">
+                        <?= $tesseractReady ? 'Unlimited (No External API)' : 'Install Tesseract OCR' ?>
                     </p>
                 </div>
             </div>
 
-            <!-- Green Secure Button -->
+            <!-- Status Pill -->
             <div class="mt-3">
-                <button type="button" onclick="showQuotaSecureDetails()"
-                        class="w-full py-2 px-3 rounded-full bg-[#1da055] hover:bg-[#188c49] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-check text-xs"></i>
-                    <span>Quota Secure (Click to Inspect)</span>
-                </button>
+                <div class="w-full py-2 px-3 rounded-full <?= $tesseractReady ? 'bg-[#1da055]' : 'bg-amber-600' ?> text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid <?= $tesseractReady ? 'fa-check' : 'fa-triangle-exclamation' ?> text-xs"></i>
+                    <span><?= $tesseractReady ? 'On-Premise OCR Active' : 'Tesseract OCR Missing' ?></span>
+                </div>
             </div>
         </div>
 
@@ -535,10 +538,10 @@ require_once __DIR__ . '/../layouts/layout_start.php';
 
     function showQuotaSecureDetails() {
         showSystemAlert({
-            title: 'Cloud OCR API Quota Compliant',
-            message: 'Real-time telemetry reports <?= number_format($quota['remaining']) ?> of <?= number_format($quota['monthly_limit']) ?> operations available this cycle (<?= $quota['percentage'] ?>% consumed). Original sensitive records remain safely stored on-premise.',
+            title: 'Local On-Premise OCR Active',
+            message: 'SecureFaculty uses Tesseract 5 OCR locally on-premise. All documents and extracted text stay 100% on this server with unlimited OCR capacity.',
             type: 'success',
-            buttonText: 'Close Telemetry'
+            buttonText: 'Close'
         });
     }
 
