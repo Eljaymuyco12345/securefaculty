@@ -724,9 +724,9 @@ Upload a file above to extract metadata.</div>
             icon: "fa-compress"
         },
         2: {
-            title: "Stage 2: Cloud Handshake & Quota Tracking",
-            desc: "An outbound HTTPS encrypted payload is transmitted to the cloud OCR engine (OCR.space API). Response headers are captured in real-time to synchronize the Dean's 25,000 monthly quota monitor while ensuring sensitive credentials remain safe.",
-            icon: "fa-cloud-arrow-up"
+            title: "Stage 2: Local On-Premise OCR Extraction",
+            desc: "Text is extracted 100% locally using Tesseract 5 OCR (for images and scanned PDFs) or direct XML/PDF parsing (for DOCX, XLSX, and digital PDFs), with zero external cloud transmission.",
+            icon: "fa-microchip"
         },
         3: {
             title: "Stage 3: Human-in-the-Loop (H-I-T-L) Validation",
@@ -1316,7 +1316,7 @@ Upload a file above to extract metadata.</div>
 
         window.demoTimeout1 = setTimeout(() => {
             setActiveStep(2);
-            updateModalProgress(50, 'Stage 2: OCR Cloud Engine Transmission & Text Extraction...');
+            updateModalProgress(50, 'Stage 2: Local Tesseract OCR & Text Extraction...');
             banner.innerHTML = `
                 <div class="flex flex-col items-center justify-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 py-3">
                     <div class="flex items-center gap-2">
