@@ -403,7 +403,7 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                         </div>
                         <div>
                             <span class="font-extrabold text-base tracking-tight text-white block leading-tight">SecureFaculty</span>
-                            <span class="text-[10px] text-blue-300 font-mono tracking-wider uppercase block font-semibold leading-tight">ISUFST CICI &bull; MAIN POBLACION</span>
+                            <span class="text-[10px] text-blue-300 font-mono tracking-wider uppercase block font-semibold leading-tight">ISUFST CICI<br>MAIN POBLACION</span>
                         </div>
                     </div>
                     <!-- Close button on mobile -->

@@ -12,18 +12,7 @@ class UserService {
     public static function create(array $input): array {
         $username = trim($input['username'] ?? '');
         $password = trim($input['password'] ?? '');
-        $username = $user['username'] ?? '';
-        if (array_key_exists('username', $input)) {
-            $username = trim((string)($input['username'] ?? ''));
-            if (!preg_match('/^[a-zA-Z0-9._-]{3,32}$/', $username)) {
-                return ['success' => false, 'code' => 400, 'message' => 'Username must be between 3 and 32 characters and contain only letters, numbers, dots, underscores, or hyphens.'];
-            }
-            $existingUser = UserDAO::findByUsername($username);
-            if ($existingUser && (int)$existingUser['id'] !== $userId) {
-                return ['success' => false, 'code' => 409, 'message' => 'Username already registered.'];
-            }
-            $input['username'] = $username;
-        }
+        $username = trim((string)($input['username'] ?? ''));
 
         $fullName = trim($input['full_name'] ?? '');
         $email = trim($input['email'] ?? '');

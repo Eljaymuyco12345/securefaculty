@@ -1023,8 +1023,30 @@ def main():
     parser.add_argument("--outdir", help="Directory where files will be unpacked and staged")
     parser.add_argument("--apikey", default="helloworld", help="OCR.space API key")
     parser.add_argument("--convert-to-pdf", help="Directly convert any input file (docx/image/pdf) to PDF")
-    parser.add_argument("--out", help="Output path for PDF conversion")
+    parser.add_argument("--render-preview", help="Render PDF pages to PNGs for view-only preview")
+    parser.add_argument("--out", help="Output path for PDF conversion or PNG preview directory")
     args = parser.parse_args()
+
+    if args.render_preview:
+        if not os.path.exists(args.render_preview):
+            print(json.dumps({"status": "error", "message": "PDF file not found"}))
+            return
+        out_dir = args.out or os.path.dirname(os.path.abspath(args.render_preview))
+        os.makedirs(out_dir, exist_ok=True)
+        try:
+            import fitz
+            doc = fitz.open(args.render_preview)
+            pages = []
+            for idx in range(min(10, len(doc))):
+                pix = doc[idx].get_pixmap(dpi=150)
+                out_png = os.path.join(out_dir, f"page_{idx + 1}.png")
+                pix.save(out_png)
+                pages.append(os.path.basename(out_png))
+            doc.close()
+            print(json.dumps({"status": "success", "pages": pages}))
+        except Exception as e:
+            print(json.dumps({"status": "error", "message": str(e)}))
+        return
 
     if args.convert_to_pdf:
         if not os.path.exists(args.convert_to_pdf):
