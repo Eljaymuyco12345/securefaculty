@@ -21,6 +21,11 @@ $csrfToken = AuthService::getCsrfToken();
             if (theme === 'dark') document.documentElement.classList.add('dark');
         })();
     </script>
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <style>
+        input[type="password"]::-ms-reveal,
+        input[type="password"]::-ms-clear { display: none; }
+    </style>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -93,15 +98,25 @@ $csrfToken = AuthService::getCsrfToken();
                 <label for="fp_new_pass" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">
                     New Password (min. 6 characters)
                 </label>
-                <input type="password" id="fp_new_pass" required minlength="6" autocomplete="new-password"
-                       class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="relative">
+                    <input type="password" id="fp_new_pass" required minlength="6" autocomplete="new-password"
+                           class="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="button" onclick="toggleFpPass('fp_new_pass', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer" title="Show / Hide Password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
             </div>
             <div>
                 <label for="fp_confirm_pass" class="block font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Confirm New Password
                 </label>
-                <input type="password" id="fp_confirm_pass" required minlength="6" autocomplete="new-password"
-                       class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="relative">
+                    <input type="password" id="fp_confirm_pass" required minlength="6" autocomplete="new-password"
+                           class="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="button" onclick="toggleFpPass('fp_confirm_pass', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer" title="Show / Hide Password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
             </div>
             <button type="submit" id="fp-btn-step2"
                     class="w-full py-2.5 px-5 rounded-full bg-[#1da055] hover:bg-[#188c49] text-white font-bold uppercase tracking-wide shadow-md transition-all cursor-pointer flex items-center justify-center gap-2">
@@ -122,6 +137,18 @@ $csrfToken = AuthService::getCsrfToken();
     </div>
 
     <script>
+        function toggleFpPass(id, btn) {
+            const inp = document.getElementById(id);
+            const ic = btn?.querySelector('i');
+            if (!inp) return;
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                if (ic) ic.className = 'fa-regular fa-eye-slash';
+            } else {
+                inp.type = 'password';
+                if (ic) ic.className = 'fa-regular fa-eye';
+            }
+        }
         const CSRF_TOKEN = <?= json_encode($csrfToken) ?>;
 
         function showFpAlert(message, type) {

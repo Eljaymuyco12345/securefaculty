@@ -423,8 +423,13 @@ setInterval(pollDownloadRequests, 10000);
             'Syllabus' => 'Syllabus',
             'Other' => 'Other / Custom'
         ];
+        $catIdx = 0;
+        $extraCatCount = 0;
         foreach ($tabs as $key => $label):
             $isActive = ($category === $key);
+            $isExtra = ($catIdx >= 6 && !$isActive);
+            if ($isExtra) $extraCatCount++;
+            $catIdx++;
             $tabUrl = 'vault.php?view=' . urlencode($viewMode) . '&category=' . urlencode($key);
             if ($isDean && $targetFacultyId) $tabUrl .= '&faculty_id=' . $targetFacultyId;
             if ($search) $tabUrl .= '&search=' . urlencode($search);
@@ -435,10 +440,17 @@ setInterval(pollDownloadRequests, 10000);
             if ($folderFilter !== 'all') $tabUrl .= '&folder_id=' . urlencode((string)$folderFilter);
         ?>
             <a href="<?= $tabUrl ?>"
-               class="px-3 py-1.5 rounded-lg text-xs break-words max-w-full transition-all <?= $isActive ? 'bg-[#0d2342] dark:bg-blue-600 text-white font-bold shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700' ?>">
+               class="<?= $isExtra ? 'vault-extra-cat hidden ' : '' ?>px-3 py-1.5 rounded-lg text-xs break-words max-w-full transition-all <?= $isActive ? 'bg-[#0d2342] dark:bg-blue-600 text-white font-bold shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700' ?>">
                 <?= $label ?>
             </a>
         <?php endforeach; ?>
+        <?php if ($extraCatCount > 0): ?>
+            <button type="button" id="vaultCatToggleBtn" onclick="toggleVaultExtraCats()"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-blue-600 dark:text-blue-400 inline-flex items-center gap-1.5 transition-all cursor-pointer">
+                <span id="vaultCatToggleLabel">More (<?= $extraCatCount ?>)</span>
+                <i id="vaultCatToggleIcon" class="fa-solid fa-chevron-down text-[9px]"></i>
+            </button>
+        <?php endif; ?>
     </div>
     <?php
         $activeFilterCount = ($search !== '' ? 1 : 0) + ($dateFrom !== '' ? 1 : 0) + ($dateTo !== '' ? 1 : 0) + ($issuedYear !== '' ? 1 : 0) + (($scope ?? 'All') !== 'All' ? 1 : 0) + ($isDean && $targetFacultyId ? 1 : 0);
@@ -954,38 +966,46 @@ setInterval(pollDownloadRequests, 10000);
                         </div>
                     <?php endif; ?>
 
-                    <!-- Cert No. -->
-                    <?php if (!empty($cert['cert_number'])): ?>
-                        <p class="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-2 flex items-start gap-1.5 whitespace-normal break-all min-w-0">
-                            <i class="fa-solid fa-hashtag text-[9px] text-slate-400 mt-0.5 flex-shrink-0"></i>
-                            <span class="min-w-0 break-all">Ref: <?= htmlspecialchars($cert['cert_number']) ?></span>
-                        </p>
-                    <?php endif; ?>
-
-                    <!-- Issuer -->
-                    <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1 flex items-start gap-1.5 min-w-0">
-                        <i class="fa-solid fa-building-columns text-[10px] text-slate-400 mt-0.5 flex-shrink-0"></i>
-                        <span class="min-w-0 whitespace-normal break-words"><?= htmlspecialchars($cert['issuer']) ?></span>
-                    </p>
-
-                    <!-- Place Issued / Venue -->
-                    <?php $place = !empty($cert['place_issued']) ? $cert['place_issued'] : (!empty($cert['venue']) ? $cert['venue'] : ''); ?>
-                    <?php if ($place): ?>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 flex items-start gap-1.5 whitespace-normal break-words min-w-0" title="Venue / Place: <?= htmlspecialchars($place) ?>">
-                            <i class="fa-solid fa-location-dot text-[10px] text-rose-500 mt-0.5 flex-shrink-0"></i>
-                            <span class="min-w-0 whitespace-normal break-words">Venue / Place: <strong class="text-slate-700 dark:text-slate-300"><?= htmlspecialchars($place) ?></strong></span>
-                        </p>
-                    <?php endif; ?>
-
                     <!-- Date Issued -->
-                    <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-1.5 font-mono">
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1.5 flex flex-wrap items-center gap-1.5 font-mono">
                         <i class="fa-regular fa-calendar-check text-[10px] text-blue-600 flex-shrink-0"></i>
                         <span>Date Issued: <strong class="text-slate-800 dark:text-slate-200 font-mono"><?= htmlspecialchars(DateHelper::formatDate($cert['date_issued'] ?? null)) ?></strong></span>
                     </p>
 
-                    <!-- Folder Status Indicator -->
-                    <div class="mt-2">
-                        <?= renderFolderIndicatorBadge($cert, $folderLookup, $viewMode) ?>
+                    <button type="button" onclick="toggleCardDetails(<?= (int)$cert['id'] ?>, this)"
+                            class="mt-2 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 cursor-pointer">
+                        <span>See Details</span>
+                        <i class="fa-solid fa-chevron-down text-[9px]"></i>
+                    </button>
+
+                    <div id="card-details-<?= (int)$cert['id'] ?>" class="hidden mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+                        <!-- Cert No. -->
+                        <?php if (!empty($cert['cert_number'])): ?>
+                            <p class="text-[10px] font-mono text-slate-500 dark:text-slate-400 flex items-start gap-1.5 whitespace-normal break-all min-w-0">
+                                <i class="fa-solid fa-hashtag text-[9px] text-slate-400 mt-0.5 flex-shrink-0"></i>
+                                <span class="min-w-0 break-all">Ref: <?= htmlspecialchars($cert['cert_number']) ?></span>
+                            </p>
+                        <?php endif; ?>
+
+                        <!-- Issuer -->
+                        <p class="text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-1.5 min-w-0">
+                            <i class="fa-solid fa-building-columns text-[10px] text-slate-400 mt-0.5 flex-shrink-0"></i>
+                            <span class="min-w-0 whitespace-normal break-words"><?= htmlspecialchars($cert['issuer']) ?></span>
+                        </p>
+
+                        <!-- Place Issued / Venue -->
+                        <?php $place = !empty($cert['place_issued']) ? $cert['place_issued'] : (!empty($cert['venue']) ? $cert['venue'] : ''); ?>
+                        <?php if ($place): ?>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 flex items-start gap-1.5 whitespace-normal break-words min-w-0" title="Venue / Place: <?= htmlspecialchars($place) ?>">
+                                <i class="fa-solid fa-location-dot text-[10px] text-rose-500 mt-0.5 flex-shrink-0"></i>
+                                <span class="min-w-0 whitespace-normal break-words">Venue / Place: <strong class="text-slate-700 dark:text-slate-300"><?= htmlspecialchars($place) ?></strong></span>
+                            </p>
+                        <?php endif; ?>
+
+                        <!-- Folder Status Indicator -->
+                        <div class="pt-0.5">
+                            <?= renderFolderIndicatorBadge($cert, $folderLookup, $viewMode) ?>
+                        </div>
                     </div>
                 </div>
 
@@ -1839,6 +1859,27 @@ setInterval(pollDownloadRequests, 10000);
         } finally {
             if (reqBtn) reqBtn.disabled = false;
         }
+    }
+    function toggleVaultExtraCats() {
+        const items = document.querySelectorAll('.vault-extra-cat');
+        const lbl = document.getElementById('vaultCatToggleLabel');
+        const icon = document.getElementById('vaultCatToggleIcon');
+        if (!items.length) return;
+        const willShow = items[0].classList.contains('hidden');
+        items.forEach(el => el.classList.toggle('hidden', !willShow));
+        if (lbl) lbl.textContent = willShow ? 'Less' : 'More (' + items.length + ')';
+        if (icon) icon.className = willShow ? 'fa-solid fa-chevron-up text-[9px]' : 'fa-solid fa-chevron-down text-[9px]';
+    }
+
+    function toggleCardDetails(certId, btn) {
+        const box = document.getElementById('card-details-' + certId);
+        if (!box) return;
+        const willShow = box.classList.contains('hidden');
+        box.classList.toggle('hidden', !willShow);
+        const span = btn?.querySelector('span');
+        const icon = btn?.querySelector('i');
+        if (span) span.textContent = willShow ? 'Hide Details' : 'See Details';
+        if (icon) icon.className = willShow ? 'fa-solid fa-chevron-up text-[9px]' : 'fa-solid fa-chevron-down text-[9px]';
     }
 </script>
 

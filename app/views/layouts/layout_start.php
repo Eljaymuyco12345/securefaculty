@@ -372,7 +372,7 @@ $searchAction = basename($_SERVER['PHP_SELF']);
         }
     </style>
 </head>
-<body class="bg-[#f0f4f8] dark:bg-[#081225] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased overflow-x-hidden">
+<body class="bg-[#f0f4f8] dark:bg-[#081225] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased overflow-x-clip">
 
     <!-- Real-Time Network & Offline Status Banner (Item 11 Option A) -->
     <div id="system-offline-banner" class="hidden fixed top-0 inset-x-0 z-[100] px-4 py-2 text-xs font-semibold shadow-md flex items-center justify-between gap-2 transition-all duration-300">
@@ -520,7 +520,7 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                         <i class="fa-solid fa-bars"></i>
                     </button>
 
-                    <?php if (($activeNav ?? '') !== 'pipeline'): ?>
+                    <?php if (!in_array(($activeNav ?? ''), ['pipeline', 'dashboard'], true)): ?>
                     <!-- Global Functional Search Bar -->
                     <form method="GET" action="<?= htmlspecialchars($searchAction) ?>" class="relative flex-1 min-w-0 max-w-[210px] sm:max-w-xs md:w-80">
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -572,34 +572,12 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                             <div id="dean-notif-list" class="divide-y divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800">
                                 <div class="p-3 text-[11px] text-slate-400 dark:text-slate-500 text-center">No recent download request responses.</div>
                             </div>
+                            <a href="audit_logs.php?action=REQUESTS" class="block px-3 py-2 text-center text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                                See all
+                            </a>
+                            <?php else: ?>
+                            <div class="p-3 text-[11px] text-slate-400 dark:text-slate-500 text-center">No notifications.</div>
                             <?php endif; ?>
-                            <div class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                                <span class="font-bold text-slate-900 dark:text-slate-100 truncate min-w-0">System Telemetry & Alerts</span>
-                                <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 flex-shrink-0">Online</span>
-                            </div>
-                            <div class="divide-y divide-slate-100 dark:divide-slate-800">
-                                <div class="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-2.5">
-                                    <i class="fa-solid fa-shield-halved text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0"></i>
-                                    <div class="min-w-0">
-                                        <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px] break-words">AES-256 Vault Active</p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">Volatile memory decryption with zero plain disk exposure.</p>
-                                    </div>
-                                </div>
-                                <div class="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-2.5">
-                                    <i class="fa-solid fa-gauge-high text-indigo-600 dark:text-indigo-400 mt-0.5 flex-shrink-0"></i>
-                                    <div class="min-w-0">
-                                        <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px] break-words">Local Tesseract OCR Active</p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">100% on-premise text extraction with unlimited capacity.</p>
-                                    </div>
-                                </div>
-                                <div class="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors flex gap-2.5">
-                                    <i class="fa-solid fa-clipboard-check text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0"></i>
-                                    <div class="min-w-0">
-                                        <p class="font-semibold text-slate-800 dark:text-slate-200 text-[11px] break-words">RA 10173 Audit Ledger</p>
-                                        <p class="text-[10px] text-slate-500 dark:text-slate-400 break-words">Real-time immutable logging active for all operations.</p>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
 
