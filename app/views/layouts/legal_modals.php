@@ -27,42 +27,17 @@
             </button>
         </div>
 
-        <div class="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs leading-relaxed flex-1 min-h-0 break-words">
+        <div class="p-4 sm:p-6 overflow-y-auto space-y-3 text-xs leading-relaxed flex-1 min-h-0 break-words">
             <p class="text-slate-600 dark:text-slate-300">
-                In accordance with the <strong>Philippine Data Privacy Act of 2012 (Republic Act No. 10173)</strong>, Iloilo State University of Fisheries Science and Technology &ndash; College of Information and Computing Studies (ISUFST CICI) is committed to protecting the confidentiality, integrity, and security of faculty personal information and credential records processed within <strong>SecureFaculty</strong>.
+                Under <strong>RA 10173 (Data Privacy Act of 2012)</strong>, ISUFST &ndash; College of Informatics and Computing Innovations (CICI) protects your personal data and faculty records in <strong>SecureFaculty</strong>.
             </p>
-
-            <div>
-                <h4 class="font-bold text-slate-900 dark:text-slate-100 mb-1">1. Information We Collect</h4>
-                <ul class="list-disc pl-5 space-y-1">
-                    <li><strong>Account &amp; Profile Data:</strong> Full name, username, institutional email address, employee ID, department, academic rank, specialization, and optional profile photo.</li>
-                    <li><strong>Faculty Credential Assets:</strong> Uploaded certificates, research publications, training records, and OCR-extracted metadata (title, issuer, date issued, venue, scope, and indexing).</li>
-                    <li><strong>Security &amp; Audit Telemetry:</strong> Authentication events, document views, downloads, uploads, exports, timestamps, and source IP addresses.</li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="font-bold text-slate-900 dark:text-slate-100 mb-1">2. Purpose of Processing</h4>
-                <p>
-                    Collected data is processed strictly for official academic credential archiving, faculty portfolio management, AACCUP accreditation compliance reporting, and institutional security auditing.
-                </p>
-            </div>
-
-            <div>
-                <h4 class="font-bold text-slate-900 dark:text-slate-100 mb-1">3. Security Safeguards</h4>
-                <ul class="list-disc pl-5 space-y-1">
-                    <li><strong>Encryption at Rest:</strong> Uploaded documents are encrypted with AES-256 and decrypted only Just-in-Time for authorized viewing or download.</li>
-                    <li><strong>Access Governance:</strong> Passwords are Bcrypt-hashed, access is governed by Role-Based Access Control (Faculty vs. Dean/Administrator), and idle sessions expire automatically after 10 minutes of inactivity.</li>
-                    <li><strong>Zero Plaintext Staging:</strong> Temporary OCR and conversion artifacts are purged immediately after vault commit.</li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="font-bold text-slate-900 dark:text-slate-100 mb-1">4. Access, Retention &amp; Data Subject Rights</h4>
-                <p>
-                    Only the record owner (including tagged co-authors where applicable) and authorized CICI Dean/Administrators may access archived records. Under RA 10173, you have the right to be informed, access your records, request rectification of inaccurate metadata, and request permanent deletion of your uploaded assets through the vault or your department administrator.
-                </p>
-            </div>
+            <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Data Collected:</strong> Account info (name, username, email, rank, ID), uploaded records &amp; metadata, and audit logs.</li>
+                <li><strong>Purpose:</strong> Academic archiving, faculty portfolios, AACCUP accreditation reports, and security auditing.</li>
+                <li><strong>Security:</strong> AES-256 encryption at rest, Bcrypt passwords, 100% local Tesseract OCR, and 10-minute auto-logout.</li>
+                <li><strong>Access &amp; Consent:</strong> Only the owner and authorized Dean/Admin may view records; Dean downloads require faculty approval.</li>
+                <li><strong>Your Rights:</strong> You may view, correct, or delete your records anytime under RA 10173.</li>
+            </ul>
         </div>
 
         <div class="px-4 sm:px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0c1830] flex flex-wrap justify-end gap-2 flex-shrink-0">
@@ -97,38 +72,16 @@
             </button>
         </div>
 
-        <div class="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs leading-relaxed flex-1 min-h-0 break-words">
+        <div class="p-4 sm:p-6 overflow-y-auto space-y-3 text-xs leading-relaxed flex-1 min-h-0 break-words">
             <p class="text-slate-600 dark:text-slate-300">
-                By accessing or using <strong>SecureFaculty</strong>, you agree to comply with the following institutional terms governing the ISUFST CICI Systematic Records Management Portal:
+                By using <strong>SecureFaculty</strong>, you agree to the following rules:
             </p>
-
-            <div>
-                <h4 class="font-bold text-slate-900 dark:text-slate-100 mb-1">1. Authorized Institutional Access</h4>
-                <p>
-                    Access is restricted to authorized ISUFST CICI faculty members, Dean clearance officers, and designated system administrators. Sharing credentials, impersonating another user, or attempting to bypass Role-Based Access Control (RBAC) is strictly prohibited.
-                </p>
-            </div>
-
-            <div>
-                <h4 class="font-bold text-slate-900 dark:text-slate-100 mb-1">2. Document Authenticity &amp; Accuracy</h4>
-                <p>
-                    You are solely responsible for ensuring that every certificate, publication, or credential uploaded to the vault is genuine, accurate, and free from tampering. OCR-extracted fields must be reviewed and verified before committing records to the vault.
-                </p>
-            </div>
-
-            <div>
-                <h4 class="font-bold text-slate-900 dark:text-slate-100 mb-1">3. Confidentiality &amp; Unattended Terminals</h4>
-                <p>
-                    Decrypted documents downloaded for official use must be handled responsibly. Users must lock or sign out of shared or unattended workstations; as an added safeguard, inactive sessions automatically log out after 10 minutes.
-                </p>
-            </div>
-
-            <div>
-                <h4 class="font-bold text-slate-900 dark:text-slate-100 mb-1">4. Immutable Audit Logging</h4>
-                <p>
-                    All system interactions&mdash;including sign-ins, failed login attempts, uploads, document previews, downloads, deletions, and accreditation exports&mdash;are logged in the RA 10173 Compliance Audit Ledger for institutional accountability.
-                </p>
-            </div>
+            <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Authorized Access Only:</strong> For ISUFST CICI faculty, Dean officers, and admins. Do not share accounts or bypass permissions.</li>
+                <li><strong>Authentic Records:</strong> Upload only genuine documents and verify OCR-extracted fields before saving.</li>
+                <li><strong>Keep It Secure:</strong> Handle downloaded files responsibly and log out on shared devices (auto-logout after 10 minutes idle).</li>
+                <li><strong>Audit Logging:</strong> Logins, uploads, views, downloads, deletions, and permission requests are logged under RA 10173.</li>
+            </ul>
         </div>
 
         <div class="px-4 sm:px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0c1830] flex flex-wrap justify-end gap-2 flex-shrink-0">

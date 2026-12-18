@@ -28,6 +28,22 @@ if (!function_exists('renderFolderIndicatorBadge')) {
         return '<span title="Not yet placed in any folder" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700/80"><i class="fa-regular fa-folder text-[9px]"></i><span>Unfiled</span></span>';
     }
 }
+
+if (!function_exists('getFacultyNameColor')) {
+    function getFacultyNameColor(int $facultyId): string {
+        $palette = [
+            'text-blue-700 dark:text-blue-400',
+            'text-emerald-700 dark:text-emerald-400',
+            'text-purple-700 dark:text-purple-400',
+            'text-amber-700 dark:text-amber-400',
+            'text-rose-700 dark:text-rose-400',
+            'text-cyan-700 dark:text-cyan-400',
+            'text-indigo-700 dark:text-indigo-400',
+            'text-teal-700 dark:text-teal-400',
+        ];
+        return $palette[abs($facultyId) % count($palette)];
+    }
+}
 $currentFolder = $currentFolder ?? null;
 $availableYears = $availableYears ?? [];
 $facultyMembers = $facultyMembers ?? [];
@@ -781,7 +797,7 @@ setInterval(pollDownloadRequests, 10000);
                                         </div>
                                         <div class="text-[10px] text-slate-600 dark:text-slate-300">
                                             <span class="text-slate-400 dark:text-slate-500 text-[9px] block">Uploaded by Lead Author:</span>
-                                            <strong class="text-slate-800 dark:text-slate-200 block whitespace-normal break-words" title="<?= htmlspecialchars($cert['faculty_name']) ?>"><?= htmlspecialchars($cert['faculty_name']) ?></strong>
+                                            <strong class="<?= getFacultyNameColor((int)($cert['faculty_id'] ?? 0)) ?> block whitespace-normal break-words" title="<?= htmlspecialchars($cert['faculty_name']) ?>"><?= htmlspecialchars($cert['faculty_name']) ?></strong>
                                         </div>
                                         <?php if (!empty($cert['co_authors'])): ?>
                                             <div class="text-[9px] text-purple-600 dark:text-purple-400 font-medium pt-0.5 whitespace-normal break-words" title="All Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
@@ -943,7 +959,7 @@ setInterval(pollDownloadRequests, 10000);
                             </div>
                             <div class="text-[10px] text-slate-600 dark:text-slate-300">
                                 <span class="text-slate-500 dark:text-slate-400 text-[9px] block">Uploaded by Lead Author:</span>
-                                <strong class="text-slate-800 dark:text-slate-200 block whitespace-normal break-words" title="<?= htmlspecialchars($cert['faculty_name']) ?>"><?= htmlspecialchars($cert['faculty_name']) ?></strong>
+                                <strong class="<?= getFacultyNameColor((int)($cert['faculty_id'] ?? 0)) ?> block whitespace-normal break-words" title="<?= htmlspecialchars($cert['faculty_name']) ?>"><?= htmlspecialchars($cert['faculty_name']) ?></strong>
                             </div>
                             <?php if (!empty($cert['co_authors'])): ?>
                                 <p class="text-[9px] text-purple-700 dark:text-purple-400 font-medium whitespace-normal break-words pt-0.5" title="All Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
@@ -955,7 +971,7 @@ setInterval(pollDownloadRequests, 10000);
                         <div class="mt-2 space-y-0.5">
                             <p class="text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-1.5">
                                 <i class="fa-solid fa-user-graduate text-[10px] text-indigo-400 mt-0.5 flex-shrink-0"></i>
-                                <span class="whitespace-normal break-words">Lead Author: <strong class="text-slate-800 dark:text-slate-200"><?= htmlspecialchars($cert['faculty_name'] ?? $currentUser['full_name']) ?></strong><?php if (!$isDean && $isOwner): ?> <span class="text-[9px] font-bold text-blue-600 dark:text-blue-400">(You)</span><?php endif; ?></span>
+                                <span class="whitespace-normal break-words">Lead Author: <strong class="<?= getFacultyNameColor((int)($cert['faculty_id'] ?? 0)) ?>"><?= htmlspecialchars($cert['faculty_name'] ?? $currentUser['full_name']) ?></strong><?php if (!$isDean && $isOwner): ?> <span class="text-[9px] font-bold text-blue-600 dark:text-blue-400">(You)</span><?php endif; ?></span>
                             </p>
                             <?php if (!empty($cert['co_authors'])): ?>
                                 <p class="text-[10px] text-purple-600 dark:text-purple-400 flex items-start gap-1.5 whitespace-normal break-words" title="Co-Authors: <?= htmlspecialchars($cert['co_authors']) ?>">
@@ -1788,9 +1804,11 @@ setInterval(pollDownloadRequests, 10000);
         currentPreviewCertId = certId;
         const pdfBtn = document.getElementById('docPreviewDownload');
         const docxBtn = document.getElementById('docPreviewDownloadDocx');
+        const newTabBtn = document.getElementById('docPreviewNewTab');
         const reqBtn = document.getElementById('docPreviewReqBtn');
         const pendingBadge = document.getElementById('docPreviewPendingBadge');
         const dialog = document.getElementById('docPreviewModal');
+        const iframe = document.getElementById('docPreviewIframe');
         if (!reqBtn || !pendingBadge) return;
 
         reqBtn.classList.add('hidden');
@@ -1803,15 +1821,22 @@ setInterval(pollDownloadRequests, 10000);
             if (data.permission === 'approved') {
                 stopDeanPermPoll();
                 if (pdfBtn) pdfBtn.classList.remove('hidden');
+                if (newTabBtn) newTabBtn.classList.remove('hidden');
                 if (docxBtn && docxBtn.getAttribute('data-is-office') === '1') {
                     docxBtn.classList.remove('hidden');
                 }
+                if (iframe && iframe.getAttribute('data-view-only') === '1') {
+                    iframe.removeAttribute('data-view-only');
+                    iframe.src = 'view_document.php?id=' + encodeURIComponent(certId);
+                }
             } else if (data.permission === 'pending') {
                 if (pdfBtn) pdfBtn.classList.add('hidden');
+                if (newTabBtn) newTabBtn.classList.add('hidden');
                 if (docxBtn) {
                     if (!docxBtn.classList.contains('hidden')) docxBtn.setAttribute('data-is-office', '1');
                     docxBtn.classList.add('hidden');
                 }
+                if (iframe) iframe.setAttribute('data-view-only', '1');
                 pendingBadge.classList.remove('hidden');
                 if (!deanPermPollTimer && dialog && dialog.open) {
                     deanPermPollTimer = setInterval(() => {
@@ -1822,10 +1847,12 @@ setInterval(pollDownloadRequests, 10000);
             } else {
                 stopDeanPermPoll();
                 if (pdfBtn) pdfBtn.classList.add('hidden');
+                if (newTabBtn) newTabBtn.classList.add('hidden');
                 if (docxBtn) {
                     if (!docxBtn.classList.contains('hidden')) docxBtn.setAttribute('data-is-office', '1');
                     docxBtn.classList.add('hidden');
                 }
+                if (iframe) iframe.setAttribute('data-view-only', '1');
                 reqBtn.classList.remove('hidden');
             }
         } catch (e) {}

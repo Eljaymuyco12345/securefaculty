@@ -30,17 +30,16 @@ class DocumentController extends BaseController {
 
         $isDownload = isset($_GET['download']) && $_GET['download'] == '1';
         $requestedFormat = strtolower(trim((string)($_GET['format'] ?? '')));
+        $needsDeanApproval = $isDean && (int)($cert['faculty_id'] ?? $cert['user_id'] ?? 0) !== (int)$currentUser['id'] && !DownloadRequestDAO::isApproved($id, (int)$currentUser['id']);
 
-        if ($isDownload && $isDean && (int)($cert['faculty_id'] ?? $cert['user_id'] ?? 0) !== (int)$currentUser['id']) {
-            if (!DownloadRequestDAO::isApproved($id, (int)$currentUser['id'])) {
-                if (!headers_sent()) {
-                    http_response_code(403);
-                    header('Content-Type: text/html; charset=UTF-8');
-                }
-                AuditLogger::log('DOWNLOAD_PERMISSION_REQUIRED', "Blocked unapproved Dean download for certificate #{$id}: '{$cert['title']}'");
-                echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Permission Required | SecureFaculty</title></head><body style="font-family:sans-serif;padding:2rem;background:#081225;color:#e2e8f0;"><div style="max-width:32rem;margin:auto;background:#111c36;padding:2rem;border-radius:0.75rem;border:1px solid #1e293b;"><h2 style="color:#f59e0b;">Faculty Permission Required</h2><p>You need approval from the faculty owner before downloading this file. Please open the record in Vault and click <strong>Request Download</strong>.</p><p><a href="vault.php" style="color:#38bdf8;">Return to Vault</a></p></div></body></html>';
-                exit;
+        if ($isDownload && $needsDeanApproval) {
+            if (!headers_sent()) {
+                http_response_code(403);
+                header('Content-Type: text/html; charset=UTF-8');
             }
+            AuditLogger::log('DOWNLOAD_PERMISSION_REQUIRED', "Blocked unapproved Dean download for certificate #{$id}: '{$cert['title']}'");
+            echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Permission Required | SecureFaculty</title></head><body style="font-family:sans-serif;padding:2rem;background:#081225;color:#e2e8f0;"><div style="max-width:32rem;margin:auto;background:#111c36;padding:2rem;border-radius:0.75rem;border:1px solid #1e293b;"><h2 style="color:#f59e0b;">Faculty Permission Required</h2><p>You need approval from the faculty owner before downloading this file. Please open the record in Vault and click <strong>Request Download</strong>.</p><p><a href="vault.php" style="color:#38bdf8;">Return to Vault</a></p></div></body></html>';
+            exit;
         }
 
         $delivery = $this->resolveDeliveryPayload($cert, $decryptedBytes, $isDownload, $requestedFormat);
@@ -55,6 +54,12 @@ class DocumentController extends BaseController {
 
         $action = $isDownload ? 'DOWNLOAD_DOCUMENT' : 'VIEW_DOCUMENT';
         AuditLogger::log($action, "Just-in-Time Decryption ({$delivery['format_label']}) executed for certificate #{$id}: '{$cert['title']}'", (int)($cert['faculty_id'] ?? $id));
+
+        // View-Only Protected Mode for unapproved Dean previews (never expose raw PDF/DOCX bytes)
+        if ($needsDeanApproval && !$isDownload) {
+            $this->renderViewOnlyProtectedPreview($delivery['bytes'], $cert['title'] ?? 'Document');
+            exit;
+        }
 
         // Clean any active output buffers to guarantee binary stream integrity
         while (ob_get_level() > 0) {
@@ -156,5 +161,57 @@ class DocumentController extends BaseController {
             'disposition'    => $disposition,
             'format_label'   => $serveOriginal ? strtoupper($ext) : 'PDF',
         ];
+    }
+
+    private function renderViewOnlyProtectedPreview(string $pdfBytes, string $title): void {
+        $pythonBin = $this->getPythonBinary();
+        $token = bin2hex(random_bytes(8));
+        $tmpDir = TEMP_DIR . DIRECTORY_SEPARATOR . 'pv_' . $token;
+        @mkdir($tmpDir, 0755, true);
+        $tmpPdf = $tmpDir . DIRECTORY_SEPARATOR . 'source.pdf';
+        file_put_contents($tmpPdf, $pdfBytes);
+
+        $cmd = sprintf(
+            '%s %s --render-preview %s --out %s 2>&1',
+            escapeshellcmd($pythonBin),
+            escapeshellarg(PYTHON_ENGINE_PATH),
+            escapeshellarg($tmpPdf),
+            escapeshellarg($tmpDir)
+        );
+        $out = shell_exec($cmd);
+        $res = json_decode((string)$out, true);
+
+        $imagesHtml = '';
+        if (!empty($res['status']) && $res['status'] === 'success' && !empty($res['pages'])) {
+            foreach ($res['pages'] as $pg) {
+                $pgPath = $tmpDir . DIRECTORY_SEPARATOR . basename((string)$pg);
+                if (is_file($pgPath)) {
+                    $b64 = base64_encode((string)file_get_contents($pgPath));
+                    $imagesHtml .= '<div class="page-wrap"><img src="data:image/png;base64,' . $b64 . '" draggable="false" alt="Protected Preview"></div>';
+                    @unlink($pgPath);
+                }
+            }
+        }
+        @unlink($tmpPdf);
+        @rmdir($tmpDir);
+
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+        header('Content-Type: text/html; charset=UTF-8');
+        header('Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0');
+        header('Pragma: no-cache');
+        echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . ' (View Only)</title>'
+            . '<style>html,body{margin:0;padding:0;background:#0f172a;color:#e2e8f0;font-family:system-ui,sans-serif;-webkit-user-select:none;user-select:none;}'
+            . '.bar{position:sticky;top:0;z-index:10;background:#1e293b;border-bottom:1px solid #334155;padding:8px 14px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:8px;color:#fcd34d;font-weight:600;}'
+            . '.pages{padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px;}'
+            . '.page-wrap{max-width:860px;width:100%;background:#fff;box-shadow:0 10px 25px rgba(0,0,0,.45);border-radius:6px;overflow:hidden;}'
+            . 'img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;}'
+            . '@media print{body{display:none !important;}}'
+            . '</style></head><body oncontextmenu="return false;">'
+            . '<div class="bar">View-Only Protected Preview &mdash; Faculty approval is required to download or print.</div>'
+            . '<div class="pages">' . ($imagesHtml ?: '<p style="padding:2rem;color:#f87171;">Unable to render protected preview.</p>') . '</div>'
+            . '<script>document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&["s","p","S","P"].includes(e.key)){e.preventDefault();}});</script>'
+            . '</body></html>';
     }
 }

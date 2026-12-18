@@ -328,7 +328,7 @@ class CertificateDAO implements CertificateDAOInterface {
 
         self::appendFolderFilter($sql, $params, $folderId);
 
-        $sql .= " ORDER BY c.date_issued DESC, c.created_at DESC";
+        $sql .= " ORDER BY c.created_at DESC, c.id DESC";
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);
@@ -433,7 +433,7 @@ class CertificateDAO implements CertificateDAOInterface {
 
         self::appendFolderFilter($sql, $params, $folderId);
 
-        $sql .= " ORDER BY c.date_issued DESC, c.created_at DESC";
+        $sql .= " ORDER BY c.created_at DESC, c.id DESC";
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);
