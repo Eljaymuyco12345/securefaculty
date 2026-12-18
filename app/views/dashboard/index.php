@@ -64,14 +64,21 @@ require_once __DIR__ . '/../layouts/layout_start.php';
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
             <div class="min-w-0">
                 <h3 class="text-sm sm:text-base font-extrabold tracking-tight break-words">Repository Overview</h3>
-                <p class="text-xs text-blue-200 mt-0.5 break-words">Accreditation Readiness Overview & Storage Allocation</p>
+                <p class="text-xs text-blue-200 mt-0.5 break-words">Faculty, records, storage, and OCR summary</p>
             </div>
-            <span class="inline-flex items-center gap-2 text-xs bg-white/10 text-blue-200 px-3 py-1 rounded-full font-mono border border-white/10 flex-shrink-0">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 "></span>
-                <span class="font-semibold">Live Repository Status</span>
-            </span>
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <span class="inline-flex items-center gap-2 text-xs bg-white/10 text-blue-200 px-3 py-1 rounded-full font-mono border border-white/10">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="font-semibold">Live</span>
+                </span>
+                <button type="button" onclick="toggleFilterPanel('dashOverviewBody', 'dashOverviewIcon', 'sf_dash_overview_collapsed', 'dashOverviewLabel')"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white border border-white/15 transition-colors cursor-pointer">
+                    <span id="dashOverviewLabel">Hide</span>
+                    <i id="dashOverviewIcon" class="fa-solid fa-chevron-up text-[10px]"></i>
+                </button>
+            </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3.5 text-sm">
+        <div id="dashOverviewBody" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3.5 text-sm">
             <div class="stagger-item bg-white/10 rounded-xl p-3 min-w-0 break-words" style="--stagger-i: 0">
                 <span class="text-blue-200 text-[11px] uppercase font-bold tracking-wider block">Active Faculty</span>
                 <strong class="text-lg sm:text-xl font-black tabular-nums block mt-0.5"><?= $metrics['total_faculty'] ?> Members</strong>

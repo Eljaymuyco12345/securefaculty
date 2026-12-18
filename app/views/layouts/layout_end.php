@@ -269,9 +269,9 @@
                             <span>What is SecureFaculty?</span>
                         </div>
                         <ul class="text-xs space-y-1 text-slate-600 dark:text-slate-300 list-disc list-inside">
-                            <li><strong>On-Premise OCR:</strong> Extracts metadata locally using Tesseract 5 (images/scans) and direct parsing (PDF, Word, Excel).</li>
-                            <li><strong>Encrypted Vault:</strong> Secures all uploaded files with AES-256 encryption.</li>
-                            <li><strong>Accreditation Ready:</strong> Exports AACCUP/CHED-formatted PDF ledgers with official ISUFST CICI letterhead.</li>
+                            <li><strong>Local OCR:</strong> Tesseract 5 (images/scans) + direct parsing (PDF, Word, Excel).</li>
+                            <li><strong>Encrypted Vault:</strong> AES-256 encryption at rest.</li>
+                            <li><strong>Accreditation:</strong> One-click AACCUP/CHED PDF reports.</li>
                         </ul>
                     </div>
 
@@ -471,11 +471,11 @@
                             <i class="fa-solid fa-key text-emerald-600 dark:text-emerald-400"></i>
                             <span>Download Permission &amp; My History</span>
                         </strong>
-                        <ul class="text-xs text-slate-600 dark:text-slate-300 list-disc list-inside space-y-0.5">
-                            <li>Dean must click <strong>Request Download</strong> on faculty-owned files.</li>
-                            <li>Faculty approve or deny requests in real time inside <strong>My Vault</strong>.</li>
-                            <li>Dean receives approval/denial alerts in the topbar <strong>Notification Bell</strong>.</li>
-                            <li>All users can view their records &amp; activity in <strong>My History</strong>.</li>
+                            <ul class="text-xs text-slate-600 dark:text-slate-300 list-disc list-inside space-y-0.5">
+                            <li><strong>Dean:</strong> Clicks <strong>Request Download</strong> on faculty files.</li>
+                            <li><strong>Faculty:</strong> Approves/denies requests live in <strong>My Vault</strong>.</li>
+                            <li><strong>Alerts:</strong> Dean sees responses in the <strong>Notification Bell</strong>.</li>
+                            <li><strong>My History:</strong> View your records &amp; activity anytime.</li>
                         </ul>
                     </div>
 
@@ -587,7 +587,7 @@
                     list.innerHTML = '<div class="p-3 text-[11px] text-slate-400 dark:text-slate-500 text-center">No recent download request responses.</div>';
                     return;
                 }
-                list.innerHTML = notifications.map(item => {
+                list.innerHTML = notifications.slice(0, 3).map(item => {
                     const isApproved = item.status === 'approved';
                     const isUnread = Number(item.dean_notified) === 0;
                     const iconClass = isApproved
@@ -1881,6 +1881,9 @@
             }
             if (localStorage.getItem('sf_export_filter_collapsed') === '1') {
                 applyFilterPanelState('exportFilterBody', 'exportFilterToggleIcon', 'exportFilterToggleLabel', true);
+            }
+            if (localStorage.getItem('sf_dash_overview_collapsed') === '1') {
+                applyFilterPanelState('dashOverviewBody', 'dashOverviewIcon', 'dashOverviewLabel', true);
             }
         } catch (e) {}
     });
