@@ -556,8 +556,6 @@ $searchAction = basename($_SERVER['PHP_SELF']);
                             <i class="fa-regular fa-bell"></i>
                             <?php if ($isDean): ?>
                                 <span id="dean-notif-badge" class="hidden absolute top-1.5 right-1.5 min-w-[16px] h-[16px] px-1 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#0c1830] tabular-nums">0</span>
-                            <?php else: ?>
-                                <span class="w-2 h-2 rounded-full bg-blue-600 absolute top-2 right-2 ring-2 ring-white dark:ring-[#0c1830]"></span>
                             <?php endif; ?>
                         </button>
 
